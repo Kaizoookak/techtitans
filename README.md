@@ -1,145 +1,244 @@
-Tech Titans — Portfolio Website
+# Tech Titans: Student Developer Portfolio
 
-A team portfolio website built to present our work, skills, and development journey as Information Technology students of Opol Community College.
+> **Ideas into digital solutions.**
+> A custom WordPress portfolio built by four Information Technology students to introduce our team, our skills, and the systems we are building.
 
-Live Website
+## 🌐 Live Website
 
-Visit our portfolio:
-https://lightsteelblue-swallow-499255.hostingersite.com/
+**https://lightsteelblue-swallow-499255.hostingersite.com/**
 
-About Tech Titans
+This is the deployed version of the portfolio, hosted on Hostinger and updated automatically from the `main` branch of this repository.
+
+---
+
+## 📌 Project Overview
+
+Tech Titans is a group portfolio website created by four Bachelor of Science in Information Technology (BSIT) students of **Opol Community College**. Instead of using a ready-made template, we designed and coded our own WordPress theme, **MyCustomPortfolio**, so that every section reflects how our team works and what we have learned.
+
+The website brings together:
+
+- who we are and what each member contributes,
+- the skills and technologies we practice,
+- the projects we are developing, and
+- a working contact form for anyone who wants to reach us.
 
-Tech Titans is a collaborative portfolio project developed by a team of BSIT students. It serves as a central place to introduce our team, share our technical skills, present our projects, and provide a way for visitors to contact us.
+**Course / Subject:** _[add subject name]_
+**Academic Year:** _[add academic year]_
+
+---
+
+## 🎯 Project Objectives
+
+1. Build a clean, readable, and professional portfolio that introduces our team to visitors.
+2. Present each member's role, skills, and contact details in an organized way.
+3. Showcase our three featured projects with clear status labels.
+4. Practice custom WordPress theme development with PHP, HTML, CSS, and JavaScript.
+5. Design an interface that is responsive, accessible, and comfortable to use on any screen size.
+6. Use Git and GitHub for version control, and deploy the site automatically through Hostinger.
+
+---
 
-Rather than using a ready-made portfolio template, we developed a custom WordPress theme using PHP, HTML, CSS, and JavaScript. This project also gives us an opportunity to apply what we have learned in web development, teamwork, and version control.
+## ✨ Key Features
+
+| Feature | What it does |
+|---|---|
+| **Animated hero** | A floating network of dots drifts behind the team photo. It pauses when off-screen and stops completely for visitors who prefer reduced motion. |
+| **Scroll animations** | Section titles, cards, and forms fade or slide in as they come into view. |
+| **Interactive skills section** | Visitors pick a team member and see that member's skills, progress bars, and tools. |
+| **Team cards** | Each member has a profile card with email, call, and Facebook shortcuts. |
+| **Featured projects** | Three project cards with status labels (In Development, Ongoing Development, Team Portfolio). |
+| **Working contact form** | Messages are sent to the team's inbox. The form is protected with a security nonce, a hidden spam trap (honeypot), and input sanitizing. |
+| **Smart header** | A sticky header that shrinks on scroll, highlights the section being viewed, and shows a scroll-progress line. |
+| **Mobile-friendly menu** | A hamburger menu that opens with a slide animation and closes with the Escape key or when a link is chosen. |
+| **Back-to-top button** | Appears after scrolling down the page. |
+| **Accessibility** | Skip link, labelled controls, keyboard focus styles, and reduced-motion support. |
+
+---
 
-What You Can Explore
+## 🛠️ Technologies Used
 
-Home — An introduction to Tech Titans and our purpose.
+| Technology | How we use it |
+|---|---|
+| **WordPress** | Content management system running the website |
+| **PHP** | Theme templates, contact form handling, and custom project post type |
+| **HTML5** | Page structure and semantic content |
+| **CSS3** | Layout, theme colors, responsive design, and animations |
+| **JavaScript (vanilla)** | Menu, scroll effects, animated background, and interactive skills panel |
+| **Font Awesome** | Icons across the interface |
+| **Google Fonts (Poppins)** | Typography |
+| **Git and GitHub** | Version control and team collaboration |
+| **Local (LocalWP)** | Local WordPress development environment |
+| **Hostinger** | Web hosting with Git auto-deployment |
 
-About — A closer look at our team and background.
+---
 
-Skills — The technical skills and tools we work with.
+## 🎨 Design Identity
 
-Projects — A collection of our development and academic projects.
+The site keeps one consistent visual identity from top to bottom:
 
-Contact — A contact form for questions and inquiries.
+- **Navy** (`#07172f`) for the header, footer, and contact panel
+- **Electric blue** (`#1680ff` and `#0866df`) for accents, buttons, and highlights
+- **Soft blue-white** (`#f5f8ff`) for page backgrounds
+- **Poppins** as the main typeface
 
-Responsive Layout — A website designed to work across desktop, tablet, and mobile screens.
+---
 
-Featured Projects
+## 📂 Project Structure
 
-1. TEMU — Traffic Enforcement and Management Unit
+The repository root is the WordPress `themes` directory. The theme itself lives inside `MyCustomPortfolio/`.
 
-A web and mobile-based project designed to support traffic enforcement and management operations in El Salvador City.
+```
+techtitans/                      (repository root = wp-content/themes)
+├── README.md
+├── index.php                    (blank file that prevents directory listing)
+└── MyCustomPortfolio/           (the custom theme)
+    ├── style.css                (theme header and base styles)
+    ├── functions.php            (theme setup, asset loading, contact form handler)
+    ├── header.php               (site header and navigation)
+    ├── footer.php               (site footer)
+    ├── index.php                (homepage: hero, about, team, skills, projects, contact)
+    ├── archive-project.php      (projects archive template)
+    ├── single-project.php       (single project article template)
+    ├── css/
+    │   └── modern.css           (redesign layer: readability, animations, polish)
+    ├── includes/
+    │   └── project-functions.php (custom "Project" post type and its fields)
+    ├── js/
+    │   ├── main.js              (mobile menu, active navigation, card reveal)
+    │   ├── background.js        (animated hero background)
+    │   ├── animations.js        (scroll reveals, section background control)
+    │   ├── header-effects.js    (header shrink, progress line, back-to-top, form state)
+    │   └── project-articles.js  (table of contents and image preview for project articles)
+    └── assets/
+        └── images/              (team photos, group photos, project previews)
+```
+
+---
+
+## ⚙️ File Descriptions
+
+### PHP templates
+
+| File | Purpose |
+|---|---|
+| `functions.php` | Turns on theme features, loads the stylesheets and scripts, handles the contact form submission, and loads the project post type. |
+| `header.php` | Outputs the opening HTML, skip link, logo, and navigation menu. |
+| `footer.php` | Outputs the footer and closes the page. |
+| `index.php` | Builds the whole homepage. Team and skills data are stored in PHP arrays, so details only need to be edited in one place. |
+| `archive-project.php` / `single-project.php` | Templates prepared for individual project case studies. These are not linked from the homepage yet. |
+| `includes/project-functions.php` | Registers the Project content type and its details (status, category, technologies, external link). |
+
+### Styles
+
+| File | Purpose |
+|---|---|
+| `style.css` | Theme information and the base design of every section. |
+| `css/modern.css` | Loaded after `style.css`. Refines readability, adds animations, and improves the header and contact area without changing the original file. |
+
+### JavaScript
+
+| File | Purpose |
+|---|---|
+| `js/main.js` | Hamburger menu behavior, highlighting the current section in the navigation, and fade-in for cards. |
+| `js/background.js` | Draws the drifting network of dots behind the hero using the HTML canvas. |
+| `js/animations.js` | Reveals sections as they scroll into view and pauses off-screen background animations. |
+| `js/header-effects.js` | Shrinks the header on scroll, draws the scroll-progress line, shows the back-to-top button, and prevents double submission of the contact form. |
+| `js/project-articles.js` | Reading progress, automatic table of contents, and image preview for project articles. |
 
-Live Project:
-https://ivory-gerbil-502781.hostingersite.com/login
+### Images
 
-2. Smart Pechay Pest Detection and Automatic Pesticide Spraying System
+| Folder | Contents |
+|---|---|
+| `assets/images/` | Individual member photos, group photos, the TEMU login preview, and the Smart Pechay system illustration. |
 
-An ongoing IoT project that uses ESP32-based components to detect possible pest activity and control an automatic pesticide-spraying mechanism.
+---
 
-3. Tech Titans Portfolio Website
+## 🚀 Featured Projects
 
-Our own custom-built WordPress portfolio, developed to showcase our team's background, technical abilities, and projects.
+| Project | Status | Description |
+|---|---|---|
+| **TEMU: Traffic Enforcement and Management Unit** | In Development | Our BSIT capstone project: a web-based system for the Traffic Enforcement and Management Unit of El Salvador City. |
+| **Smart Pechay Pest Detection and Automatic Pesticide Spraying System** | Ongoing Development | An ESP32-based IoT project. A PIR sensor detects motion, an LCD shows the status, an LED and buzzer raise an alert, and a relay-controlled 12V pump sprays pesticide for a set duration. |
+| **Tech Titans Portfolio Website** | Team Portfolio | This repository: our custom WordPress portfolio, managed with GitHub. |
 
-Technologies and Tools
+---
 
-Technology
+## 👥 Team Members
 
-Purpose
+We are four BSIT students who each take a distinct role in the project.
 
-WordPress
+| Member | Role | Contribution |
+|---|---|---|
+| **Jessa Mae Villanueva** | Project Manager | Leads the team, coordinates tasks, and guides the project toward its goals. |
+| **Luis Karl Consolacion** | Programmer | Develops and maintains the website and brings the team's ideas to life. |
+| **Johnpaul Balasabas** | Analyst | Studies project needs, organizes information, and helps define system requirements. |
+| **Juliane Detchos** | Technical Writer | Prepares project documentation and communicates technical information. |
 
-Website content management
+**Team email:** occ.techtitans@gmail.com
+**Institution:** Opol Community College, Bachelor of Science in Information Technology
 
-PHP
+---
 
-Custom theme development and server-side functionality
+## 🔄 Development Workflow
 
-HTML5
+```
+Local (LocalWP)  →  Git commit  →  GitHub (main branch)  →  Hostinger auto-deployment  →  Live website
+```
 
-Website structure
+1. We build and test changes on a local WordPress site (`techtitans.local`).
+2. Changes are committed with Git, working on a branch when we are making larger updates.
+3. Updates are pushed to the `main` branch of this repository.
+4. Hostinger detects the push and deploys the latest files to the live site.
+5. We review the live site after every deployment.
 
-CSS3
+---
 
-Styling and responsive layout
+## 💻 Run It Locally
 
-JavaScript
+1. Install [Local](https://localwp.com/) and create a new WordPress site.
+2. Copy the `MyCustomPortfolio` folder into `app/public/wp-content/themes/` of that site.
+3. In WordPress Admin, go to **Appearance → Themes** and activate **MyCustomPortfolio**.
+4. Open the local site in your browser to view the portfolio.
 
-Interactive website features
+---
 
-MySQL
+## 📈 Development Progress
 
-WordPress database
+- [x] Set up the local WordPress development environment
+- [x] Build the custom WordPress theme (header, footer, homepage)
+- [x] Create the Team, About, Skills, Projects, and Contact sections
+- [x] Build a working contact form with spam protection
+- [x] Add the custom Project post type and article templates
+- [x] Create the GitHub repository and push the theme
+- [x] Deploy the website to Hostinger through Git auto-deployment
+- [x] Audit the existing code and back up the theme before redesigning
+- [x] Redesign phase: improved text size, contrast, and readability
+- [x] Redesign phase: animated hero background and scroll animations
+- [x] Redesign phase: animated section backgrounds, smart header, and back-to-top button
+- [x] Correct member information and final project list
+- [ ] Final testing on real phones, tablets, and different browsers
+- [ ] Review and confirm each member's skill percentages
+- [ ] Publish project case studies when each project is ready
+- [ ] Connect a custom domain name
 
-Git
+> Skill percentages shown on the website are initial estimates and will be reviewed and confirmed by each team member.
 
-Version control
+---
 
-GitHub
+## 🎓 Academic Information
 
-Source code hosting and collaboration
+| | |
+|---|---|
+| **Program** | Bachelor of Science in Information Technology (BSIT) |
+| **Institution** | Opol Community College |
+| **Subject** | _[add subject name]_ |
+| **Project** | Custom WordPress Student Portfolio |
+| **Developed by** | The Tech Titans team |
 
-LocalWP
+---
 
-Local WordPress development
+## 🔗 Repository
 
-Visual Studio Code
+**GitHub:** https://github.com/Kaizoookak/techtitans
 
-Code editing and development
-
-Installation and Setup
-
-Requirements
-
-A working WordPress installation
-
-PHP-compatible environment
-
-MySQL database
-
-Git (optional, for cloning the repository)
-
-Setup Instructions
-
-Clone or download this repository.
-
-Locate the MyCustomPortfolio theme folder.
-
-Copy the folder into your WordPress themes directory:
-
-wp-content/themes/
-
-Start your local WordPress development environment.
-
-Open the WordPress Admin Dashboard.
-
-Navigate to Appearance → Themes.
-
-Find MyCustomPortfolio and click Activate.
-
-Visit your local website to view the portfolio.
-
-Get in Touch
-
-For questions, collaboration, or project-related inquiries:
-
-Email: occ.techtitans@gmail.com
-
-Source Code
-
-The source code for this project is available on GitHub:
-
-https://github.com/Kaizoookak/techtitans
-
-Developed By
-
-Tech Titans
-BSIT Students
-Opol Community College
-
-This portfolio represents our shared effort to turn classroom knowledge into practical projects, strengthen our development skills, and grow through collaboration.
-
-Tech Titans — Ideas into Digital Solutions.
+&copy; Tech Titans | Information Technology Students
