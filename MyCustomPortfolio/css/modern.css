@@ -1,0 +1,982 @@
+/* =========================================================
+   TECH TITANS - REDESIGN LAYER
+   Loaded AFTER style.css, so rules here refine the existing
+   design without touching the original file.
+   Same navy + electric blue identity.
+========================================================= */
+
+
+/* ---------- STEP 1: ANIMATED HERO BACKGROUND ---------- */
+
+/* The floating network (canvas is created by js/background.js) */
+.hero-network {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    animation: ttNetworkFade 1.4s ease .2s forwards;
+
+    /* Calmer behind the text so it stays easy to read,
+       stronger around the team photo. */
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, .35), #000 58%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, .35), #000 58%);
+}
+
+/* Soft blue glow that slowly drifts behind everything */
+.hero-home::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(22, 128, 255, .12), transparent 38%),
+        radial-gradient(circle at 78% 70%, rgba(8, 102, 223, .10), transparent 40%);
+    animation: ttGlowDrift 22s ease-in-out infinite alternate;
+}
+
+/* Keep the photo above the glow */
+.hero-home-image {
+    z-index: 1;
+}
+
+@keyframes ttNetworkFade {
+    to { opacity: 1; }
+}
+
+@keyframes ttGlowDrift {
+    from { transform: translate3d(-3%, -2%, 0) scale(1); }
+    to   { transform: translate3d(3%, 3%, 0) scale(1.08); }
+}
+
+/* Stacked layout on tablet/phone: use the full width evenly */
+@media (max-width: 900px) {
+    .hero-network {
+        -webkit-mask-image: none;
+        mask-image: none;
+        opacity: .8;
+    }
+}
+
+/* Visitors who prefer less motion get no movement */
+@media (prefers-reduced-motion: reduce) {
+    .hero-network {
+        animation: none;
+        opacity: 1;
+    }
+
+    .hero-home::after {
+        animation: none;
+    }
+}
+
+
+
+/* ---------- STEP 2: READABILITY ---------- */
+/* Bigger text, darker muted colours, and calmer spacing.
+   Same colours and layout, just easier to read. */
+
+body {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: rgba(22, 128, 255, .25);
+}
+
+/* Muted paragraph colour: darker, so it passes contrast
+   on both white and light-blue backgrounds. */
+.content-section .section-intro,
+.about-section .about-intro,
+.team-intro,
+.team-card p,
+.about-section .highlight-card p,
+.about-discovery-heading p,
+.projects-section .project-card p,
+.project-card-content p,
+.skills-section-heading p {
+    color: #52667f;
+}
+
+
+/* ----- Hero ----- */
+
+.hero-home .section-label {
+    font-size: 12px;
+}
+
+.hero-home p {
+    color: #4d617c;
+    font-size: 17px;
+}
+
+.hero-focus-tags span {
+    font-size: 12.5px;
+}
+
+.hero-home .btn-primary,
+.hero-home .btn-secondary {
+    font-size: 14px;
+}
+
+.hero-image-caption strong {
+    font-size: 13.5px;
+}
+
+.hero-image-caption small {
+    color: #c9d8ec;
+    font-size: 11.5px;
+}
+
+
+/* ----- About ----- */
+
+.about-section .about-intro {
+    font-size: 17px;
+}
+
+.about-discovery-heading p {
+    font-size: 16px;
+}
+
+.about-section .highlight-card p {
+    font-size: 14.5px;
+}
+
+
+/* ----- Team ----- */
+
+.team-card p {
+    font-size: 14px;
+}
+
+.team-role {
+    font-size: 12.5px;
+}
+
+
+/* ----- Projects ----- */
+
+.projects-section .project-card p {
+    font-size: 15px;
+}
+
+.project-status {
+    font-size: 12px;
+}
+
+.project-link {
+    font-size: 14px;
+}
+
+.tech-tags span {
+    font-size: 12px;
+}
+
+
+/* ----- Our Skills (was 8-11px, now 11.5-15px) ----- */
+
+.skills-section .skills-section-heading p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+@media (min-width: 761px) {
+    .skills-section .skills-unified-card .skills-showcase {
+        grid-template-columns: 270px minmax(0, 1fr) !important;
+    }
+}
+
+.skills-section .skills-unified-card .skills-member-button {
+    gap: 12px !important;
+    min-height: 68px !important;
+    padding: 10px 12px !important;
+}
+
+.skills-section .skills-unified-card .skills-member-button img {
+    flex-basis: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.skills-section .skills-unified-card .skills-member-button-text strong {
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+}
+
+.skills-section .skills-unified-card .skills-member-button-text small {
+    font-size: 12px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-panel {
+    padding: 24px 28px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-kicker {
+    font-size: 12px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-heading h3 {
+    font-size: 24px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-subtitle {
+    font-size: 13px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-list {
+    gap: 14px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-item {
+    padding: 16px 18px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-item-top h4 {
+    font-size: 15px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-item-top strong {
+    font-size: 14px !important;
+}
+
+.skills-section .skills-unified-card .skills-progress-track {
+    height: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+.skills-section .skills-unified-card .skills-detail-item p {
+    color: #52667f !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+    margin-bottom: 12px !important;
+}
+
+.skills-section .skills-unified-card .skills-tech-tags {
+    gap: 6px !important;
+}
+
+.skills-section .skills-unified-card .skills-tech-tags span {
+    padding: 5px 10px !important;
+    font-size: 11.5px !important;
+}
+
+.skills-section .skills-unified-card .skills-group-card {
+    padding: 20px 26px 18px !important;
+}
+
+.skills-section .skills-unified-card .skills-group-icon {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+}
+
+.skills-section .skills-unified-card .skills-group-heading h3 {
+    font-size: 17px !important;
+}
+
+.skills-section .skills-unified-card .skills-group-heading p {
+    font-size: 13px !important;
+}
+
+.skills-section .skills-unified-card .skills-group-tags span {
+    padding: 7px 12px !important;
+    font-size: 12.5px !important;
+}
+
+.skills-section .skills-unified-card .skills-assessment-note {
+    padding: 10px 14px !important;
+    color: #5b6e87 !important;
+    font-size: 12px !important;
+}
+
+
+/* ----- Contact (was 9-12px, now 11.5-15px) ----- */
+
+.contact-section {
+    padding: 56px 4% !important;
+}
+
+.contact-section .contact-panel {
+    gap: 40px;
+    padding: 36px 40px;
+}
+
+/* This copy was being dimmed by a general rule; keep it light on navy */
+.contact-section .contact-panel-copy {
+    color: #c4d2e6;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.contact-section .contact-panel-intro .section-label {
+    font-size: 12px;
+}
+
+.contact-section .contact-panel-intro h2 {
+    font-size: clamp(34px, 3.6vw, 46px);
+}
+
+.contact-section .contact-icon-links a {
+    width: 44px;
+    height: 44px;
+}
+
+.contact-section .contact-team-card {
+    padding: 18px;
+}
+
+.contact-section .contact-team-card h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.contact-section .contact-team-row {
+    gap: 10px;
+    padding: 9px 10px;
+}
+
+.contact-section .contact-team-photo {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+}
+
+.contact-section .contact-team-name strong {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.contact-section .contact-team-name small {
+    font-size: 11.5px;
+}
+
+.contact-section .contact-panel .contact-form-wrap h3 {
+    margin-bottom: 6px;
+    font-size: 24px;
+}
+
+.contact-section .contact-panel .contact-form-wrap > p {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contact-section .contact-panel .contact-form-fields {
+    gap: 14px;
+}
+
+.contact-section .contact-panel .contact-form-row label {
+    font-size: 13px;
+}
+
+.contact-section .contact-panel .contact-form-row input,
+.contact-section .contact-panel .contact-form-row textarea {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.contact-section .contact-panel .contact-form-row textarea {
+    min-height: 130px;
+    height: 130px;
+}
+
+.contact-section .contact-panel .contact-submit-btn {
+    margin-top: 14px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.contact-section .contact-panel .contact-notice {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+
+/* ----- Phones ----- */
+
+@media (max-width: 760px) {
+    .skills-section .skills-unified-card .skills-detail-panel {
+        padding: 18px 16px !important;
+    }
+
+    .skills-section .skills-unified-card .skills-member-button {
+        flex: 0 0 190px !important;
+    }
+
+    .contact-section .contact-panel {
+        gap: 28px;
+        padding: 26px 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-home .section-label {
+        font-size: 10.5px;
+        letter-spacing: 1px;
+    }
+
+    .hero-home p {
+        font-size: 15.5px;
+    }
+
+    .about-section .about-intro {
+        font-size: 15.5px;
+    }
+}
+
+@media (max-width: 520px) {
+    /* 16px stops iPhones from zooming in when a field is tapped */
+    .contact-section .contact-panel .contact-form-row input,
+    .contact-section .contact-panel .contact-form-row textarea {
+        font-size: 16px;
+    }
+}
+
+
+
+/* ---------- STEP 3: SCROLL ANIMATIONS + HOVER POLISH ---------- */
+
+/* Fade and slide in when scrolled into view.
+   Only active when js/animations.js added the .tt-anim class. */
+.tt-anim .tt-reveal {
+    opacity: 0;
+    transition:
+        opacity .8s cubic-bezier(.22, .61, .36, 1) var(--tt-delay, 0s),
+        transform .8s cubic-bezier(.22, .61, .36, 1) var(--tt-delay, 0s);
+}
+
+.tt-anim .tt-reveal-up    { transform: translateY(28px); }
+.tt-anim .tt-reveal-left  { transform: translateX(-34px); }
+.tt-anim .tt-reveal-right { transform: translateX(34px); }
+
+.tt-anim .tt-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* On phones everything slides up, so nothing pushes the page sideways */
+@media (max-width: 760px) {
+    .tt-anim .tt-reveal-left,
+    .tt-anim .tt-reveal-right {
+        transform: translateY(28px);
+    }
+}
+
+
+/* Our Skills: bars and cards wait until the card is on screen,
+   then appear one after another. */
+.tt-anim .skills-section:not(.is-in-view) .skills-unified-card .skills-detail-item,
+.tt-anim .skills-section:not(.is-in-view) .skills-unified-card .skills-progress-track > span {
+    animation-play-state: paused;
+}
+
+.skills-unified-card .skills-detail-item:nth-child(2) { animation-delay: .08s; }
+.skills-unified-card .skills-detail-item:nth-child(3) { animation-delay: .16s; }
+.skills-unified-card .skills-detail-item:nth-child(4) { animation-delay: .24s; }
+.skills-unified-card .skills-detail-item:nth-child(5) { animation-delay: .32s; }
+.skills-unified-card .skills-detail-item:nth-child(6) { animation-delay: .40s; }
+
+.skills-unified-card .skills-detail-item:nth-child(1) .skills-progress-track > span { animation-delay: .20s; }
+.skills-unified-card .skills-detail-item:nth-child(2) .skills-progress-track > span { animation-delay: .28s; }
+.skills-unified-card .skills-detail-item:nth-child(3) .skills-progress-track > span { animation-delay: .36s; }
+.skills-unified-card .skills-detail-item:nth-child(4) .skills-progress-track > span { animation-delay: .44s; }
+.skills-unified-card .skills-detail-item:nth-child(5) .skills-progress-track > span { animation-delay: .52s; }
+.skills-unified-card .skills-detail-item:nth-child(6) .skills-progress-track > span { animation-delay: .60s; }
+
+
+/* Buttons: a soft light sweep on hover */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform .7s ease;
+}
+
+.btn-primary:hover::after {
+    transform: translateX(120%);
+}
+
+
+/* Team photos and About icons react gently on hover */
+.team-photo-wrap {
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.team-card:hover .team-photo-wrap {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(8, 102, 223, .3);
+}
+
+.highlight-icon {
+    transition: transform .3s ease;
+}
+
+.highlight-card:hover .highlight-icon {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+
+/* Hero: the caption badge floats gently and the ring pulses */
+.hero-image-caption {
+    animation: ttFloat 5s ease-in-out infinite;
+}
+
+.hero-image-orbit-one {
+    animation: ttRing 5s ease-in-out infinite;
+}
+
+@keyframes ttFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+@keyframes ttRing {
+    0%, 100% { transform: scale(1);    opacity: .9; }
+    50%      { transform: scale(1.18); opacity: .4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-image-caption,
+    .hero-image-orbit-one {
+        animation: none;
+    }
+
+    .btn-primary::after {
+        display: none;
+    }
+}
+
+
+
+/* ---------- STEP 4: ANIMATED SECTION BACKGROUNDS ---------- */
+/* Every content section gets two quiet layers behind its content:
+   1) ::before = a soft blue glow that drifts slowly
+   2) ::after  = a faint dot pattern that glides one tile at a time
+   Both use transform only, so they stay smooth. */
+
+.content-section {
+    --tt-tile: 28px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* "clip" keeps sticky items working; older browsers fall back to hidden */
+@supports (overflow: clip) {
+    .content-section {
+        overflow: clip;
+    }
+}
+
+.skills-section {
+    --tt-tile: 44px;
+}
+
+/* Layer 1: drifting glow */
+.content-section::before {
+    content: "";
+    position: absolute;
+    inset: -15% -10%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(22, 128, 255, .11), transparent 32%),
+        radial-gradient(circle at 88% 78%, rgba(8, 102, 223, .10), transparent 34%);
+    animation: ttBlobDrift 26s ease-in-out infinite alternate;
+}
+
+.team-section::before {
+    animation-duration: 32s;
+    animation-direction: alternate-reverse;
+}
+
+.projects-section::before {
+    animation-duration: 29s;
+}
+
+.contact-section::before {
+    animation-duration: 34s;
+    animation-direction: alternate-reverse;
+}
+
+/* Layer 2: dot pattern, fading out toward the edges */
+.content-section::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--tt-tile) * -1) 0 0 calc(var(--tt-tile) * -1);
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(8, 102, 223, .16) 1.3px, transparent 1.5px);
+    background-size: var(--tt-tile) var(--tt-tile);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 20%, transparent 100%);
+    animation: ttGridDrift 40s linear infinite;
+}
+
+/* Our Skills: thin blueprint lines instead of dots */
+.skills-section::after {
+    background-image:
+        linear-gradient(rgba(8, 102, 223, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 102, 223, .07) 1px, transparent 1px);
+}
+
+@keyframes ttBlobDrift {
+    from { transform: translate3d(-2%, -2%, 0) scale(1); }
+    to   { transform: translate3d(3%, 3%, 0) scale(1.08); }
+}
+
+@keyframes ttGridDrift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(var(--tt-tile), var(--tt-tile), 0); }
+}
+
+/* Sections that are off-screen stand still (js/animations.js sets .is-onscreen) */
+.tt-anim .content-section:not(.is-onscreen)::before,
+.tt-anim .content-section:not(.is-onscreen)::after {
+    animation-play-state: paused;
+}
+
+/* Footer: a thin light line that slowly shimmers along the top */
+.site-footer {
+    position: relative;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #1680ff, transparent);
+    background-size: 200% 100%;
+    animation: ttShimmer 6s linear infinite;
+}
+
+@keyframes ttShimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* Phones: keep the pattern but hold it still to save battery */
+@media (max-width: 760px) {
+    .content-section::after {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content-section::before,
+    .content-section::after,
+    .site-footer::before {
+        animation: none;
+    }
+}
+
+
+
+/* ---------- STEP 5: HEADER, BACK-TO-TOP AND CONTACT POLISH ---------- */
+
+/* ----- Header: shrinks and turns glassy after scrolling ----- */
+
+.site-header {
+    transition: padding .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.site-header .logo {
+    transition: font-size .3s ease;
+}
+
+.site-header.is-scrolled {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    background: rgba(7, 23, 47, .93);
+    box-shadow: 0 6px 24px rgba(7, 23, 47, .35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.site-header.is-scrolled .logo {
+    font-size: 23px;
+}
+
+/* Scroll progress line along the bottom edge of the header */
+.tt-scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #1680ff, #8fc4ff);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* ----- Navigation links: animated underline ----- */
+
+.site-header .nav-menu a {
+    position: relative;
+}
+
+.site-header .nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: #1680ff;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .3s ease;
+}
+
+.site-header .nav-menu a:hover::after,
+.site-header .nav-menu a.is-active::after {
+    transform: scaleX(1);
+}
+
+/* ----- Phone menu: slides open, links appear one by one ----- */
+
+@keyframes ttMenuIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes ttLinkIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+    .site-header .nav-menu a::after {
+        display: none;
+    }
+
+    .site-header.is-open .nav-panel {
+        animation: ttMenuIn .28s ease both;
+    }
+
+    .site-header.is-open .nav-menu a,
+    .site-header.is-open .connect-btn {
+        animation: ttLinkIn .4s ease both;
+    }
+
+    .site-header.is-open .nav-menu a:nth-child(1) { animation-delay: .04s; }
+    .site-header.is-open .nav-menu a:nth-child(2) { animation-delay: .08s; }
+    .site-header.is-open .nav-menu a:nth-child(3) { animation-delay: .12s; }
+    .site-header.is-open .nav-menu a:nth-child(4) { animation-delay: .16s; }
+    .site-header.is-open .nav-menu a:nth-child(5) { animation-delay: .20s; }
+    .site-header.is-open .connect-btn { animation-delay: .24s; }
+
+    .site-header.is-scrolled {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+/* ----- Back to top button ----- */
+
+.tt-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 900;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    background: #0866df;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    box-shadow: 0 10px 24px rgba(8, 102, 223, .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s ease;
+}
+
+.tt-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.tt-to-top:hover {
+    background: #064fb0;
+    transform: translateY(-3px);
+}
+
+.tt-to-top:focus-visible {
+    outline: 3px solid #8fc4ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    .tt-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ----- Contact: panel glow, links, form ----- */
+
+/* The soft blue light inside the dark panel drifts slowly */
+.contact-section .contact-panel {
+    background:
+        radial-gradient(circle at 70% 30%, rgba(22, 128, 255, .26), transparent 36%) 0% 0% / 150% 150% no-repeat,
+        #07172f;
+    animation: ttPanelGlow 22s ease-in-out infinite alternate;
+}
+
+@keyframes ttPanelGlow {
+    from { background-position: 0% 0%, 0 0; }
+    to   { background-position: 100% 100%, 0 0; }
+}
+
+.tt-anim .contact-section:not(.is-onscreen) .contact-panel {
+    animation-play-state: paused;
+}
+
+/* Round contact icons lift on hover */
+.contact-section .contact-icon-links a {
+    transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.contact-section .contact-icon-links a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(8, 102, 223, .35);
+}
+
+/* Meet the team rows */
+.contact-section .contact-team-row {
+    transition: background .25s ease, transform .25s ease;
+}
+
+.contact-section .contact-team-row:hover {
+    background: rgba(255, 255, 255, .07);
+    transform: translateX(4px);
+}
+
+.contact-section .contact-team-actions a {
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+.contact-section .contact-team-actions a:hover {
+    transform: translateY(-2px);
+}
+
+/* Form fields */
+.contact-section .contact-panel .contact-form-row input,
+.contact-section .contact-panel .contact-form-row textarea {
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.contact-section .contact-panel .contact-form-row input:hover,
+.contact-section .contact-panel .contact-form-row textarea:hover {
+    border-color: #3c5a82;
+}
+
+.contact-section .contact-panel .contact-form-row input:focus,
+.contact-section .contact-panel .contact-form-row textarea:focus {
+    background: #172f52;
+}
+
+/* Send button: arrow slides on hover, calm "sending" state */
+.contact-section .contact-panel .contact-submit-btn {
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.contact-section .contact-panel .contact-submit-btn:hover {
+    box-shadow: 0 12px 26px rgba(8, 102, 223, .4);
+}
+
+.contact-section .contact-panel .contact-submit-btn i {
+    transition: transform .25s ease;
+}
+
+.contact-section .contact-panel .contact-submit-btn:hover i.fa-arrow-right {
+    transform: translateX(5px);
+}
+
+.contact-section .contact-panel .contact-submit-btn:disabled {
+    cursor: wait;
+    opacity: .8;
+    transform: none;
+}
+
+/* Success / error messages slide in */
+@keyframes ttNoticeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.contact-section .contact-panel .contact-notice {
+    animation: ttNoticeIn .5s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .site-header .logo,
+    .tt-to-top,
+    .site-header .nav-menu a::after {
+        transition: none;
+    }
+
+    .site-header.is-open .nav-panel,
+    .site-header.is-open .nav-menu a,
+    .site-header.is-open .connect-btn,
+    .contact-section .contact-panel,
+    .contact-section .contact-panel .contact-notice {
+        animation: none;
+    }
+}
+
+
+
+/* ---------- STEP 6: FINAL TIDY-UP ---------- */
+
+/* Contact intro column: keep everything left-aligned together */
+.contact-section .contact-panel-intro {
+    text-align: left;
+}
+
+.contact-section .contact-panel-copy {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.contact-section .contact-team-name {
+    text-align: left;
+}
+
+/* Long words (like email addresses) never push the page sideways */
+.contact-section,
+.skills-section,
+.projects-section {
+    overflow-wrap: anywhere;
+}

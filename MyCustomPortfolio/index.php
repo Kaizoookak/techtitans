@@ -43,11 +43,11 @@ $members = array(
         'facebook' => 'https://www.facebook.com/luis.karl.748920',
     ),
     array(
-        'name'     => 'Johnpaul Balabasa',
+        'name'     => 'Johnpaul Balasabas',
         'role'     => 'Analyst',
         'photo'    => 'pop.jpg',
         'desc'     => 'Studies project needs, organizes information, and helps define system requirements.',
-        'email'    => 'occ.balasba.johnpaul.@gmail.com',
+        'email'    => 'occ.balasabas.johnpaul@gmail.com',
         'phone'    => '09276682066',
         'facebook' => 'https://www.facebook.com/share/18zzfbXgKr/',
     ),
@@ -75,8 +75,8 @@ function techtitans_phone_pretty( $phone ) {
 get_header();
 ?>
 
-<main>
-
+<main id="main-content">
+    
     <!-- =========================
          HERO SECTION
     ========================== -->
@@ -142,30 +142,35 @@ get_header();
     ========================== -->
     <section class="content-section about-section" id="about">
 
-        <span class="section-label">WHO WE ARE</span>
+        <span class="section-label">GET TO KNOW TECH TITANS</span>
 
-        <h2>About Tech Titans</h2>
+        <h2>Small Team. Big Curiosity.</h2>
 
-        <p class="section-intro">
-            We are a group of four Information Technology students
-            who love programming, web development, and innovation.
-            Tech Titans is where our ideas, skills, and teamwork
-            come together.
+        <p class="section-intro about-intro">
+            We are four Bachelor of Science in Information Technology students
+            from Opol Community College, learning by turning ideas into digital
+            experiences. This portfolio is a closer look at what inspires us,
+            what we are building, and how we put our skills into practice.
+            From web-based systems to IoT experiments, every project represents
+            a new challenge, a shared effort, and another opportunity to grow.
         </p>
 
         <div class="about-layout">
 
-            <figure class="group-photo">
-                <img
-                    src="<?php echo esc_url( $group_photo ); ?>"
-                    alt="The Tech Titans team standing together"
-                    loading="lazy"
-                >
-                <figcaption>
-                    <i class="fas fa-camera"></i>
-                    The Tech Titans team
-                </figcaption>
-            </figure>
+            <div class="about-discovery-heading">
+                <span class="about-mini-label">TAKE A CLOSER LOOK</span>
+                <h3>There is more behind every project.</h3>
+                <p>
+                    Explore the work, technologies, and ideas that shape our
+                    journey as student developers. Each section gives you a
+                    glimpse of what we have learned, what we are creating,
+                    and what we hope to build next.
+                </p>
+                <a class="btn-primary about-explore-btn" href="#projects">
+                    Explore Our Projects
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
 
             <div class="about-highlights">
 
@@ -173,7 +178,7 @@ get_header();
                     <span class="highlight-icon"><i class="fas fa-code"></i></span>
                     <div>
                         <h3>Web Development</h3>
-                        <p>We design and build websites using WordPress, PHP, HTML, CSS and JavaScript.</p>
+                        <p>Discover how we use WordPress, PHP, HTML, CSS, and JavaScript to create useful and accessible web experiences.</p>
                     </div>
                 </div>
 
@@ -181,7 +186,7 @@ get_header();
                     <span class="highlight-icon"><i class="fas fa-handshake"></i></span>
                     <div>
                         <h3>Teamwork</h3>
-                        <p>Every member has a role, and we share ideas to reach our goals together.</p>
+                        <p>See how different roles, ideas, and strengths come together as we plan, build, and improve each project.</p>
                     </div>
                 </div>
 
@@ -189,7 +194,7 @@ get_header();
                     <span class="highlight-icon"><i class="fas fa-lightbulb"></i></span>
                     <div>
                         <h3>Innovation</h3>
-                        <p>We keep learning new technologies to create useful digital solutions.</p>
+                        <p>Follow our curiosity as we explore technology and experiment with solutions to practical challenges.</p>
                     </div>
                 </div>
 
@@ -197,7 +202,7 @@ get_header();
                     <span class="highlight-icon"><i class="fab fa-github"></i></span>
                     <div>
                         <h3>Collaboration</h3>
-                        <p>We manage our work with GitHub so everyone can contribute and stay in sync.</p>
+                        <p>Learn how we use GitHub to manage our code, keep track of progress, and work together more effectively.</p>
                     </div>
                 </div>
 
@@ -280,7 +285,220 @@ get_header();
 
 
     
-<!-- =========================
+
+
+    <!-- =========================
+         OUR SKILLS SECTION
+         Compact interactive one-card layout
+    ========================== -->
+    <?php
+    $skills_members = array(
+        array(
+            'name' => 'Jessa Mae Villanueva',
+            'role' => 'Project Manager',
+            'photo' => 'jess.jpg',
+            'skills' => array(
+                array('name' => 'Project Coordination', 'level' => 80, 'description' => 'Organizes team activities, monitors progress, and keeps project tasks moving toward their goals.', 'tools' => array('Task Planning', 'Team Coordination', 'Progress Tracking')),
+                array('name' => 'Documentation', 'level' => 75, 'description' => 'Maintains clear project records and prepares organized reports and supporting documents.', 'tools' => array('Project Records', 'Requirements', 'Reports')),
+                array('name' => 'Team Communication', 'level' => 85, 'description' => 'Helps team members stay informed and work together through clear communication.', 'tools' => array('Task Delegation', 'Collaboration', 'Presentations'))
+            ),
+        ),
+        array(
+            'name' => 'Luis Karl Consolacion',
+            'role' => 'Programmer',
+            'photo' => 'kak.jpg',
+            'skills' => array(
+                array('name' => 'HTML & CSS', 'level' => 75, 'description' => 'Builds page structures and styles responsive layouts for the portfolio and web interfaces.', 'tools' => array('HTML5', 'CSS3', 'Responsive Design')),
+                array('name' => 'PHP & WordPress', 'level' => 70, 'description' => 'Works with WordPress theme files, PHP templates, and custom website functionality.', 'tools' => array('PHP', 'WordPress', 'Theme Development')),
+                array('name' => 'JavaScript', 'level' => 60, 'description' => 'Adds interactive behavior to pages, including navigation and dynamic interface updates.', 'tools' => array('JavaScript', 'DOM', 'Event Handling'))
+            ),
+        ),
+        array(
+            'name' => 'Johnpaul Balasabas',
+            'role' => 'Analyst',
+            'photo' => 'pop.jpg',
+            'skills' => array(
+                array('name' => 'Requirements Analysis', 'level' => 80, 'description' => 'Gathers information and identifies the needs that a proposed system should address.', 'tools' => array('Interviewing', 'Requirements', 'Process Analysis')),
+                array('name' => 'System Planning', 'level' => 75, 'description' => 'Helps define system workflows, features, and the steps needed for implementation.', 'tools' => array('Workflow Design', 'Use Cases', 'Feature Planning')),
+                array('name' => 'Problem Analysis', 'level' => 75, 'description' => 'Studies issues, compares possible solutions, and helps the team make informed decisions.', 'tools' => array('Research', 'Critical Thinking', 'Evaluation'))
+            ),
+        ),
+        array(
+            'name' => 'Juliane Detchos',
+            'role' => 'Technical Writer',
+            'photo' => 'dec.jpg',
+            'skills' => array(
+                array('name' => 'Technical Documentation', 'level' => 85, 'description' => 'Prepares organized documents that explain system features, processes, and project work.', 'tools' => array('User Guides', 'System Documents', 'Reports')),
+                array('name' => 'Technical Communication', 'level' => 80, 'description' => 'Presents technical information in a clear and understandable way for different audiences.', 'tools' => array('Editing', 'Presentations', 'Clear Writing')),
+                array('name' => 'Content Organization', 'level' => 80, 'description' => 'Arranges information into a consistent structure that is easy to read and follow.', 'tools' => array('Formatting', 'Information Management', 'Content Planning'))
+            ),
+        )
+    );
+    ?>
+    <section class="content-section skills-section" id="skills" aria-labelledby="skills-title">
+        <div class="skills-section-heading">
+            <span class="section-label">OUR CAPABILITIES</span>
+            <h2 id="skills-title">Our Skills</h2>
+            <p>Explore the individual strengths and technical skills of our team.</p>
+        </div>
+
+        <div class="skills-unified-card">
+        <div class="skills-showcase" data-skills-showcase>
+            <div class="skills-member-list" role="group" aria-label="Select a team member">
+                <?php foreach ($skills_members as $index => $member) : ?>
+                    <button
+                        class="skills-member-button<?php echo 0 === $index ? ' is-active' : ''; ?>"
+                        type="button"
+                        data-member-index="<?php echo esc_attr($index); ?>"
+                        aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>"
+                    >
+                        <img
+                            src="<?php echo esc_url($images . $member['photo']); ?>"
+                            alt=""
+                            width="42"
+                            height="42"
+                            loading="lazy"
+                        >
+                        <span class="skills-member-button-text">
+                            <strong><?php echo esc_html($member['name']); ?></strong>
+                            <small><?php echo esc_html($member['role']); ?></small>
+                        </span>
+                        <span class="skills-member-indicator" aria-hidden="true"></span>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="skills-detail-panel" aria-live="polite" aria-atomic="false">
+                <div class="skills-detail-scroll" data-skills-detail-scroll tabindex="0" aria-label="Selected member skill details">
+                    <div class="skills-detail-heading">
+                        <div>
+                            <span class="skills-detail-kicker" data-member-role><?php echo esc_html($skills_members[0]['role']); ?></span>
+                            <h3 data-member-name><?php echo esc_html($skills_members[0]['name']); ?></h3>
+                            <p class="skills-detail-subtitle"><span data-skill-count>3</span> core skills</p>
+                        </div>
+                        <span class="skills-detail-mark" aria-hidden="true"><i class="fas fa-code"></i></span>
+                    </div>
+                    <div class="skills-detail-list" data-skills-list>
+                        <?php foreach ($skills_members[0]['skills'] as $skill) : ?>
+                            <article class="skills-detail-item">
+                                <div class="skills-detail-item-top">
+                                    <h4><?php echo esc_html($skill['name']); ?></h4>
+                                    <strong><?php echo esc_html($skill['level']); ?>%</strong>
+                                </div>
+                                <div class="skills-progress-track" role="progressbar" aria-label="<?php echo esc_attr($skill['name']); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr($skill['level']); ?>">
+                                    <span style="width: <?php echo esc_attr($skill['level']); ?>%"></span>
+                                </div>
+                                <p><?php echo esc_html($skill['description']); ?></p>
+                                <div class="skills-tech-tags">
+                                    <?php foreach ($skill['tools'] as $tool) : ?>
+                                        <span><?php echo esc_html($tool); ?></span>
+                                    <?php endforeach; ?>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="skills-group-card" aria-labelledby="group-skills-title">
+            <div class="skills-group-heading">
+                <span class="skills-group-icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
+                <div>
+                    <h3 id="group-skills-title">Our Group Skills</h3>
+                    <p>Technologies and practices we explore together.</p>
+                </div>
+            </div>
+            <div class="skills-group-tags" aria-label="Team technologies">
+                <span><i class="fab fa-html5" aria-hidden="true"></i> HTML</span>
+                <span><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS</span>
+                <span><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
+                <span><i class="fab fa-php" aria-hidden="true"></i> PHP</span>
+                <span><i class="fab fa-wordpress" aria-hidden="true"></i> WordPress</span>
+                <span><i class="fab fa-github" aria-hidden="true"></i> Git and GitHub</span>
+                <span><i class="fas fa-microchip" aria-hidden="true"></i> ESP32 and IoT</span>
+                <span><i class="fas fa-database" aria-hidden="true"></i> Database Fundamentals</span>
+            </div>
+        </div>
+        <p class="skills-assessment-note">Skill percentages are initial estimates and should be reviewed and confirmed by each team member.</p>
+        </div>
+    </section>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const showcase = document.querySelector('[data-skills-showcase]');
+        if (!showcase) return;
+
+        const members = <?php echo wp_json_encode($skills_members); ?>;
+        const buttons = Array.from(showcase.querySelectorAll('[data-member-index]'));
+        const nameNode = showcase.querySelector('[data-member-name]');
+        const roleNode = showcase.querySelector('[data-member-role]');
+        const countNode = showcase.querySelector('[data-skill-count]');
+        const listNode = showcase.querySelector('[data-skills-list]');
+        const scrollNode = showcase.querySelector('[data-skills-detail-scroll]');
+
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (typeof text === 'string') element.textContent = text;
+            return element;
+        }
+
+        function renderSkills(memberIndex) {
+            const member = members[memberIndex];
+            if (!member) return;
+
+            nameNode.textContent = member.name;
+            roleNode.textContent = member.role;
+            countNode.textContent = member.skills.length;
+            listNode.replaceChildren();
+
+            member.skills.forEach(function (skill) {
+                const item = createElement('article', 'skills-detail-item');
+                const top = createElement('div', 'skills-detail-item-top');
+                top.appendChild(createElement('h4', '', skill.name));
+                top.appendChild(createElement('strong', '', skill.level + '%'));
+
+                const progress = createElement('div', 'skills-progress-track');
+                progress.setAttribute('role', 'progressbar');
+                progress.setAttribute('aria-label', skill.name);
+                progress.setAttribute('aria-valuemin', '0');
+                progress.setAttribute('aria-valuemax', '100');
+                progress.setAttribute('aria-valuenow', String(skill.level));
+                const fill = createElement('span', '');
+                fill.style.width = skill.level + '%';
+                progress.appendChild(fill);
+
+                item.appendChild(top);
+                item.appendChild(progress);
+                item.appendChild(createElement('p', '', skill.description));
+
+                const tags = createElement('div', 'skills-tech-tags');
+                skill.tools.forEach(function (tool) {
+                    tags.appendChild(createElement('span', '', tool));
+                });
+                item.appendChild(tags);
+                listNode.appendChild(item);
+            });
+
+            buttons.forEach(function (button) {
+                const active = Number(button.dataset.memberIndex) === memberIndex;
+                button.classList.toggle('is-active', active);
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
+            if (scrollNode) scrollNode.scrollTop = 0;
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                renderSkills(Number(button.dataset.memberIndex));
+            });
+        });
+    });
+    </script>
+
+
+    <!-- =========================
      PROJECTS SECTION
 ========================== -->
 <section class="content-section projects-section" id="projects">
@@ -438,117 +656,135 @@ get_header();
     ========================== -->
     <section class="content-section contact-section" id="contact">
 
-        <div class="contact-panel">
-            <!-- CONTACT INTRODUCTION AND SOCIAL LINKS -->
-            <div class="contact-panel-intro">
-                <span class="section-label">GET IN TOUCH</span>
-                <h2>Let's work<br>together.</h2>
-                <p class="contact-panel-copy">
-                    Have a project, question, or idea? We'd love to hear from you.
-                    Send our team a message and let's start a conversation.
-                </p>
+    <div class="contact-panel">
 
-                <div class="contact-social-links">
-                    <a href="mailto:<?php echo esc_attr( $team_email ); ?>">
-                        <span class="contact-social-icon"><i class="fas fa-envelope"></i></span>
-                        <span><?php echo esc_html( $team_email ); ?></span>
+        <!-- LEFT: intro, contact details, Meet the team -->
+        <div class="contact-panel-intro">
+            <span class="section-label">GET IN TOUCH</span>
+            <h2>Let's work<br>together.</h2>
+            <p class="contact-panel-copy">
+                Have a project, question, or idea? We'd love to hear from you.
+                Send our team a message and let's start a conversation.
+            </p>
+
+            <ul class="contact-info-list contact-icon-links" aria-label="Contact and social links">
+                <li>
+                    <a href="mailto:<?php echo esc_attr( $team_email ); ?>"
+                       aria-label="Email Tech Titans" title="Email us">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/techtitans-undefined-4862a0450/" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-social-icon"><i class="fab fa-linkedin-in"></i></span>
-                        <span>Connect with us on LinkedIn</span>
+                </li>
+                <li>
+                    <a href="<?php echo esc_url( techtitans_tel( $team_phone ) ); ?>"
+                       aria-label="Call Tech Titans" title="Call us">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
                     </a>
-                    <a href="https://github.com/Kaizoookak" target="_blank" rel="noopener noreferrer">
-                        <span class="contact-social-icon"><i class="fab fa-github"></i></span>
-                        <span>Explore our GitHub</span>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/techtitans-undefined-4862a0450/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Tech Titans on LinkedIn" title="LinkedIn">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                     </a>
-                </div>
+                </li>
+                <li>
+                    <a href="https://github.com/Kaizoookak"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Tech Titans on GitHub" title="GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="contact-team-card">
+                <h3>Meet the team</h3>
+                <ul class="contact-team-list">
+                    <?php foreach ( $members as $member ) : ?>
+                        <li class="contact-team-row">
+                            <img class="contact-team-photo"
+                                 src="<?php echo esc_url( $images . $member['photo'] ); ?>"
+                                 alt="" loading="lazy">
+                            <span class="contact-team-name">
+                                <strong><?php echo esc_html( $member['name'] ); ?></strong>
+                                <small><?php echo esc_html( $member['role'] ); ?></small>
+                            </span>
+                            <span class="contact-team-actions">
+                                <a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"
+                                   aria-label="Email <?php echo esc_attr( $member['name'] ); ?>" title="Email">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                </a>
+                                <a href="<?php echo esc_url( techtitans_tel( $member['phone'] ) ); ?>"
+                                   aria-label="Call <?php echo esc_attr( $member['name'] ); ?>" title="Call">
+                                    <i class="fas fa-phone" aria-hidden="true"></i>
+                                </a>
+                                <a href="<?php echo esc_url( $member['facebook'] ); ?>"
+                                   target="_blank" rel="noopener noreferrer"
+                                   aria-label="<?php echo esc_attr( $member['name'] ); ?> on Facebook" title="Facebook">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                </a>
+                            </span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
+        </div>
 
-            <!-- CONTACT FORM: keep the existing WordPress email handler and security fields -->
-            <div class="contact-form-wrap">
-                <h3>Send us a message</h3>
-                <p>Fill out the form and we'll get back to you as soon as we can.</p>
+        <!-- RIGHT: contact form (same working email handler and security fields) -->
+        <div class="contact-form-wrap">
+            <h3>Send us a message</h3>
+            <p>Fill out the form and we'll get back to you as soon as we can.</p>
 
-                <?php if ( isset( $_GET['contact'] ) ) : ?>
-                    <?php $contact_status = sanitize_key( wp_unslash( $_GET['contact'] ) ); ?>
-                    <?php if ( 'sent' === $contact_status ) : ?>
-                        <div class="contact-notice contact-notice-success" role="status">Thank you! Your message has been sent to the Tech Titans team.</div>
-                    <?php elseif ( 'failed' === $contact_status ) : ?>
-                        <div class="contact-notice contact-notice-error" role="alert">Sorry, your message could not be sent. Please try again later or email us directly.</div>
-                    <?php elseif ( 'invalid' === $contact_status ) : ?>
-                        <div class="contact-notice contact-notice-error" role="alert">Please complete all fields and enter a valid email address. Then try again.</div>
-                    <?php endif; ?>
+            <?php if ( isset( $_GET['contact'] ) ) : ?>
+                <?php $contact_status = sanitize_key( wp_unslash( $_GET['contact'] ) ); ?>
+                <?php if ( 'sent' === $contact_status ) : ?>
+                    <div class="contact-notice contact-notice-success" role="status">Thank you! Your message has been sent to the Tech Titans team.</div>
+                <?php elseif ( 'failed' === $contact_status ) : ?>
+                    <div class="contact-notice contact-notice-error" role="alert">Sorry, your message could not be sent. Please try again later or email us directly.</div>
+                <?php elseif ( 'invalid' === $contact_status ) : ?>
+                    <div class="contact-notice contact-notice-error" role="alert">Please complete all fields and enter a valid email address. Then try again.</div>
                 <?php endif; ?>
+            <?php endif; ?>
 
-                <form class="techtitans-contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
-                    <input type="hidden" name="action" value="techtitans_contact">
-                    <?php wp_nonce_field( 'techtitans_contact_submit', 'techtitans_contact_nonce' ); ?>
+            <form class="techtitans-contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+                <input type="hidden" name="action" value="techtitans_contact">
+                <?php wp_nonce_field( 'techtitans_contact_submit', 'techtitans_contact_nonce' ); ?>
 
-                    <div class="contact-form-fields">
-                        <div class="contact-form-row">
-                            <label for="contact_name">Name <span>*</span></label>
-                            <input type="text" id="contact_name" name="contact_name" autocomplete="name" maxlength="100" placeholder="Your name" required>
-                        </div>
-
-                        <div class="contact-form-row">
-                            <label for="contact_email">Email <span>*</span></label>
-                            <input type="email" id="contact_email" name="contact_email" autocomplete="email" maxlength="190" placeholder="you@example.com" required>
-                        </div>
-
-                        <div class="contact-form-row contact-form-subject">
-                            <label for="contact_subject">Subject <span>*</span></label>
-                            <input type="text" id="contact_subject" name="contact_subject" maxlength="150" placeholder="What is this about?" required>
-                        </div>
-
-                        <div class="contact-form-row contact-form-message">
-                            <label for="contact_message">Message <span>*</span></label>
-                            <textarea id="contact_message" name="contact_message" rows="5" maxlength="5000" placeholder="Tell us about your project or inquiry..." required></textarea>
-                        </div>
+                <div class="contact-form-fields">
+                    <div class="contact-form-row">
+                        <label for="contact_name">Name <span>*</span></label>
+                        <input type="text" id="contact_name" name="contact_name" autocomplete="name" maxlength="100" placeholder="Your name" required>
                     </div>
 
-                    <div class="contact-form-honeypot" aria-hidden="true">
-                        <label for="contact_website">Leave this field empty</label>
-                        <input type="text" id="contact_website" name="website" tabindex="-1" autocomplete="off">
+                    <div class="contact-form-row">
+                        <label for="contact_email">Email <span>*</span></label>
+                        <input type="email" id="contact_email" name="contact_email" autocomplete="email" maxlength="190" placeholder="you@example.com" required>
                     </div>
 
-                    <button type="submit" class="contact-submit-btn">
-                        Send Message <i class="fas fa-arrow-right"></i>
-                    </button>
-                </form>
-            </div>
+                    <div class="contact-form-row contact-form-subject">
+                        <label for="contact_subject">Subject <span>*</span></label>
+                        <input type="text" id="contact_subject" name="contact_subject" maxlength="150" placeholder="What is this about?" required>
+                    </div>
+
+                    <div class="contact-form-row contact-form-message">
+                        <label for="contact_message">Message <span>*</span></label>
+                        <textarea id="contact_message" name="contact_message" rows="5" maxlength="5000" placeholder="Tell us about your project or inquiry..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="contact-form-honeypot" aria-hidden="true">
+                    <label for="contact_website">Leave this field empty</label>
+                    <input type="text" id="contact_website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
         </div>
 
-        <!-- TEAM CONTACT -->
-        <div class="team-contact">
-            <a class="team-contact-item" href="mailto:<?php echo esc_attr( $team_email ); ?>">
-                <i class="fas fa-envelope"></i>
-                <span><small>Team email</small><?php echo esc_html( $team_email ); ?></span>
-            </a>
-            <a class="team-contact-item" href="<?php echo esc_url( techtitans_tel( $team_phone ) ); ?>">
-                <i class="fas fa-phone"></i>
-                <span><small>Team number</small><?php echo esc_html( techtitans_phone_pretty( $team_phone ) ); ?></span>
-            </a>
-        </div>
+    </div>
 
-        <!-- INDIVIDUAL TEAM CONTACT CARDS -->
-        <div class="contact-grid">
-            <?php foreach ( $members as $member ) : ?>
-                <article class="contact-card">
-                    <img src="<?php echo esc_url( $images . $member['photo'] ); ?>"
-                         alt="<?php echo esc_attr( $member['name'] ); ?>"
-                         class="contact-avatar" loading="lazy">
-                    <h3><?php echo esc_html( $member['name'] ); ?></h3>
-                    <span class="team-role"><?php echo esc_html( $member['role'] ); ?></span>
-                    <ul class="contact-list">
-                        <li><a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"><i class="fas fa-envelope"></i><span><?php echo esc_html( $member['email'] ); ?></span></a></li>
-                        <li><a href="<?php echo esc_url( techtitans_tel( $member['phone'] ) ); ?>"><i class="fas fa-phone"></i><span><?php echo esc_html( techtitans_phone_pretty( $member['phone'] ) ); ?></span></a></li>
-                        <li><a href="<?php echo esc_url( $member['facebook'] ); ?>" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i><span>Facebook Profile</span></a></li>
-                    </ul>
-                </article>
-            <?php endforeach; ?>
-        </div>
-
-    </section>
+</section>
 
 </main>
 

@@ -60,12 +60,17 @@
             });
         });
 
-        if (closeButton) closeButton.addEventListener("click", closeLightbox);
-        if (lightbox) {
-            lightbox.addEventListener("click", function (event) {
-                if (event.target === lightbox) closeLightbox();
-            });
+        if (closeButton) {
+    closeButton.addEventListener("click", closeLightbox);
+}
+
+if (lightbox) {
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
         }
+    });
+}
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape") closeLightbox();
         });
