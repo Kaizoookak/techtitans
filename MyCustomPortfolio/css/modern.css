@@ -980,3 +980,244 @@ body {
 .projects-section {
     overflow-wrap: anywhere;
 }
+
+
+
+/* ---------- STEP 7: MEET OUR TEAM FLIP CARDS ---------- */
+/* Each team card has two faces: the profile (front) and the
+   About Me side (back). Both faces share one grid cell, so every
+   card is automatically as tall as its taller face. */
+
+.team-card.team-flip {
+    display: flex;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    perspective: 1400px;
+}
+
+.team-card.team-flip:hover {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* No lifting while a card is open, so it stays calm to read */
+.team-card.team-flip.is-flipped:hover {
+    transform: none;
+}
+
+.team-flip-inner {
+    position: relative;
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.45, .05, .25, 1);
+}
+
+.team-flip.is-flipped .team-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.team-face {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+
+/* ----- Front: the profile card you already had ----- */
+
+.team-face-front {
+    align-items: center;
+    padding: 28px 20px 26px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e4edfb;
+    box-shadow: 0 12px 32px rgba(16, 33, 59, .07);
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.team-flip:hover .team-face-front {
+    border-color: #b9d7ff;
+    box-shadow: 0 20px 42px rgba(8, 102, 223, .15);
+}
+
+/* Contact icons and the button line up across all four cards */
+.team-face-front .social-links {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.team-flip-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 18px;
+    color: #0866df;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #edf5ff;
+    border: 1px solid #d7e9ff;
+    border-radius: 30px;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.tt-flip-ready .team-flip-btn {
+    display: inline-flex;
+}
+
+.tt-flip-ready .team-face-front {
+    cursor: pointer;
+}
+
+.team-flip-btn:hover {
+    color: #ffffff;
+    background: #0866df;
+    border-color: #0866df;
+}
+
+.team-flip-btn i {
+    transition: transform .5s ease;
+}
+
+.team-flip-btn:hover i {
+    transform: rotate(180deg);
+}
+
+.team-flip-btn:focus-visible,
+.team-flip-back:focus-visible {
+    outline: 3px solid #1680ff;
+    outline-offset: 3px;
+}
+
+
+/* ----- Back: About Me (navy, like the Skills and Contact panels) ----- */
+
+.team-face-back {
+    align-items: flex-start;
+    padding: 26px 22px 22px;
+    text-align: left;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 88% 6%, rgba(22, 128, 255, .34), transparent 46%),
+        linear-gradient(160deg, #0b2347, #07172f);
+    border: 1px solid rgba(143, 196, 255, .2);
+    box-shadow: 0 20px 44px rgba(7, 23, 47, .28);
+    transform: rotateY(180deg);
+}
+
+.team-face-kicker {
+    margin-bottom: 8px;
+    color: #8fc4ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.team-card .team-face-back h3 {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.team-face-back .team-role {
+    margin: 6px 0 14px;
+    color: #9fcbff;
+    background: rgba(22, 128, 255, .18);
+    border-color: rgba(143, 196, 255, .3);
+}
+
+.team-card .team-face-back p {
+    color: #c9d8ec;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.team-face-skills-label {
+    margin: 16px 0 8px;
+    color: #8fc4ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.team-face-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.team-face-skills li {
+    padding: 5px 10px;
+    color: #dbe9fb;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 30px;
+}
+
+.team-flip-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding: 11px 18px;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 12px;
+    transition: background .25s ease, border-color .25s ease;
+}
+
+.team-flip-back:hover {
+    background: #0866df;
+    border-color: #0866df;
+}
+
+.team-flip-back i {
+    transition: transform .5s ease;
+}
+
+.team-flip-back:hover i {
+    transform: rotate(-180deg);
+}
+
+.team-face-back:focus-visible,
+.team-face-back a:focus-visible {
+    outline-color: #8fc4ff;
+}
+
+/* Reduced motion: the card swaps sides instantly */
+@media (prefers-reduced-motion: reduce) {
+    .team-flip-inner {
+        transition: none;
+    }
+
+    .team-flip-btn i,
+    .team-flip-back i {
+        transition: none;
+    }
+}

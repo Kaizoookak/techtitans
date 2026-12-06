@@ -32,6 +32,8 @@ $members = array(
         'email'    => 'occ.villanueva.jessamae@gmail.com',
         'phone'    => '09050772103',
         'facebook' => 'https://www.facebook.com/jessamae.villanueva.507',
+        'about'    => 'I\'m Jessa Mae, the Project Manager of Tech Titans. I plan our tasks, keep the team connected, and make sure our projects move forward step by step. I also keep our records organized so everyone knows what to do next.',
+        'skills'   => array('Project Coordination', 'Documentation', 'Team Communication'),
     ),
     array(
         'name'     => 'Luis Karl Consolacion',
@@ -41,6 +43,8 @@ $members = array(
         'email'    => 'occ.consolacion.luiskarl@gmail.com',
         'phone'    => '09678770550',
         'facebook' => 'https://www.facebook.com/luis.karl.748920',
+        'about'    => 'I\'m Luis Karl, the Programmer of Tech Titans. I build and maintain this website using HTML, CSS, PHP, WordPress, and JavaScript, and I turn our team\'s ideas into pages that work and feel good to use.',
+        'skills'   => array('HTML & CSS', 'PHP & WordPress', 'JavaScript'),
     ),
     array(
         'name'     => 'Johnpaul Balasabas',
@@ -50,6 +54,8 @@ $members = array(
         'email'    => 'occ.balasabas.johnpaul@gmail.com',
         'phone'    => '09276682066',
         'facebook' => 'https://www.facebook.com/share/18zzfbXgKr/',
+        'about'    => 'I\'m Johnpaul, the Analyst of Tech Titans. I study what our projects need, organize the information, and help define the requirements and workflows behind each system so the team can decide with confidence.',
+        'skills'   => array('Requirements Analysis', 'System Planning', 'Problem Analysis'),
     ),
     array(
         'name'     => 'Juliane Detchos',
@@ -59,6 +65,8 @@ $members = array(
         'email'    => 'occ.detchos.juliane@gmail.com',
         'phone'    => '09916708188',
         'facebook' => 'https://www.facebook.com/share/1Em6dQaeRy/',
+        'about'    => 'I\'m Juliane, the Technical Writer of Tech Titans. I prepare our project documentation and explain technical ideas in a clear, organized way, so teachers, clients, and visitors can easily understand our work.',
+        'skills'   => array('Technical Documentation', 'Technical Communication', 'Content Organization'),
     ),
 );
 
@@ -233,45 +241,87 @@ get_header();
 
             <?php foreach ( $members as $member ) : ?>
 
-                <article class="team-card">
+                <article class="team-card team-flip">
 
-                    <div class="team-photo-wrap">
-                        <img
-                            src="<?php echo esc_url( $images . $member['photo'] ); ?>"
-                            alt="<?php echo esc_attr( $member['name'] ); ?>"
-                            class="team-photo"
-                            loading="lazy"
-                        >
-                    </div>
+                    <div class="team-flip-inner">
 
-                    <h3><?php echo esc_html( $member['name'] ); ?></h3>
+                        <!-- FRONT: profile card -->
+                        <div class="team-face team-face-front">
 
-                    <span class="team-role">
-                        <?php echo esc_html( $member['role'] ); ?>
-                    </span>
+                            <div class="team-photo-wrap">
+                                <img
+                                    src="<?php echo esc_url( $images . $member['photo'] ); ?>"
+                                    alt="<?php echo esc_attr( $member['name'] ); ?>"
+                                    class="team-photo"
+                                    loading="lazy"
+                                >
+                            </div>
 
-                    <p><?php echo esc_html( $member['desc'] ); ?></p>
+                            <h3><?php echo esc_html( $member['name'] ); ?></h3>
 
-                    <div class="social-links">
+                            <span class="team-role">
+                                <?php echo esc_html( $member['role'] ); ?>
+                            </span>
 
-                        <a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"
-                           aria-label="Email <?php echo esc_attr( $member['name'] ); ?>"
-                           title="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
+                            <p><?php echo esc_html( $member['desc'] ); ?></p>
 
-                        <a href="<?php echo esc_url( techtitans_tel( $member['phone'] ) ); ?>"
-                           aria-label="Call <?php echo esc_attr( $member['name'] ); ?>"
-                           title="Call">
-                            <i class="fas fa-phone"></i>
-                        </a>
+                            <div class="social-links">
 
-                        <a href="<?php echo esc_url( $member['facebook'] ); ?>"
-                           target="_blank" rel="noopener noreferrer"
-                           aria-label="<?php echo esc_attr( $member['name'] ); ?> on Facebook"
-                           title="Facebook">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
+                                <a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"
+                                   aria-label="Email <?php echo esc_attr( $member['name'] ); ?>"
+                                   title="Email">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+
+                                <a href="<?php echo esc_url( techtitans_tel( $member['phone'] ) ); ?>"
+                                   aria-label="Call <?php echo esc_attr( $member['name'] ); ?>"
+                                   title="Call">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+
+                                <a href="<?php echo esc_url( $member['facebook'] ); ?>"
+                                   target="_blank" rel="noopener noreferrer"
+                                   aria-label="<?php echo esc_attr( $member['name'] ); ?> on Facebook"
+                                   title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+
+                            </div>
+
+                            <button type="button" class="team-flip-btn" aria-expanded="false"
+                                    aria-label="About <?php echo esc_attr( $member['name'] ); ?>">
+                                About me <i class="fas fa-rotate" aria-hidden="true"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- BACK: About Me (hidden until the card is flipped) -->
+                        <div class="team-face team-face-back" role="group"
+                             aria-label="About <?php echo esc_attr( $member['name'] ); ?>"
+                             aria-hidden="true" inert>
+
+                            <span class="team-face-kicker">ABOUT ME</span>
+
+                            <h3><?php echo esc_html( $member['name'] ); ?></h3>
+
+                            <span class="team-role">
+                                <?php echo esc_html( $member['role'] ); ?>
+                            </span>
+
+                            <p><?php echo esc_html( $member['about'] ); ?></p>
+
+                            <span class="team-face-skills-label">Key skills</span>
+                            <ul class="team-face-skills">
+                                <?php foreach ( $member['skills'] as $member_skill ) : ?>
+                                    <li><?php echo esc_html( $member_skill ); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+
+                            <button type="button" class="team-flip-back">
+                                <i class="fas fa-rotate-left" aria-hidden="true"></i> Back to profile
+                            </button>
+
+                        </div>
 
                     </div>
 

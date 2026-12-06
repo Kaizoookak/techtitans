@@ -87,6 +87,19 @@ function techtitans_styles() {
             true
         );
     }
+
+    // Flip cards in the Meet Our Team section (homepage only).
+    $team_flip_script = get_template_directory() . '/js/team-flip.js';
+
+    if (is_front_page() && file_exists($team_flip_script)) {
+        wp_enqueue_script(
+            'techtitans-team-flip',
+            get_template_directory_uri() . '/js/team-flip.js',
+            array(),
+            filemtime($team_flip_script),
+            true
+        );
+    }
 }
 
 add_action('wp_enqueue_scripts', 'techtitans_styles');
