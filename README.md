@@ -22,8 +22,8 @@ The website brings together:
 - the projects we are developing, and
 - a working contact form for anyone who wants to reach us.
 
-**Course / Subject:** _[add subject name]_
-**Academic Year:** _[add academic year]_
+**Course / Subject:** _[ IT Elective 5 : Cloud Computing]_
+**Academic Year:** _[ 2026 - 2027]_
 
 ---
 
