@@ -28,45 +28,68 @@ $members = array(
         'name'     => 'Jessa Mae Villanueva',
         'role'     => 'Project Manager',
         'photo'    => 'jess.jpg',
+        'icon'     => 'fa-list-check',
         'desc'     => 'Leads the team, coordinates tasks, and guides the project toward its goals.',
         'email'    => 'occ.villanueva.jessamae@gmail.com',
         'phone'    => '09050772103',
         'facebook' => 'https://www.facebook.com/jessamae.villanueva.507',
-        'about'    => 'I\'m Jessa Mae, the Project Manager of Tech Titans. I plan our tasks, keep the team connected, and make sure our projects move forward step by step. I also keep our records organized so everyone knows what to do next.',
-        'skills'   => array('Project Coordination', 'Documentation', 'Team Communication'),
+        'about'    => 'I keep our team organized and moving in the same direction. I plan the work, check our progress, and make sure everyone knows what comes next.',
+        'responsibilities' => array(
+            'Plans and assigns tasks to the team',
+            'Monitors progress and keeps work on schedule',
+            'Keeps project records and reports organized',
+            'Leads team communication and project presentations'
+        ),
     ),
     array(
         'name'     => 'Luis Karl Consolacion',
         'role'     => 'Programmer',
         'photo'    => 'kak.jpg',
+        'icon'     => 'fa-code',
         'desc'     => "Develops and maintains the website and brings the team's ideas to life.",
         'email'    => 'occ.consolacion.luiskarl@gmail.com',
         'phone'    => '09678770550',
         'facebook' => 'https://www.facebook.com/luis.karl.748920',
-        'about'    => 'I\'m Luis Karl, the Programmer of Tech Titans. I build and maintain this website using HTML, CSS, PHP, WordPress, and JavaScript, and I turn our team\'s ideas into pages that work and feel good to use.',
-        'skills'   => array('HTML & CSS', 'PHP & WordPress', 'JavaScript'),
+        'about'    => 'I turn the team\'s ideas into working pages. I write and test the code behind our website, fix what breaks, and make sure it stays easy to use on any device.',
+        'responsibilities' => array(
+            'Develops and maintains the Tech Titans website',
+            'Builds WordPress templates and custom features',
+            'Creates responsive layouts and interactive features'
+        ),
     ),
     array(
         'name'     => 'Johnpaul Balasabas',
         'role'     => 'Analyst',
         'photo'    => 'pop.jpg',
+        'icon'     => 'fa-chart-line',
         'desc'     => 'Studies project needs, organizes information, and helps define system requirements.',
         'email'    => 'occ.balasabas.johnpaul@gmail.com',
         'phone'    => '09276682066',
         'facebook' => 'https://www.facebook.com/share/18zzfbXgKr/',
-        'about'    => 'I\'m Johnpaul, the Analyst of Tech Titans. I study what our projects need, organize the information, and help define the requirements and workflows behind each system so the team can decide with confidence.',
-        'skills'   => array('Requirements Analysis', 'System Planning', 'Problem Analysis'),
+        'about'    => 'I look closely at what each project really needs before we build it. By organizing information and comparing options, I help the team choose solutions that make sense.',
+        'responsibilities' => array(
+            'Gathers information and identifies what each system should do',
+            'Defines requirements, workflows, and features',
+            'Studies problems and compares possible solutions',
+            'Helps the team make informed decisions'
+        ),
     ),
     array(
         'name'     => 'Juliane Detchos',
         'role'     => 'Technical Writer',
         'photo'    => 'dec.jpg',
+        'icon'     => 'fa-pen-nib',
         'desc'     => 'Prepares project documentation and communicates technical information.',
         'email'    => 'occ.detchos.juliane@gmail.com',
         'phone'    => '09916708188',
         'facebook' => 'https://www.facebook.com/share/1Em6dQaeRy/',
-        'about'    => 'I\'m Juliane, the Technical Writer of Tech Titans. I prepare our project documentation and explain technical ideas in a clear, organized way, so teachers, clients, and visitors can easily understand our work.',
-        'skills'   => array('Technical Documentation', 'Technical Communication', 'Content Organization'),
+        'about'    => 'I make sure our work can be understood by anyone who reads it. I turn technical details into clear, well-organized documents for teachers, clients, and visitors.',
+        'responsibilities' => array(
+            'Prepares project documentation, user guides, and reports',
+            'Explains technical information clearly for different audiences',
+            'Organizes and formats content consistently',
+            'Edits written material before it is shared'
+        ),
     ),
 );
 
@@ -239,13 +262,13 @@ get_header();
 
         <div class="team-grid">
 
-            <?php foreach ( $members as $member ) : ?>
+            <?php foreach ( $members as $member_index => $member ) : ?>
 
                 <article class="team-card team-flip">
 
                     <div class="team-flip-inner">
 
-                        <!-- FRONT: profile card -->
+                        <!-- FRONT: photo and role only -->
                         <div class="team-face team-face-front">
 
                             <div class="team-photo-wrap">
@@ -257,6 +280,24 @@ get_header();
                                 >
                             </div>
 
+                            <h3 class="team-front-role"><?php echo esc_html( $member['role'] ); ?></h3>
+
+                            <button type="button" class="team-flip-btn" aria-expanded="false"
+                                    aria-label="Meet <?php echo esc_attr( $member['name'] ); ?>, <?php echo esc_attr( $member['role'] ); ?>">
+                                Meet me <i class="fas fa-rotate" aria-hidden="true"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- BACK: name, role and a short introduction (hidden until flipped) -->
+                        <div class="team-face team-face-back" role="group"
+                             aria-label="About <?php echo esc_attr( $member['name'] ); ?>"
+                             aria-hidden="true" inert>
+
+                            <span class="team-back-icon" aria-hidden="true">
+                                <i class="fas <?php echo esc_attr( $member['icon'] ); ?>"></i>
+                            </span>
+
                             <h3><?php echo esc_html( $member['name'] ); ?></h3>
 
                             <span class="team-role">
@@ -265,60 +306,14 @@ get_header();
 
                             <p><?php echo esc_html( $member['desc'] ); ?></p>
 
-                            <div class="social-links">
-
-                                <a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"
-                                   aria-label="Email <?php echo esc_attr( $member['name'] ); ?>"
-                                   title="Email">
-                                    <i class="fas fa-envelope"></i>
-                                </a>
-
-                                <a href="<?php echo esc_url( techtitans_tel( $member['phone'] ) ); ?>"
-                                   aria-label="Call <?php echo esc_attr( $member['name'] ); ?>"
-                                   title="Call">
-                                    <i class="fas fa-phone"></i>
-                                </a>
-
-                                <a href="<?php echo esc_url( $member['facebook'] ); ?>"
-                                   target="_blank" rel="noopener noreferrer"
-                                   aria-label="<?php echo esc_attr( $member['name'] ); ?> on Facebook"
-                                   title="Facebook">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-
-                            </div>
-
-                            <button type="button" class="team-flip-btn" aria-expanded="false"
-                                    aria-label="About <?php echo esc_attr( $member['name'] ); ?>">
-                                About me <i class="fas fa-rotate" aria-hidden="true"></i>
+                            <button type="button" class="team-profile-open"
+                                    data-profile-index="<?php echo esc_attr( $member_index ); ?>"
+                                    aria-haspopup="dialog">
+                                View Full Profile <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </button>
 
-                        </div>
-
-                        <!-- BACK: About Me (hidden until the card is flipped) -->
-                        <div class="team-face team-face-back" role="group"
-                             aria-label="About <?php echo esc_attr( $member['name'] ); ?>"
-                             aria-hidden="true" inert>
-
-                            <span class="team-face-kicker">ABOUT ME</span>
-
-                            <h3><?php echo esc_html( $member['name'] ); ?></h3>
-
-                            <span class="team-role">
-                                <?php echo esc_html( $member['role'] ); ?>
-                            </span>
-
-                            <p><?php echo esc_html( $member['about'] ); ?></p>
-
-                            <span class="team-face-skills-label">Key skills</span>
-                            <ul class="team-face-skills">
-                                <?php foreach ( $member['skills'] as $member_skill ) : ?>
-                                    <li><?php echo esc_html( $member_skill ); ?></li>
-                                <?php endforeach; ?>
-                            </ul>
-
                             <button type="button" class="team-flip-back">
-                                <i class="fas fa-rotate-left" aria-hidden="true"></i> Back to profile
+                                <i class="fas fa-rotate-left" aria-hidden="true"></i> Flip back
                             </button>
 
                         </div>
@@ -384,7 +379,96 @@ get_header();
             ),
         )
     );
+
+    // Full-profile window: one list that the JavaScript reads.
+    // Each person's skills are matched by NAME, so details can never be mixed up.
+    $profile_data = array();
+
+    foreach ( $members as $profile_member ) {
+        $profile_skills = array();
+
+        foreach ( $skills_members as $skills_member ) {
+            if ( $skills_member['name'] === $profile_member['name'] ) {
+                foreach ( $skills_member['skills'] as $skill ) {
+                    $profile_skills[] = array(
+                        'name'        => $skill['name'],
+                        'description' => $skill['description'],
+                        'tools'       => $skill['tools'],
+                    );
+                }
+                break;
+            }
+        }
+
+        $profile_data[] = array(
+            'name'             => $profile_member['name'],
+            'role'             => $profile_member['role'],
+            'photo'            => $images . $profile_member['photo'],
+            'about'            => $profile_member['about'],
+            'skills'           => $profile_skills,
+            'responsibilities' => $profile_member['responsibilities'],
+            'email'            => 'mailto:' . $profile_member['email'],
+            'phone'            => techtitans_tel( $profile_member['phone'] ),
+            'facebook'         => $profile_member['facebook'],
+        );
+    }
     ?>
+
+    <!-- =========================
+         FULL PROFILE WINDOW
+         Opened by "View Full Profile" on a team card.
+         js/team-flip.js fills it from the list below.
+    ========================== -->
+    <script type="application/json" id="team-profile-data"><?php echo wp_json_encode( $profile_data ); ?></script>
+
+    <dialog class="profile-modal" id="team-profile-modal" aria-labelledby="profile-modal-name">
+        <div class="profile-modal-card">
+
+            <button type="button" class="profile-modal-close" aria-label="Close full profile">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <div class="profile-modal-side">
+                <div class="profile-modal-photo">
+                    <img src="" alt="" data-profile="photo" width="180" height="180">
+                </div>
+                <h2 id="profile-modal-name" data-profile="name"></h2>
+                <span class="profile-modal-role" data-profile="role"></span>
+                <p class="profile-modal-program">BSIT &middot; Opol Community College</p>
+
+                <div class="profile-modal-contact">
+                    <a href="#" data-profile="email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+                    <a href="#" data-profile="phone"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+                    <a href="#" data-profile="facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a>
+                </div>
+            </div>
+
+            <div class="profile-modal-main">
+
+                <section class="profile-modal-section">
+                    <h3>About me</h3>
+                    <p data-profile="about"></p>
+                </section>
+
+                <section class="profile-modal-section">
+                    <h3>Skills and expertise</h3>
+                    <ul class="profile-skill-list" data-profile="skills"></ul>
+                </section>
+
+                <section class="profile-modal-section">
+                    <h3>Responsibilities in the project</h3>
+                    <ul class="profile-resp-list" data-profile="responsibilities"></ul>
+                </section>
+
+                <button type="button" class="profile-modal-back">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to team
+                </button>
+
+            </div>
+
+        </div>
+    </dialog>
+
     <section class="content-section skills-section" id="skills" aria-labelledby="skills-title">
         <div class="skills-section-heading">
             <span class="section-label">OUR CAPABILITIES</span>
