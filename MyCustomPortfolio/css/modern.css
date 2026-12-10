@@ -74,7 +74,6 @@
 }
 
 
-
 /* ---------- STEP 2: READABILITY ---------- */
 /* Bigger text, darker muted colours, and calmer spacing.
    Same colours and layout, just easier to read. */
@@ -441,7 +440,6 @@ body {
 }
 
 
-
 /* ---------- STEP 3: SCROLL ANIMATIONS + HOVER POLISH ---------- */
 
 /* Fade and slide in when scrolled into view.
@@ -561,7 +559,6 @@ body {
         display: none;
     }
 }
-
 
 
 /* ---------- STEP 4: ANIMATED SECTION BACKGROUNDS ---------- */
@@ -688,7 +685,6 @@ body {
         animation: none;
     }
 }
-
 
 
 /* ---------- STEP 5: HEADER, BACK-TO-TOP AND CONTACT POLISH ---------- */
@@ -957,7 +953,6 @@ body {
 }
 
 
-
 /* ---------- STEP 6: FINAL TIDY-UP ---------- */
 
 /* Contact intro column: keep everything left-aligned together */
@@ -982,7 +977,6 @@ body {
 }
 
 
-
 /* ---------- STEP 7: MEET OUR TEAM FLIP CARDS ---------- */
 /* Each team card has two faces: the profile (front) and the
    About Me side (back). Both faces share one grid cell, so every
@@ -998,14 +992,13 @@ body {
     perspective: 1400px;
 }
 
-.team-card.team-flip:hover {
-    border-color: transparent;
-    box-shadow: none;
-}
-
-/* No lifting while a card is open, so it stays calm to read */
+/* The card never moves under the pointer, so hovering can't flicker */
+.team-card.team-flip,
+.team-card.team-flip:hover,
 .team-card.team-flip.is-flipped:hover {
     transform: none;
+    border-color: transparent;
+    box-shadow: none;
 }
 
 .team-flip-inner {
@@ -1014,7 +1007,7 @@ body {
     flex: 1;
     min-width: 0;
     transform-style: preserve-3d;
-    transition: transform .8s cubic-bezier(.45, .05, .25, 1);
+    transition: transform .7s cubic-bezier(.45, .05, .25, 1);
 }
 
 .team-flip.is-flipped .team-flip-inner {
@@ -1049,47 +1042,8 @@ body {
     box-shadow: 0 20px 42px rgba(8, 102, 223, .15);
 }
 
-.team-flip-btn {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 14px;
-    padding: 10px 18px;
-    color: #0866df;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    background: #edf5ff;
-    border: 1px solid #d7e9ff;
-    border-radius: 30px;
-    transition: background .25s ease, color .25s ease, border-color .25s ease;
-}
 
-.tt-flip-ready .team-flip-btn {
-    display: inline-flex;
-}
-
-.tt-flip-ready .team-face-front {
-    cursor: pointer;
-}
-
-.team-flip-btn:hover {
-    color: #ffffff;
-    background: #0866df;
-    border-color: #0866df;
-}
-
-.team-flip-btn i {
-    transition: transform .5s ease;
-}
-
-.team-flip-btn:hover i {
-    transform: rotate(180deg);
-}
-
-.team-flip-btn:focus-visible,
+.team-face-front:focus-visible,
 .team-flip-back:focus-visible {
     outline: 3px solid #1680ff;
     outline-offset: 3px;
@@ -1154,12 +1108,11 @@ body {
         transition: none;
     }
 
-    .team-flip-btn i,
+    .team-flip-hint i,
     .team-flip-back i {
         transition: none;
     }
 }
-
 
 
 /* ---------- STEP 8: FULL PROFILE WINDOW ---------- */
@@ -1647,7 +1600,6 @@ html.tt-modal-open body {
 }
 
 
-
 /* ---------- STEP 9: TEAM CARD REFINEMENT ---------- */
 /* Front = photo + role only. Back = icon, name, role, short intro.
    Everything else lives in the full profile window. */
@@ -1683,13 +1635,6 @@ html.tt-modal-open body {
     width: 60px;
 }
 
-.team-face-front .team-flip-btn {
-    margin-top: 16px;
-}
-
-.team-flip:hover .team-flip-btn i {
-    transform: rotate(180deg);
-}
 
 /* Photo ring glows when you point at a card */
 .team-flip:not(.is-flipped):hover .team-photo-wrap {
@@ -1821,4 +1766,62 @@ html.tt-modal-open body {
     .profile-modal[open]:not(.is-closing) .profile-modal-main > * {
         animation: none;
     }
+}
+
+
+/* ---------- STEP 10: HOVER TO FLIP ---------- */
+/* Mouse: point at a card to turn it. Touch: tap it.
+   The turning is done by team-flip.js; this part only styles the hint
+   and chooses the right wording for the device. */
+
+.team-flip-hint {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 9px 18px;
+    color: #0866df;
+    font-size: 13px;
+    font-weight: 600;
+    background: #edf5ff;
+    border: 1px solid #d7e9ff;
+    border-radius: 30px;
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.tt-flip-ready .team-flip-hint {
+    display: inline-flex;
+}
+
+.team-flip-hint i {
+    font-size: 12px;
+    transition: transform .6s ease;
+}
+
+.team-flip:hover .team-flip-hint {
+    color: #ffffff;
+    background: #0866df;
+    border-color: #0866df;
+}
+
+.team-flip:hover .team-flip-hint i {
+    transform: rotate(180deg);
+}
+
+/* Touch screens say "Tap", mice say "Hover" */
+.team-flip-hint .hint-hover { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+    .team-flip-hint .hint-hover { display: inline; }
+    .team-flip-hint .hint-touch { display: none; }
+
+    /* Moving the mouse away already turns the card back */
+    .team-face-back .team-flip-back { display: none; }
+}
+
+.team-face-front { cursor: default; }
+
+@media (hover: none), (pointer: coarse) {
+    .team-face-front { cursor: pointer; }
 }

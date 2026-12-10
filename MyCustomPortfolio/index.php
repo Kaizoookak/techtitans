@@ -281,11 +281,11 @@ get_header();
                             </div>
 
                             <h3 class="team-front-role"><?php echo esc_html( $member['role'] ); ?></h3>
-
-                            <button type="button" class="team-flip-btn" aria-expanded="false"
-                                    aria-label="Meet <?php echo esc_attr( $member['name'] ); ?>, <?php echo esc_attr( $member['role'] ); ?>">
-                                Meet me <i class="fas fa-rotate" aria-hidden="true"></i>
-                            </button>
+                            <span class="team-flip-hint" aria-hidden="true">
+                                <span class="hint-hover">Hover to meet me</span>
+                                <span class="hint-touch">Tap to meet me</span>
+                                <i class="fas fa-rotate"></i>
+                            </span>
 
                         </div>
 
