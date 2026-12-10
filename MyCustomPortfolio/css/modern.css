@@ -1049,12 +1049,6 @@ body {
     box-shadow: 0 20px 42px rgba(8, 102, 223, .15);
 }
 
-/* Contact icons and the button line up across all four cards */
-.team-face-front .social-links {
-    margin-top: auto;
-    padding-top: 18px;
-}
-
 .team-flip-btn {
     display: none;
     align-items: center;
@@ -1115,62 +1109,6 @@ body {
     border: 1px solid rgba(143, 196, 255, .2);
     box-shadow: 0 20px 44px rgba(7, 23, 47, .28);
     transform: rotateY(180deg);
-}
-
-.team-face-kicker {
-    margin-bottom: 8px;
-    color: #8fc4ff;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.team-card .team-face-back h3 {
-    margin: 0 0 4px;
-    color: #ffffff;
-    font-size: 19px;
-    line-height: 1.3;
-}
-
-.team-face-back .team-role {
-    margin: 6px 0 14px;
-    color: #9fcbff;
-    background: rgba(22, 128, 255, .18);
-    border-color: rgba(143, 196, 255, .3);
-}
-
-.team-card .team-face-back p {
-    color: #c9d8ec;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.team-face-skills-label {
-    margin: 16px 0 8px;
-    color: #8fc4ff;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.team-face-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-}
-
-.team-face-skills li {
-    padding: 5px 10px;
-    color: #dbe9fb;
-    font-size: 12px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, .08);
-    border: 1px solid rgba(255, 255, 255, .13);
-    border-radius: 30px;
 }
 
 .team-flip-back {
@@ -1594,31 +1532,6 @@ html.tt-modal-open body {
     border-radius: 50%;
 }
 
-/* Details */
-.profile-details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 22px;
-    margin: 0;
-}
-
-.profile-details dt {
-    margin-bottom: 2px;
-    color: #647995;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.profile-details dd {
-    margin: 0;
-    color: #10213b;
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
 /* Back to team button (stays visible at the bottom while scrolling) */
 .profile-modal-back {
     position: sticky;
@@ -1713,10 +1626,6 @@ html.tt-modal-open body {
 }
 
 @media (max-width: 520px) {
-    .profile-details {
-        grid-template-columns: 1fr;
-    }
-
     .profile-modal-section p {
         font-size: 15px;
     }
@@ -1734,5 +1643,182 @@ html.tt-modal-open body {
     .profile-modal-close:hover {
         transition: none;
         transform: none;
+    }
+}
+
+
+
+/* ---------- STEP 9: TEAM CARD REFINEMENT ---------- */
+/* Front = photo + role only. Back = icon, name, role, short intro.
+   Everything else lives in the full profile window. */
+
+/* ----- Front ----- */
+
+.team-face-front {
+    justify-content: center;
+    padding: 30px 20px 26px;
+}
+
+.team-card .team-front-role {
+    margin: 4px 0 0;
+    color: #10213b;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Small blue bar under the role that grows on hover */
+.team-front-role::after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin: 10px auto 0;
+    background: linear-gradient(90deg, #0866df, #5aa8ff);
+    border-radius: 3px;
+    transition: width .35s ease;
+}
+
+.team-flip:hover .team-front-role::after {
+    width: 60px;
+}
+
+.team-face-front .team-flip-btn {
+    margin-top: 16px;
+}
+
+.team-flip:hover .team-flip-btn i {
+    transform: rotate(180deg);
+}
+
+/* Photo ring glows when you point at a card */
+.team-flip:not(.is-flipped):hover .team-photo-wrap {
+    box-shadow: 0 0 0 7px rgba(22, 128, 255, .12), 0 14px 34px rgba(8, 102, 223, .35);
+}
+
+
+/* ----- Back ----- */
+
+.team-face-back {
+    align-items: center;
+    padding: 28px 22px 22px;
+    text-align: center;
+}
+
+.team-back-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    margin-bottom: 16px;
+    color: #ffffff;
+    font-size: 23px;
+    background: linear-gradient(135deg, #0866df, #5aa8ff);
+    border-radius: 17px;
+    box-shadow: 0 10px 24px rgba(22, 128, 255, .4);
+}
+
+.team-card .team-face-back h3 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 20px;
+}
+
+.team-face-back .team-role {
+    margin: 8px 0 14px;
+}
+
+.team-card .team-face-back p {
+    color: #c9def7;
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+/* "Flip back" is now a small quiet button under the main one */
+.team-face-back .team-flip-back {
+    width: auto;
+    margin-top: 8px;
+    padding: 8px 14px;
+    color: #9fcbff;
+    font-size: 12.5px;
+    background: transparent;
+    border-color: transparent;
+    border-radius: 30px;
+}
+
+.team-face-back .team-flip-back:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, .1);
+    border-color: transparent;
+}
+
+/* The back's content appears one line at a time after the card has turned */
+.team-face-back > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.team-flip.is-flipped .team-face-back > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.team-flip.is-flipped .team-face-back > :nth-child(1) { transition-delay: .30s; }
+.team-flip.is-flipped .team-face-back > :nth-child(2) { transition-delay: .38s; }
+.team-flip.is-flipped .team-face-back > :nth-child(3) { transition-delay: .46s; }
+.team-flip.is-flipped .team-face-back > :nth-child(4) { transition-delay: .54s; }
+.team-flip.is-flipped .team-face-back > :nth-child(5) { transition-delay: .62s; }
+.team-flip.is-flipped .team-face-back > :nth-child(6) { transition-delay: .70s; }
+
+
+/* ----- Full profile window: one program line + staged reveal ----- */
+
+.profile-modal-program {
+    margin: 12px 0 0;
+    color: #9fb6d4;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+@keyframes ttSectionIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes ttPhotoIn {
+    from { opacity: 0; transform: scale(.82); }
+    to   { opacity: 1; transform: none; }
+}
+
+.profile-modal[open]:not(.is-closing) .profile-modal-photo {
+    animation: ttPhotoIn .6s cubic-bezier(.2, .8, .2, 1) .12s both;
+}
+
+.profile-modal[open]:not(.is-closing) .profile-modal-main > * {
+    animation: ttSectionIn .5s ease both;
+}
+
+.profile-modal[open]:not(.is-closing) .profile-modal-main > :nth-child(1) { animation-delay: .18s; }
+.profile-modal[open]:not(.is-closing) .profile-modal-main > :nth-child(2) { animation-delay: .26s; }
+.profile-modal[open]:not(.is-closing) .profile-modal-main > :nth-child(3) { animation-delay: .34s; }
+.profile-modal[open]:not(.is-closing) .profile-modal-main > :nth-child(4) { animation-delay: .42s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .team-face-back > *,
+    .team-flip.is-flipped .team-face-back > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        transition-delay: 0s;
+    }
+
+    .profile-modal[open]:not(.is-closing) .profile-modal-photo,
+    .profile-modal[open]:not(.is-closing) .profile-modal-main > * {
+        animation: none;
     }
 }
