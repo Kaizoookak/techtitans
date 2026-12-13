@@ -178,120 +178,11 @@ body {
 }
 
 
-/* ----- Our Skills (was 8-11px, now 11.5-15px) ----- */
+/* ----- Our Skills heading ----- */
 
 .skills-section .skills-section-heading p {
     font-size: 15px !important;
     line-height: 1.6 !important;
-}
-
-@media (min-width: 761px) {
-    .skills-section .skills-unified-card .skills-showcase {
-        grid-template-columns: 270px minmax(0, 1fr) !important;
-    }
-}
-
-.skills-section .skills-unified-card .skills-member-button {
-    gap: 12px !important;
-    min-height: 68px !important;
-    padding: 10px 12px !important;
-}
-
-.skills-section .skills-unified-card .skills-member-button img {
-    flex-basis: 44px !important;
-    width: 44px !important;
-    height: 44px !important;
-}
-
-.skills-section .skills-unified-card .skills-member-button-text strong {
-    font-size: 13.5px !important;
-    line-height: 1.3 !important;
-}
-
-.skills-section .skills-unified-card .skills-member-button-text small {
-    font-size: 12px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-panel {
-    padding: 24px 28px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-kicker {
-    font-size: 12px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-heading h3 {
-    font-size: 24px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-subtitle {
-    font-size: 13px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-list {
-    gap: 14px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-item {
-    padding: 16px 18px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-item-top h4 {
-    font-size: 15px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-item-top strong {
-    font-size: 14px !important;
-}
-
-.skills-section .skills-unified-card .skills-progress-track {
-    height: 8px !important;
-    margin-bottom: 12px !important;
-}
-
-.skills-section .skills-unified-card .skills-detail-item p {
-    color: #52667f !important;
-    font-size: 13px !important;
-    line-height: 1.65 !important;
-    margin-bottom: 12px !important;
-}
-
-.skills-section .skills-unified-card .skills-tech-tags {
-    gap: 6px !important;
-}
-
-.skills-section .skills-unified-card .skills-tech-tags span {
-    padding: 5px 10px !important;
-    font-size: 11.5px !important;
-}
-
-.skills-section .skills-unified-card .skills-group-card {
-    padding: 20px 26px 18px !important;
-}
-
-.skills-section .skills-unified-card .skills-group-icon {
-    flex-basis: 40px !important;
-    width: 40px !important;
-    height: 40px !important;
-}
-
-.skills-section .skills-unified-card .skills-group-heading h3 {
-    font-size: 17px !important;
-}
-
-.skills-section .skills-unified-card .skills-group-heading p {
-    font-size: 13px !important;
-}
-
-.skills-section .skills-unified-card .skills-group-tags span {
-    padding: 7px 12px !important;
-    font-size: 12.5px !important;
-}
-
-.skills-section .skills-unified-card .skills-assessment-note {
-    padding: 10px 14px !important;
-    color: #5b6e87 !important;
-    font-size: 12px !important;
 }
 
 
@@ -402,14 +293,6 @@ body {
 /* ----- Phones ----- */
 
 @media (max-width: 760px) {
-    .skills-section .skills-unified-card .skills-detail-panel {
-        padding: 18px 16px !important;
-    }
-
-    .skills-section .skills-unified-card .skills-member-button {
-        flex: 0 0 190px !important;
-    }
-
     .contact-section .contact-panel {
         gap: 28px;
         padding: 26px 20px;
@@ -469,25 +352,6 @@ body {
 }
 
 
-/* Our Skills: bars and cards wait until the card is on screen,
-   then appear one after another. */
-.tt-anim .skills-section:not(.is-in-view) .skills-unified-card .skills-detail-item,
-.tt-anim .skills-section:not(.is-in-view) .skills-unified-card .skills-progress-track > span {
-    animation-play-state: paused;
-}
-
-.skills-unified-card .skills-detail-item:nth-child(2) { animation-delay: .08s; }
-.skills-unified-card .skills-detail-item:nth-child(3) { animation-delay: .16s; }
-.skills-unified-card .skills-detail-item:nth-child(4) { animation-delay: .24s; }
-.skills-unified-card .skills-detail-item:nth-child(5) { animation-delay: .32s; }
-.skills-unified-card .skills-detail-item:nth-child(6) { animation-delay: .40s; }
-
-.skills-unified-card .skills-detail-item:nth-child(1) .skills-progress-track > span { animation-delay: .20s; }
-.skills-unified-card .skills-detail-item:nth-child(2) .skills-progress-track > span { animation-delay: .28s; }
-.skills-unified-card .skills-detail-item:nth-child(3) .skills-progress-track > span { animation-delay: .36s; }
-.skills-unified-card .skills-detail-item:nth-child(4) .skills-progress-track > span { animation-delay: .44s; }
-.skills-unified-card .skills-detail-item:nth-child(5) .skills-progress-track > span { animation-delay: .52s; }
-.skills-unified-card .skills-detail-item:nth-child(6) .skills-progress-track > span { animation-delay: .60s; }
 
 
 /* Buttons: a soft light sweep on hover */
@@ -1824,4 +1688,981 @@ html.tt-modal-open body {
 
 @media (hover: none), (pointer: coarse) {
     .team-face-front { cursor: pointer; }
+}
+
+
+/* ====================================================================
+   STEP 11: SKILLS REDESIGN
+   Individual Team Skills: light profile panels in a 2 x 2 grid,
+                           segmented meters that fill up, one open skill.
+   Our Group Skills:       a dark band with a slow horizontal ticker.
+   ==================================================================== */
+
+/* ---------- Individual Team Skills ---------- */
+
+.sk-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    max-width: 1080px;
+    margin: 6px auto 22px;
+    color: #10213b;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.sk-subtitle::before,
+.sk-subtitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bcd4f5);
+}
+
+.sk-subtitle::after {
+    transform: scaleX(-1);
+}
+
+.sk-profiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1080px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.sk-profile {
+    position: relative;
+    padding: 24px 26px 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e1ebfa;
+    border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(16, 33, 59, .07);
+    transition: box-shadow .35s ease, border-color .35s ease, transform .35s ease;
+}
+
+/* a thin blue edge along the top */
+.sk-profile::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0866df, #5aa8ff);
+}
+
+.sk-profile:hover {
+    border-color: #b9d7ff;
+    box-shadow: 0 22px 46px rgba(8, 102, 223, .14);
+    transform: translateY(-3px);
+}
+
+.sk-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+}
+
+.sk-avatar {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #1680ff, 0 8px 18px rgba(8, 102, 223, .22);
+}
+
+.sk-who {
+    min-width: 0;
+    flex: 1;
+}
+
+.sk-who h3 {
+    margin: 0 0 4px;
+    color: #10213b;
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.sk-role {
+    display: inline-block;
+    padding: 3px 10px;
+    color: #0866df;
+    font-size: 12px;
+    font-weight: 700;
+    background: #edf5ff;
+    border-radius: 20px;
+}
+
+.sk-count {
+    flex: 0 0 auto;
+    color: #5f7390;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.sk-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sk-row {
+    border-top: 1px solid #eaf1fc;
+}
+
+.sk-row-btn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 9px;
+    width: 100%;
+    padding: 14px 2px 12px;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+.sk-row-name {
+    color: #10213b;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color .25s ease;
+}
+
+.sk-row-pct {
+    color: #0866df;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.sk-row-chev {
+    color: #8fa6c4;
+    font-size: 11px;
+    transition: transform .35s ease, color .25s ease;
+}
+
+.sk-row-btn:hover .sk-row-name,
+.sk-row.is-open .sk-row-name {
+    color: #0866df;
+}
+
+.sk-row.is-open .sk-row-chev {
+    color: #0866df;
+    transform: rotate(180deg);
+}
+
+.sk-row-btn:focus-visible {
+    outline: 3px solid #1680ff;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* The meter is cut into ten segments, so it reads like a gauge */
+.sk-meter {
+    grid-column: 1 / -1;
+    display: block;
+    height: 8px;
+    overflow: hidden;
+    background: #e6eefb;
+    border-radius: 4px;
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(10% - 3px), transparent calc(10% - 3px), transparent 10%);
+    mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(10% - 3px), transparent calc(10% - 3px), transparent 10%);
+}
+
+.sk-meter-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #8ec3ff, #6fb2ff);
+    transform: scaleX(var(--lv, 1));
+    transform-origin: left center;
+    transition: background .4s ease;
+}
+
+.sk-row.is-open .sk-meter-fill,
+.sk-row-btn:hover .sk-meter-fill {
+    background: linear-gradient(90deg, #0866df, #4aa3ff);
+}
+
+/* Description and tools: folded away unless the row is open (needs the script) */
+.sk-row-more {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.sk-row-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.tt-sk-ready .sk-row-more {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .4s ease, opacity .3s ease;
+}
+
+.tt-sk-ready .sk-row.is-open .sk-row-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.sk-row-inner p {
+    max-width: none;
+    margin: 0 0 10px;
+    color: #52667f;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+.sk-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 14px;
+}
+
+.sk-tags span {
+    padding: 4px 10px;
+    color: #0866df;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #f1f7ff;
+    border: 1px solid #d9e8ff;
+    border-radius: 20px;
+}
+
+.skills-section .skills-assessment-note {
+    max-width: 760px;
+    margin: 22px auto 0;
+    color: #5b6e87 !important;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Panels rise one after another, then their meters fill in order */
+.tt-anim .sk-profile .sk-meter-fill {
+    transform: scaleX(0);
+}
+
+.tt-anim .sk-profile.is-in .sk-meter-fill {
+    transform: scaleX(var(--lv, 1));
+    transition: transform 1s cubic-bezier(.22, .8, .24, 1) .35s, background .4s ease;
+}
+
+.tt-anim .sk-profile.is-in .sk-row:nth-child(2) .sk-meter-fill { transition-delay: .48s, 0s; }
+.tt-anim .sk-profile.is-in .sk-row:nth-child(3) .sk-meter-fill { transition-delay: .61s, 0s; }
+.tt-anim .sk-profile.is-in .sk-row:nth-child(4) .sk-meter-fill { transition-delay: .74s, 0s; }
+
+
+/* ---------- Our Group Skills ---------- */
+/* A slim dark band: a short heading and ONE line that slides from right to left
+   and never stops (not even on hover). Kept low so it saves vertical space. */
+
+.skills-group-section {
+    padding: 34px 0 30px;
+    color: #ffffff;
+    background:
+        radial-gradient(ellipse 60% 120% at 50% 0%, rgba(22, 128, 255, .22), transparent 70%),
+        linear-gradient(180deg, #07162d 0%, #0a2147 55%, #07162d 100%);
+}
+
+/* the shared section dots/glow are for light sections */
+.skills-group-section::before,
+.skills-group-section::after {
+    display: none;
+}
+
+.skills-group-section .gs-heading {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    padding: 0 7%;
+}
+
+.skills-group-section .section-label {
+    display: block;
+    margin-bottom: 4px;
+    color: #7fb8ff;
+    font-size: 12px;
+}
+
+.skills-group-section h2 {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.skills-group-section .gs-heading p {
+    margin: 0 auto;
+    color: #a9c4ea;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.gs-marquee {
+    position: relative;
+    padding: 14px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(143, 196, 255, .14);
+    border-bottom: 1px solid rgba(143, 196, 255, .14);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* Without the script, the skills simply wrap in the middle of the page */
+.gs-track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 28px;
+    margin: 0;
+    padding: 0 7%;
+    list-style: none;
+}
+
+.gs-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #e8f1ff;
+    font-size: 15.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gs-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: #ffffff;
+    font-size: 16px;
+    background: linear-gradient(135deg, rgba(8, 102, 223, .85), rgba(90, 168, 255, .5));
+    border: 1px solid rgba(143, 196, 255, .3);
+    border-radius: 10px;
+}
+
+/* With the script: one long line, right to left, forever.
+   There is deliberately no pause rule: hovering does not stop it. */
+.tt-gs-ready .gs-track {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0;
+    width: max-content;
+    padding: 0;
+    animation: gsSlide var(--gs-duration, 60s) linear infinite;
+    will-change: transform;
+}
+
+.tt-gs-ready .gs-item {
+    margin-right: 44px;
+}
+
+@keyframes gsSlide {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(calc(var(--gs-shift, 50%) * -1), 0, 0); }
+}
+
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 760px) {
+    .sk-profiles {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .sk-profile {
+        padding: 22px 18px 10px;
+    }
+
+    .sk-subtitle {
+        font-size: 13px;
+    }
+
+    .skills-group-section {
+        padding: 28px 0 24px;
+    }
+
+    .skills-group-section h2 {
+        font-size: 24px;
+    }
+
+    .gs-item {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .gs-icon {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+        border-radius: 9px;
+    }
+
+    .tt-gs-ready .gs-item {
+        margin-right: 32px;
+    }
+}
+
+
+/* ---------- Reduced motion: the ticker becomes a calm row you can scroll ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-profile,
+    .sk-profile:hover {
+        transform: none;
+    }
+
+    .sk-meter-fill,
+    .sk-row-more,
+    .sk-row-chev {
+        transition: none;
+    }
+
+    .gs-marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .gs-track {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        width: max-content;
+        padding: 0 7%;
+    }
+
+}
+
+
+/* ====================================================================
+   STEP 12: LIGHT / DARK MODE
+   The normal look (no data-theme, or "light") is the website as it has
+   always been. Pressing the moon in the header sets data-theme="dark" on
+   <html>, and everything below re-colours the page: deep navy
+   backgrounds, raised navy cards, soft white text and the same blues.
+   ==================================================================== */
+
+/* ---------- The toggle button ---------- */
+
+.theme-toggle {
+    position: relative;
+    display: inline-grid;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    place-items: center;
+    color: #cfe3ff;
+    cursor: pointer;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(143, 196, 255, .35);
+    border-radius: 50%;
+    transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease;
+}
+
+.theme-toggle:hover {
+    color: #ffffff;
+    background: rgba(22, 128, 255, .4);
+    border-color: rgba(143, 196, 255, .7);
+    transform: rotate(14deg);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #8fc4ff;
+    outline-offset: 3px;
+}
+
+/* both icons sit in the same spot; the one for the OTHER mode is shown */
+.theme-toggle .theme-icon {
+    grid-area: 1 / 1;
+    width: 20px;
+    height: 20px;
+    transition: transform .5s cubic-bezier(.4, 1.4, .5, 1), opacity .3s ease;
+}
+
+.theme-toggle .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.4);
+}
+
+html[data-theme="dark"] .theme-toggle .theme-icon-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(.4);
+}
+
+html[data-theme="dark"] .theme-toggle .theme-icon-sun {
+    opacity: 1;
+    transform: none;
+}
+
+/* On phones the button sits next to the menu button */
+@media (max-width: 900px) {
+    .theme-toggle {
+        order: 1;
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+        margin-right: -8px;
+    }
+
+    .nav-toggle {
+        order: 2;
+    }
+}
+
+/* A short colour fade while switching (added by header-effects.js, removed after 0.5 s) */
+html.tt-theme-fade *,
+html.tt-theme-fade *::before,
+html.tt-theme-fade *::after {
+    transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease !important;
+}
+
+
+/* ---------- Dark mode ---------- */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --tt-bg: #08121f;
+    --tt-surface: #0f2038;
+    --tt-border: rgba(143, 196, 255, .16);
+    --tt-text: #e8f0fc;
+    --tt-text-muted: #a3b8d6;
+}
+
+html[data-theme="dark"] body {
+    color: #e8f0fc;
+    background: #08121f;
+}
+
+/* ----- Header: a fine edge so it stays distinct from the dark page ----- */
+
+html[data-theme="dark"] .site-header {
+    border-bottom: 1px solid rgba(143, 196, 255, .12);
+}
+
+/* ----- Section backgrounds ----- */
+
+html[data-theme="dark"] .hero {
+    background:
+        radial-gradient(circle at 83% 35%, rgba(22, 128, 255, .2), transparent 38%),
+        linear-gradient(180deg, #0a1830 0%, #08121f 100%);
+}
+
+html[data-theme="dark"] .content-section:not(.skills-group-section):not(.contact-section) {
+    background: linear-gradient(180deg, #0a1627 0%, #08121f 100%);
+}
+
+html[data-theme="dark"] .team-section {
+    background: linear-gradient(180deg, #0b1a30 0%, #09152a 100%);
+}
+
+/* style.css forces the light skills background with !important, so this one needs it too */
+html[data-theme="dark"] .skills-section {
+    background: linear-gradient(180deg, #09152a 0%, #0a1830 100%) !important;
+}
+
+html[data-theme="dark"] .contact-section {
+    background: linear-gradient(180deg, #08121f 0%, #0a1627 100%);
+}
+
+/* the soft dots / blueprint lines stay, a little fainter on dark */
+html[data-theme="dark"] .content-section::after {
+    opacity: .55;
+}
+
+/* ----- Headings, paragraphs and labels in the light-themed sections ----- */
+
+html[data-theme="dark"] :is(.hero, .about-section, .team-section, .skills-section, .projects-section) :is(h1, h2, h3, h4) {
+    color: #f2f7ff;
+}
+
+html[data-theme="dark"] :is(.hero, .about-section, .team-section, .skills-section, .projects-section) p {
+    color: #a3b8d6;
+}
+
+html[data-theme="dark"] :is(.hero, .about-section, .team-section, .skills-section, .projects-section) .section-label,
+html[data-theme="dark"] .about-mini-label {
+    color: #6db3ff;
+}
+
+html[data-theme="dark"] .hero :is(h1, h2) span {
+    color: #5aaaff;
+}
+
+html[data-theme="dark"] .hero h2 {
+    color: #c4d6ee;
+}
+
+html[data-theme="dark"] .hero .section-label {
+    background: rgba(22, 128, 255, .14);
+    border-color: rgba(143, 196, 255, .25);
+}
+
+/* ----- Home ----- */
+
+html[data-theme="dark"] .hero .btn-secondary,
+html[data-theme="dark"] .hero-focus-tags span {
+    color: #e8f0fc;
+    background: #0f2038;
+    border-color: rgba(143, 196, 255, .22);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .hero .btn-secondary:hover {
+    background: #163058;
+}
+
+html[data-theme="dark"] .hero-image {
+    background: linear-gradient(145deg, #14305a, #0b1c36);
+    border-color: rgba(143, 196, 255, .2);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+}
+
+/* ----- About ----- */
+
+html[data-theme="dark"] .highlight-card {
+    background: #0f2038;
+    border-color: rgba(143, 196, 255, .16);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .3);
+}
+
+html[data-theme="dark"] .highlight-card:hover {
+    border-color: rgba(143, 196, 255, .4);
+}
+
+/* ----- Team: the front of each card (the back is already dark) ----- */
+
+html[data-theme="dark"] .team-face-front {
+    background: #0f2038;
+    border-color: rgba(143, 196, 255, .18);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}
+
+html[data-theme="dark"] .team-card .team-front-role {
+    color: #f2f7ff;
+}
+
+html[data-theme="dark"] .team-flip-hint {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .14);
+    border-color: rgba(143, 196, 255, .25);
+}
+
+html[data-theme="dark"] .team-flip:hover .team-flip-hint {
+    color: #ffffff;
+    background: #0866df;
+    border-color: #0866df;
+}
+
+html[data-theme="dark"] .team-photo-wrap {
+    box-shadow: 0 0 0 4px #0f2038;
+}
+
+/* ----- Individual team skills ----- */
+
+html[data-theme="dark"] .sk-subtitle {
+    color: #cfe0f7;
+}
+
+html[data-theme="dark"] .sk-subtitle::before,
+html[data-theme="dark"] .sk-subtitle::after {
+    background: linear-gradient(90deg, transparent, rgba(143, 196, 255, .35));
+}
+
+html[data-theme="dark"] .sk-profile {
+    background: #0f2038;
+    border-color: rgba(143, 196, 255, .16);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}
+
+html[data-theme="dark"] .sk-profile:hover {
+    border-color: rgba(143, 196, 255, .4);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, .5);
+}
+
+html[data-theme="dark"] .sk-avatar {
+    border-color: #0f2038;
+}
+
+html[data-theme="dark"] .sk-role {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .16);
+}
+
+html[data-theme="dark"] .sk-count {
+    color: #8aa2c4;
+}
+
+html[data-theme="dark"] .sk-row {
+    border-top-color: rgba(143, 196, 255, .12);
+}
+
+html[data-theme="dark"] .sk-row-name {
+    color: #e8f0fc;
+}
+
+html[data-theme="dark"] .sk-row-pct {
+    color: #6db3ff;
+}
+
+html[data-theme="dark"] .sk-row-chev {
+    color: #7d95b8;
+}
+
+html[data-theme="dark"] .sk-row-btn:hover .sk-row-name,
+html[data-theme="dark"] .sk-row.is-open .sk-row-name,
+html[data-theme="dark"] .sk-row.is-open .sk-row-chev {
+    color: #6db3ff;
+}
+
+html[data-theme="dark"] .sk-meter {
+    background: rgba(143, 196, 255, .14);
+}
+
+html[data-theme="dark"] .sk-meter-fill {
+    background: linear-gradient(90deg, #2c6fba, #4a93de);
+}
+
+html[data-theme="dark"] .sk-row.is-open .sk-meter-fill,
+html[data-theme="dark"] .sk-row-btn:hover .sk-meter-fill {
+    background: linear-gradient(90deg, #1680ff, #8fc4ff);
+}
+
+html[data-theme="dark"] .sk-row-inner p {
+    color: #a3b8d6;
+}
+
+html[data-theme="dark"] .sk-tags span {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .12);
+    border-color: rgba(143, 196, 255, .25);
+}
+
+html[data-theme="dark"] .skills-section .skills-assessment-note {
+    color: #8aa2c4 !important;
+}
+
+/* ----- Projects ----- */
+
+html[data-theme="dark"] .project-card {
+    background: #0f2038;
+    border-color: rgba(143, 196, 255, .16);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}
+
+html[data-theme="dark"] .project-card:hover {
+    border-color: rgba(143, 196, 255, .4);
+}
+
+html[data-theme="dark"] .project-image-link {
+    background: #0b1a30;
+}
+
+html[data-theme="dark"] .project-status-progress {
+    color: #fcd34d;
+    background: rgba(245, 158, 11, .16);
+    border-color: rgba(245, 158, 11, .35);
+}
+
+html[data-theme="dark"] .project-status-active {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .16);
+    border-color: rgba(143, 196, 255, .3);
+}
+
+html[data-theme="dark"] .tech-tags span {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .12);
+    border-color: rgba(143, 196, 255, .25);
+}
+
+html[data-theme="dark"] .project-link {
+    color: #6db3ff;
+}
+
+/* ----- Contact: the panel is already dark, so it just gets a fine edge ----- */
+
+html[data-theme="dark"] .contact-panel {
+    border: 1px solid rgba(143, 196, 255, .16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+
+/* ----- Full profile window ----- */
+
+html[data-theme="dark"] .profile-modal {
+    color: #e8f0fc;
+}
+
+html[data-theme="dark"] .profile-modal-card {
+    background: #0e1d34;
+    border: 1px solid rgba(143, 196, 255, .18);
+}
+
+html[data-theme="dark"] .profile-modal-section h3 {
+    color: #6db3ff;
+}
+
+html[data-theme="dark"] .profile-modal-section p {
+    color: #b6c8e2;
+}
+
+html[data-theme="dark"] .profile-skill-list li {
+    background: #132a49;
+    border-color: rgba(143, 196, 255, .16);
+}
+
+html[data-theme="dark"] .profile-skill-list strong {
+    color: #f2f7ff;
+}
+
+html[data-theme="dark"] .profile-skill-list li p {
+    color: #a3b8d6;
+}
+
+html[data-theme="dark"] .profile-skill-tools span {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .12);
+    border-color: rgba(143, 196, 255, .25);
+}
+
+html[data-theme="dark"] .profile-resp-list li {
+    color: #c4d6ee;
+}
+
+html[data-theme="dark"] .profile-resp-list li::before {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .22);
+}
+
+html[data-theme="dark"] .profile-modal-close {
+    border-color: #0e1d34;
+    background: #0866df;
+}
+
+/* ----- Small things ----- */
+
+html[data-theme="dark"] ::selection {
+    color: #ffffff;
+    background: rgba(22, 128, 255, .55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-toggle .theme-icon {
+        transition: none;
+    }
+
+    .theme-toggle:hover {
+        transform: none;
+    }
+}
+
+
+/* ====================================================================
+   STEP 13: BACKGROUND ANIMATION FOR THE WHOLE PAGE
+   js/background.js adds a quiet, interactive dot network behind every
+   section (the hero is the reference). This part styles that canvas,
+   makes the existing glows drift with scrolling, and tunes both themes.
+   ==================================================================== */
+
+/* The canvas behind each section: always under the content, never clickable */
+.section-network {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    animation: ttNetworkFade 1.6s ease .2s forwards;
+
+    /* fades out at the top and bottom, so sections melt into each other */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+/* Scroll parallax: js/background.js sets --tt-par (-1 to 1) on each section.
+   "translate" is a separate property, so it never fights the drift animations. */
+.content-section::before {
+    translate: 0 calc(var(--tt-par, 0) * -36px);
+
+    /* the glow also fades toward the top and bottom edge (no hard line between sections) */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 80%, transparent 100%);
+}
+
+.content-section::after {
+    translate: 0 calc(var(--tt-par, 0) * -14px);
+}
+
+.hero-home::after {
+    translate: 0 calc(var(--tt-par, 0) * -30px);
+}
+
+/* ----- Dark mode: slightly brighter, still soft ----- */
+
+html[data-theme="dark"] .content-section::before {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(22, 128, 255, .18), transparent 34%),
+        radial-gradient(circle at 88% 78%, rgba(8, 102, 223, .16), transparent 36%);
+}
+
+html[data-theme="dark"] .content-section::after {
+    background-image: radial-gradient(rgba(143, 196, 255, .14) 1.3px, transparent 1.5px);
+}
+
+html[data-theme="dark"] .skills-section::after {
+    background-image:
+        linear-gradient(rgba(143, 196, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(143, 196, 255, .06) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .hero-home::after {
+    background:
+        radial-gradient(circle at 20% 30%, rgba(22, 128, 255, .2), transparent 38%),
+        radial-gradient(circle at 78% 70%, rgba(8, 102, 223, .16), transparent 40%);
+}
+
+/* ----- Calmer on phones: smaller canvas effect, no parallax work ----- */
+
+@media (max-width: 760px) {
+    .section-network {
+        opacity: .85;
+    }
+
+    .content-section::before,
+    .content-section::after,
+    .hero-home::after {
+        translate: none;
+    }
+}
+
+/* ----- Reduce motion: still picture only ----- */
+
+@media (prefers-reduced-motion: reduce) {
+    .section-network {
+        animation: none;
+        opacity: 1;
+    }
+
+    .content-section::before,
+    .content-section::after,
+    .hero-home::after {
+        translate: none;
+    }
 }

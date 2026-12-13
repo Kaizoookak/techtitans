@@ -345,7 +345,8 @@ get_header();
             'skills' => array(
                 array('name' => 'Project Coordination', 'level' => 80, 'description' => 'Organizes team activities, monitors progress, and keeps project tasks moving toward their goals.', 'tools' => array('Task Planning', 'Team Coordination', 'Progress Tracking')),
                 array('name' => 'Documentation', 'level' => 75, 'description' => 'Maintains clear project records and prepares organized reports and supporting documents.', 'tools' => array('Project Records', 'Requirements', 'Reports')),
-                array('name' => 'Team Communication', 'level' => 85, 'description' => 'Helps team members stay informed and work together through clear communication.', 'tools' => array('Task Delegation', 'Collaboration', 'Presentations'))
+                array('name' => 'Team Communication', 'level' => 85, 'description' => 'Helps team members stay informed and work together through clear communication.', 'tools' => array('Task Delegation', 'Collaboration', 'Presentations')),
+                array('name' => 'Risk & Time Management', 'level' => 75, 'description' => 'Plans schedules and deadlines, notices possible problems early, and keeps the project on track.', 'tools' => array('Scheduling', 'Deadlines', 'Risk Awareness'))
             ),
         ),
         array(
@@ -355,7 +356,8 @@ get_header();
             'skills' => array(
                 array('name' => 'HTML & CSS', 'level' => 75, 'description' => 'Builds page structures and styles responsive layouts for the portfolio and web interfaces.', 'tools' => array('HTML5', 'CSS3', 'Responsive Design')),
                 array('name' => 'PHP & WordPress', 'level' => 70, 'description' => 'Works with WordPress theme files, PHP templates, and custom website functionality.', 'tools' => array('PHP', 'WordPress', 'Theme Development')),
-                array('name' => 'JavaScript', 'level' => 60, 'description' => 'Adds interactive behavior to pages, including navigation and dynamic interface updates.', 'tools' => array('JavaScript', 'DOM', 'Event Handling'))
+                array('name' => 'JavaScript', 'level' => 60, 'description' => 'Adds interactive behavior to pages, including navigation and dynamic interface updates.', 'tools' => array('JavaScript', 'DOM', 'Event Handling')),
+                array('name' => 'Debugging & Testing', 'level' => 65, 'description' => 'Tests pages on different devices, finds what is broken, and fixes it so the website keeps working.', 'tools' => array('Testing', 'Troubleshooting', 'Responsive Checks'))
             ),
         ),
         array(
@@ -365,7 +367,8 @@ get_header();
             'skills' => array(
                 array('name' => 'Requirements Analysis', 'level' => 80, 'description' => 'Gathers information and identifies the needs that a proposed system should address.', 'tools' => array('Interviewing', 'Requirements', 'Process Analysis')),
                 array('name' => 'System Planning', 'level' => 75, 'description' => 'Helps define system workflows, features, and the steps needed for implementation.', 'tools' => array('Workflow Design', 'Use Cases', 'Feature Planning')),
-                array('name' => 'Problem Analysis', 'level' => 75, 'description' => 'Studies issues, compares possible solutions, and helps the team make informed decisions.', 'tools' => array('Research', 'Critical Thinking', 'Evaluation'))
+                array('name' => 'Problem Analysis', 'level' => 75, 'description' => 'Studies issues, compares possible solutions, and helps the team make informed decisions.', 'tools' => array('Research', 'Critical Thinking', 'Evaluation')),
+                array('name' => 'System Modeling', 'level' => 70, 'description' => 'Turns requirements into simple diagrams that show how the system and its data fit together.', 'tools' => array('Flowcharts', 'Data Flow Diagrams', 'ERD'))
             ),
         ),
         array(
@@ -375,7 +378,8 @@ get_header();
             'skills' => array(
                 array('name' => 'Technical Documentation', 'level' => 85, 'description' => 'Prepares organized documents that explain system features, processes, and project work.', 'tools' => array('User Guides', 'System Documents', 'Reports')),
                 array('name' => 'Technical Communication', 'level' => 80, 'description' => 'Presents technical information in a clear and understandable way for different audiences.', 'tools' => array('Editing', 'Presentations', 'Clear Writing')),
-                array('name' => 'Content Organization', 'level' => 80, 'description' => 'Arranges information into a consistent structure that is easy to read and follow.', 'tools' => array('Formatting', 'Information Management', 'Content Planning'))
+                array('name' => 'Content Organization', 'level' => 80, 'description' => 'Arranges information into a consistent structure that is easy to read and follow.', 'tools' => array('Formatting', 'Information Management', 'Content Planning')),
+                array('name' => 'Proofreading & Quality Review', 'level' => 80, 'description' => 'Checks documents for clear wording, correct grammar, and consistent formatting before they are shared.', 'tools' => array('Grammar Check', 'Consistency', 'Fact Checking'))
             ),
         )
     );
@@ -476,157 +480,175 @@ get_header();
             <p>Explore the individual strengths and technical skills of our team.</p>
         </div>
 
-        <div class="skills-unified-card">
-        <div class="skills-showcase" data-skills-showcase>
-            <div class="skills-member-list" role="group" aria-label="Select a team member">
-                <?php foreach ($skills_members as $index => $member) : ?>
-                    <button
-                        class="skills-member-button<?php echo 0 === $index ? ' is-active' : ''; ?>"
-                        type="button"
-                        data-member-index="<?php echo esc_attr($index); ?>"
-                        aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>"
-                    >
+        <h3 class="sk-subtitle"><span>Individual Team Skills</span></h3>
+
+        <!-- Four profile panels in a 2 x 2 grid. Each panel keeps ONE person's skills. -->
+        <div class="sk-profiles" data-sk-profiles>
+            <?php foreach ($skills_members as $m_index => $member) : ?>
+                <article class="sk-profile">
+                    <header class="sk-head">
                         <img
+                            class="sk-avatar"
                             src="<?php echo esc_url($images . $member['photo']); ?>"
-                            alt=""
-                            width="42"
-                            height="42"
+                            alt="<?php echo esc_attr($member['name']); ?>"
+                            width="56"
+                            height="56"
                             loading="lazy"
                         >
-                        <span class="skills-member-button-text">
-                            <strong><?php echo esc_html($member['name']); ?></strong>
-                            <small><?php echo esc_html($member['role']); ?></small>
-                        </span>
-                        <span class="skills-member-indicator" aria-hidden="true"></span>
-                    </button>
-                <?php endforeach; ?>
-            </div>
-
-            <div class="skills-detail-panel" aria-live="polite" aria-atomic="false">
-                <div class="skills-detail-scroll" data-skills-detail-scroll tabindex="0" aria-label="Selected member skill details">
-                    <div class="skills-detail-heading">
-                        <div>
-                            <span class="skills-detail-kicker" data-member-role><?php echo esc_html($skills_members[0]['role']); ?></span>
-                            <h3 data-member-name><?php echo esc_html($skills_members[0]['name']); ?></h3>
-                            <p class="skills-detail-subtitle"><span data-skill-count>3</span> core skills</p>
+                        <div class="sk-who">
+                            <h3><?php echo esc_html($member['name']); ?></h3>
+                            <span class="sk-role"><?php echo esc_html($member['role']); ?></span>
                         </div>
-                        <span class="skills-detail-mark" aria-hidden="true"><i class="fas fa-code"></i></span>
-                    </div>
-                    <div class="skills-detail-list" data-skills-list>
-                        <?php foreach ($skills_members[0]['skills'] as $skill) : ?>
-                            <article class="skills-detail-item">
-                                <div class="skills-detail-item-top">
-                                    <h4><?php echo esc_html($skill['name']); ?></h4>
-                                    <strong><?php echo esc_html($skill['level']); ?>%</strong>
+                        <span class="sk-count"><?php echo esc_html(count($member['skills'])); ?> skills</span>
+                    </header>
+
+                    <ul class="sk-rows">
+                        <?php foreach ($member['skills'] as $s_index => $skill) :
+                            $detail_id = 'sk-detail-' . $m_index . '-' . $s_index;
+                            $is_first  = 0 === $s_index;
+                        ?>
+                            <li class="sk-row<?php echo $is_first ? ' is-open' : ''; ?>" style="--lv: <?php echo esc_attr($skill['level'] / 100); ?>">
+                                <button class="sk-row-btn" type="button" aria-expanded="<?php echo $is_first ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr($detail_id); ?>">
+                                    <span class="sk-row-name"><?php echo esc_html($skill['name']); ?></span>
+                                    <span class="sk-row-pct"><?php echo esc_html($skill['level']); ?>%</span>
+                                    <i class="fas fa-chevron-down sk-row-chev" aria-hidden="true"></i>
+                                    <span class="sk-meter" role="progressbar" aria-label="<?php echo esc_attr($skill['name']); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr($skill['level']); ?>">
+                                        <span class="sk-meter-fill"></span>
+                                    </span>
+                                </button>
+                                <div class="sk-row-more" id="<?php echo esc_attr($detail_id); ?>">
+                                    <div class="sk-row-inner">
+                                        <p><?php echo esc_html($skill['description']); ?></p>
+                                        <div class="sk-tags">
+                                            <?php foreach ($skill['tools'] as $tool) : ?>
+                                                <span><?php echo esc_html($tool); ?></span>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="skills-progress-track" role="progressbar" aria-label="<?php echo esc_attr($skill['name']); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr($skill['level']); ?>">
-                                    <span style="width: <?php echo esc_attr($skill['level']); ?>%"></span>
-                                </div>
-                                <p><?php echo esc_html($skill['description']); ?></p>
-                                <div class="skills-tech-tags">
-                                    <?php foreach ($skill['tools'] as $tool) : ?>
-                                        <span><?php echo esc_html($tool); ?></span>
-                                    <?php endforeach; ?>
-                                </div>
-                            </article>
+                            </li>
                         <?php endforeach; ?>
-                    </div>
-                </div>
-            </div>
+                    </ul>
+                </article>
+            <?php endforeach; ?>
         </div>
-        <div class="skills-group-card" aria-labelledby="group-skills-title">
-            <div class="skills-group-heading">
-                <span class="skills-group-icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
-                <div>
-                    <h3 id="group-skills-title">Our Group Skills</h3>
-                    <p>Technologies and practices we explore together.</p>
-                </div>
-            </div>
-            <div class="skills-group-tags" aria-label="Team technologies">
-                <span><i class="fab fa-html5" aria-hidden="true"></i> HTML</span>
-                <span><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS</span>
-                <span><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
-                <span><i class="fab fa-php" aria-hidden="true"></i> PHP</span>
-                <span><i class="fab fa-wordpress" aria-hidden="true"></i> WordPress</span>
-                <span><i class="fab fa-github" aria-hidden="true"></i> Git and GitHub</span>
-                <span><i class="fas fa-microchip" aria-hidden="true"></i> ESP32 and IoT</span>
-                <span><i class="fas fa-database" aria-hidden="true"></i> Database Fundamentals</span>
-            </div>
-        </div>
+
         <p class="skills-assessment-note">Skill percentages are initial estimates and should be reviewed and confirmed by each team member.</p>
+    </section>
+
+
+    <!-- =========================
+         OUR GROUP SKILLS
+         A dark band with a slow, continuous horizontal ticker.
+    ========================== -->
+    <section class="content-section skills-group-section" id="group-skills" aria-labelledby="group-skills-title">
+        <div class="gs-heading">
+            <span class="section-label">WORKING TOGETHER</span>
+            <h2 id="group-skills-title">Our Group Skills</h2>
+            <p>Technologies and practices we explore together.</p>
+        </div>
+
+        <!-- One continuous line, right to left. js (below) adds a second copy so the loop has no gap. -->
+        <div class="gs-marquee" data-gs-marquee>
+            <ul class="gs-track" data-gs-track aria-label="Technologies and skills our team has worked with">
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-python" aria-hidden="true"></i></span><span class="gs-name">Python</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-js" aria-hidden="true"></i></span><span class="gs-name">JavaScript</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-java" aria-hidden="true"></i></span><span class="gs-name">Java</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-hashtag" aria-hidden="true"></i></span><span class="gs-name">C# / .NET</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-react" aria-hidden="true"></i></span><span class="gs-name">React</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="gs-name">Data Structures and Algorithms</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="gs-name">Programming Fundamentals</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-html5" aria-hidden="true"></i></span><span class="gs-name">HTML</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-css3-alt" aria-hidden="true"></i></span><span class="gs-name">CSS</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-php" aria-hidden="true"></i></span><span class="gs-name">PHP</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-wordpress" aria-hidden="true"></i></span><span class="gs-name">WordPress</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-database" aria-hidden="true"></i></span><span class="gs-name">SQL</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span><span class="gs-name">Database Fundamentals</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-aws" aria-hidden="true"></i></span><span class="gs-name">Amazon Web Services (AWS)</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-microsoft" aria-hidden="true"></i></span><span class="gs-name">Microsoft Azure</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-google" aria-hidden="true"></i></span><span class="gs-name">Google Cloud Platform (GCP)</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-git-alt" aria-hidden="true"></i></span><span class="gs-name">Git</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fab fa-github" aria-hidden="true"></i></span><span class="gs-name">GitHub</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-file-excel" aria-hidden="true"></i></span><span class="gs-name">Microsoft Excel</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-table" aria-hidden="true"></i></span><span class="gs-name">Google Sheets</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span><span class="gs-name">Arduino</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-wifi" aria-hidden="true"></i></span><span class="gs-name">ESP32 and IoT</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-memory" aria-hidden="true"></i></span><span class="gs-name">Computer Hardware Components</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span><span class="gs-name">Hardware Troubleshooting and Repair</span></li>
+                <li class="gs-item"><span class="gs-icon"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span><span class="gs-name">Smartphone Configuration and Troubleshooting</span></li>
+            </ul>
         </div>
     </section>
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const showcase = document.querySelector('[data-skills-showcase]');
-        if (!showcase) return;
+        /* ---------- Individual skills: open one skill at a time in each panel ---------- */
+        var profiles = document.querySelector('[data-sk-profiles]');
 
-        const members = <?php echo wp_json_encode($skills_members); ?>;
-        const buttons = Array.from(showcase.querySelectorAll('[data-member-index]'));
-        const nameNode = showcase.querySelector('[data-member-name]');
-        const roleNode = showcase.querySelector('[data-member-role]');
-        const countNode = showcase.querySelector('[data-skill-count]');
-        const listNode = showcase.querySelector('[data-skills-list]');
-        const scrollNode = showcase.querySelector('[data-skills-detail-scroll]');
+        if (profiles) {
+            // modern.css folds the closed rows only when this class exists.
+            document.documentElement.classList.add('tt-sk-ready');
 
-        function createElement(tag, className, text) {
-            const element = document.createElement(tag);
-            if (className) element.className = className;
-            if (typeof text === 'string') element.textContent = text;
-            return element;
-        }
+            profiles.addEventListener('click', function (event) {
+                var button = event.target.closest('.sk-row-btn');
+                if (!button) return;
 
-        function renderSkills(memberIndex) {
-            const member = members[memberIndex];
-            if (!member) return;
+                var row = button.closest('.sk-row');
+                var list = row.parentNode;
 
-            nameNode.textContent = member.name;
-            roleNode.textContent = member.role;
-            countNode.textContent = member.skills.length;
-            listNode.replaceChildren();
-
-            member.skills.forEach(function (skill) {
-                const item = createElement('article', 'skills-detail-item');
-                const top = createElement('div', 'skills-detail-item-top');
-                top.appendChild(createElement('h4', '', skill.name));
-                top.appendChild(createElement('strong', '', skill.level + '%'));
-
-                const progress = createElement('div', 'skills-progress-track');
-                progress.setAttribute('role', 'progressbar');
-                progress.setAttribute('aria-label', skill.name);
-                progress.setAttribute('aria-valuemin', '0');
-                progress.setAttribute('aria-valuemax', '100');
-                progress.setAttribute('aria-valuenow', String(skill.level));
-                const fill = createElement('span', '');
-                fill.style.width = skill.level + '%';
-                progress.appendChild(fill);
-
-                item.appendChild(top);
-                item.appendChild(progress);
-                item.appendChild(createElement('p', '', skill.description));
-
-                const tags = createElement('div', 'skills-tech-tags');
-                skill.tools.forEach(function (tool) {
-                    tags.appendChild(createElement('span', '', tool));
+                Array.prototype.forEach.call(list.children, function (other) {
+                    var open = other === row;
+                    other.classList.toggle('is-open', open);
+                    other.querySelector('.sk-row-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
                 });
-                item.appendChild(tags);
-                listNode.appendChild(item);
             });
-
-            buttons.forEach(function (button) {
-                const active = Number(button.dataset.memberIndex) === memberIndex;
-                button.classList.toggle('is-active', active);
-                button.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-
-            if (scrollNode) scrollNode.scrollTop = 0;
         }
 
-        buttons.forEach(function (button) {
-            button.addEventListener('click', function () {
-                renderSkills(Number(button.dataset.memberIndex));
+        /* ---------- Group skills: continuous ticker (never pauses) ---------- */
+        var marquee = document.querySelector('[data-gs-marquee]');
+        var track = document.querySelector('[data-gs-track]');
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        if (!marquee || !track || calm.matches) return;
+
+        var originals = Array.prototype.slice.call(track.children);
+
+        // Copy the whole list as many times as needed so the line is always longer
+        // than the screen, then slide exactly one list-width to the left and repeat.
+        function build() {
+            Array.prototype.slice.call(track.children).forEach(function (item) {
+                if (item.getAttribute('data-copy')) track.removeChild(item);
             });
+            track.style.removeProperty('--gs-shift');
+
+            var setWidth = originals[originals.length - 1].getBoundingClientRect().right -
+                           originals[0].getBoundingClientRect().left;
+            var itemGap = parseFloat(getComputedStyle(originals[0]).marginRight) || 0;
+            setWidth += itemGap;
+
+            var copies = Math.ceil(marquee.clientWidth / setWidth) + 1;
+
+            for (var n = 0; n < copies; n++) {
+                originals.forEach(function (item) {
+                    var copy = item.cloneNode(true);
+                    copy.setAttribute('aria-hidden', 'true');
+                    copy.setAttribute('data-copy', '1');
+                    track.appendChild(copy);
+                });
+            }
+
+            track.style.setProperty('--gs-shift', setWidth.toFixed(2) + 'px');
+            // about 60 pixels per second on every screen size
+            track.style.setProperty('--gs-duration', Math.max(20, setWidth / 60).toFixed(1) + 's');
+        }
+
+        document.documentElement.classList.add('tt-gs-ready');
+        build();
+
+        var resizeTimer = 0;
+        window.addEventListener('resize', function () {
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(build, 200);
         });
     });
     </script>

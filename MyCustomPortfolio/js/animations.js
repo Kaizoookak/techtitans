@@ -1,6 +1,6 @@
 /* Tech Titans - scroll animations (Step 3)
    - Section titles, intros and big cards fade in as they scroll into view.
-   - The Our Skills bars wait until the card is visible, then fill up.
+   - The Our Skills panels rise one after another, then their meters fill up.
    - Does nothing for visitors who prefer reduced motion, so their
      page simply shows everything normally. */
 (function () {
@@ -22,7 +22,10 @@
         { selector: ".content-section > .section-label, .content-section > h2, .content-section > p", direction: "up", stagger: true },
         { selector: ".skills-section-heading > *", direction: "up", stagger: true },
         { selector: ".about-discovery-heading", direction: "left", stagger: false },
-        { selector: ".skills-unified-card", direction: "up", stagger: false },
+        { selector: ".sk-subtitle", direction: "up", stagger: false },
+        { selector: ".sk-profile", direction: "up", stagger: true },
+        { selector: ".gs-heading > *", direction: "up", stagger: true },
+        { selector: ".gs-marquee", direction: "up", stagger: false },
         { selector: ".contact-panel-intro", direction: "left", stagger: false },
         { selector: ".contact-form-wrap", direction: "right", stagger: false }
     ];
@@ -58,15 +61,6 @@
             var element = entry.target;
             element.classList.add("is-in");
             observer.unobserve(element);
-
-            // When the skills card appears, let its bars start filling.
-            if (element.classList.contains("skills-unified-card")) {
-                var section = element.closest(".skills-section");
-
-                if (section) {
-                    section.classList.add("is-in-view");
-                }
-            }
         });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 

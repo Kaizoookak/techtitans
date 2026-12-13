@@ -100,3 +100,65 @@
         });
     }
 })();
+
+/* ---------- Light / Dark mode toggle ---------- */
+(function () {
+    "use strict";
+
+    var root = document.documentElement;
+    var button = document.querySelector(".theme-toggle");
+
+    if (!button) {
+        return;
+    }
+
+    var fadeTimer = 0;
+
+    function currentTheme() {
+        return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+
+    // Keeps the icon, the tooltip and the screen-reader text in step with the theme.
+    function refresh() {
+        var dark = currentTheme() === "dark";
+        var label = dark ? "Switch to light mode" : "Switch to dark mode";
+
+        button.setAttribute("aria-pressed", dark ? "true" : "false");
+        button.setAttribute("aria-label", label);
+        button.setAttribute("title", label);
+    }
+
+    function applyTheme(theme, remember) {
+        // A short fade on colours only, so the switch feels smooth but other animations are not touched.
+        root.classList.add("tt-theme-fade");
+        window.clearTimeout(fadeTimer);
+        fadeTimer = window.setTimeout(function () {
+            root.classList.remove("tt-theme-fade");
+        }, 500);
+
+        root.setAttribute("data-theme", theme);
+
+        if (remember) {
+            try {
+                localStorage.setItem("tt-theme", theme);
+            } catch (error) {
+                // Private mode or blocked storage: the choice simply lasts until the page closes.
+            }
+        }
+
+        refresh();
+    }
+
+    button.addEventListener("click", function () {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+    });
+
+    // If the site is open in two tabs, they stay in agreement.
+    window.addEventListener("storage", function (event) {
+        if (event.key === "tt-theme" && (event.newValue === "dark" || event.newValue === "light")) {
+            applyTheme(event.newValue, false);
+        }
+    });
+
+    refresh();
+})();
