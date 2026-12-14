@@ -807,6 +807,255 @@ get_header();
 
 
 
+
+    <!-- =========================
+         HOW IDEAS BECOME SOLUTIONS
+         A glowing "signal path" that draws itself as you scroll.
+         Each stage can be opened for more detail.
+    ========================== -->
+    <?php
+    $process_stages = array(
+        array(
+            'icon'    => 'fa-magnifying-glass',
+            'title'   => 'Identify the Problem',
+            'summary' => 'We start by understanding who needs help and what is really going wrong.',
+            'detail'  => 'We talk with the people involved, look at how the problem happens today, and write clear goals. This keeps us solving the real issue instead of only its visible symptoms.',
+            'tools'   => array( 'Interviews', 'Observation', 'Problem statement' ),
+        ),
+        array(
+            'icon'    => 'fa-lightbulb',
+            'title'   => 'Explore Ideas',
+            'summary' => 'We research possible approaches and choose the most practical one.',
+            'detail'  => 'We compare existing solutions, brainstorm together, and check which idea fits our time, skills, and budget. The best idea is the one we can actually build well.',
+            'tools'   => array( 'Research', 'Brainstorming', 'Feasibility check' ),
+        ),
+        array(
+            'icon'    => 'fa-compass-drafting',
+            'title'   => 'Plan and Design',
+            'summary' => 'We organize requirements, shape the structure, and pick the technologies.',
+            'detail'  => 'We list what the solution must do, sketch the screens and data, divide the tasks among teammates, and decide which tools to use before writing code.',
+            'tools'   => array( 'Requirements', 'Wireframes', 'Diagrams', 'Task planning' ),
+        ),
+        array(
+            'icon'    => 'fa-code',
+            'title'   => 'Develop and Build',
+            'summary' => 'We turn the plan into a working website, system, or device.',
+            'detail'  => 'We build step by step, save our progress with version control, and review each other\'s work so the parts fit together into one working solution.',
+            'tools'   => array( 'HTML &amp; CSS', 'PHP &amp; WordPress', 'Git &amp; GitHub', 'Arduino / ESP32' ),
+        ),
+        array(
+            'icon'    => 'fa-bug',
+            'title'   => 'Test and Improve',
+            'summary' => 'We look for errors, fix them, and refine what we built.',
+            'detail'  => 'We try the solution the way real users would, track down bugs, and improve the weak spots. What we learn here often sends us back to plan or build again.',
+            'tools'   => array( 'Debugging', 'Peer testing', 'Feedback' ),
+        ),
+        array(
+            'icon'    => 'fa-circle-check',
+            'title'   => 'Deliver the Solution',
+            'summary' => 'We present a working result that answers the original problem.',
+            'detail'  => 'We deploy it, write simple documentation, and show the result to the people it was made for, then check that it really solves what we set out to fix.',
+            'tools'   => array( 'Deployment', 'Documentation', 'Demo' ),
+        ),
+    );
+    ?>
+    <section class="content-section process-section" id="process" aria-labelledby="process-title">
+
+        <span class="section-label">FROM IDEA TO IMPLEMENTATION</span>
+
+        <h2 id="process-title">How Ideas Become <span class="process-accent">Solutions</span></h2>
+
+        <p class="section-intro">
+            Every project we build follows the same path, from understanding a
+            problem to delivering something that works. Select a stage to see
+            what happens there.
+        </p>
+
+        <div class="px-path" data-px-path>
+
+            <span class="px-line" aria-hidden="true" data-px-line>
+                <span class="px-line-fill"></span>
+                <span class="px-spark"></span>
+            </span>
+
+            <ol class="px-stages">
+                <?php foreach ( $process_stages as $index => $stage ) :
+                    $number = str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT );
+                    $detail_id = 'px-detail-' . ( $index + 1 );
+                    ?>
+                    <li class="px-stage" data-px-stage>
+                        <span class="px-node" aria-hidden="true">
+                            <i class="fas <?php echo esc_attr( $stage['icon'] ); ?>"></i>
+                        </span>
+
+                        <div class="px-body">
+                            <span class="px-num" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
+
+                            <h3>
+                                <button type="button" class="px-btn" aria-expanded="false"
+                                        aria-controls="<?php echo esc_attr( $detail_id ); ?>">
+                                    <span class="px-btn-text"><?php echo esc_html( $stage['title'] ); ?></span>
+                                    <i class="fas fa-chevron-down px-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+
+                            <p class="px-summary"><?php echo esc_html( $stage['summary'] ); ?></p>
+
+                            <div class="px-more" id="<?php echo esc_attr( $detail_id ); ?>">
+                                <div class="px-more-inner">
+                                    <p><?php echo esc_html( $stage['detail'] ); ?></p>
+                                    <ul class="px-tools" aria-label="Tools and methods for this stage">
+                                        <?php foreach ( $stage['tools'] as $tool ) : ?>
+                                            <li><?php echo wp_kses( $tool, array() ); ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </div>
+
+        <p class="px-note">
+            <i class="fas fa-rotate" aria-hidden="true"></i>
+            Real projects loop: what we learn while testing often sends us back to plan or build again.
+        </p>
+
+        <script>
+        (function () {
+            "use strict";
+
+            var path = document.querySelector("[data-px-path]");
+
+            if (!path) {
+                return;
+            }
+
+            var line = path.querySelector("[data-px-line]");
+            var stages = Array.prototype.slice.call(path.querySelectorAll("[data-px-stage]"));
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var queued = false;
+
+            function setOpen(stage, open) {
+                var button = stage.querySelector(".px-btn");
+                stage.classList.toggle("is-open", open);
+                button.setAttribute("aria-expanded", open ? "true" : "false");
+            }
+
+            // Click a stage (its title, number, icon or text) to open or close it. One open at a time.
+            stages.forEach(function (stage) {
+                stage.addEventListener("click", function (event) {
+                    if (window.getSelection && String(window.getSelection())) {
+                        return;
+                    }
+
+                    var wasOpen = stage.classList.contains("is-open");
+
+                    stages.forEach(function (other) {
+                        setOpen(other, false);
+                    });
+
+                    setOpen(stage, !wasOpen);
+                });
+            });
+
+            // Everyone sees everything if motion is reduced.
+            function lightAll() {
+                path.style.setProperty("--px", "1");
+                stages.forEach(function (stage) {
+                    stage.classList.add("is-in", "is-lit");
+                });
+            }
+
+            // Draw the line as the visitor scrolls and light each stage the spark reaches.
+            function update() {
+                queued = false;
+
+                // The line runs from the centre of the first stage icon to the centre of the last one.
+                var pathBox = path.getBoundingClientRect();
+                var firstBox = stages[0].querySelector(".px-node").getBoundingClientRect();
+                var lastBox = stages[stages.length - 1].querySelector(".px-node").getBoundingClientRect();
+                var firstCentre = firstBox.top + firstBox.height / 2;
+                var lastCentre = lastBox.top + lastBox.height / 2;
+
+                line.style.top = (firstCentre - pathBox.top) + "px";
+                line.style.height = Math.max(lastCentre - firstCentre, 1) + "px";
+
+                if (reduce) {
+                    return;     // reduced motion: everything stays fully drawn and lit
+                }
+
+                var viewport = window.innerHeight || 1;
+                var rect = line.getBoundingClientRect();
+                var target = viewport * 0.62;
+                var progress = (target - rect.top) / Math.max(rect.height, 1);
+                progress = Math.max(0, Math.min(1, progress));
+
+                path.style.setProperty("--px", progress.toFixed(4));
+
+                var sparkY = rect.top + progress * rect.height;
+
+                stages.forEach(function (stage) {
+                    var node = stage.querySelector(".px-node").getBoundingClientRect();
+                    var centre = node.top + node.height / 2;
+                    stage.classList.toggle("is-lit", centre <= sparkY + 4);
+                });
+            }
+
+            function queue() {
+                if (!queued) {
+                    queued = true;
+                    window.requestAnimationFrame(update);
+                }
+            }
+
+            if (reduce) {
+                lightAll();
+
+                if ("ResizeObserver" in window) {
+                    new ResizeObserver(update).observe(path);
+                }
+
+                update();
+                return;
+            }
+
+            path.classList.add("tt-px-ready");
+
+            if ("IntersectionObserver" in window) {
+                var seen = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-in");
+                            seen.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                stages.forEach(function (stage) {
+                    seen.observe(stage);
+                });
+            } else {
+                stages.forEach(function (stage) {
+                    stage.classList.add("is-in");
+                });
+            }
+
+            window.addEventListener("scroll", queue, { passive: true });
+            window.addEventListener("resize", queue);
+
+            if ("ResizeObserver" in window) {
+                new ResizeObserver(queue).observe(path);
+            }
+
+            update();
+        })();
+        </script>
+
+    </section>
+
+
     <!-- =========================
          CONTACT SECTION
     ========================== -->

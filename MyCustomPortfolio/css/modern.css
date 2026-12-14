@@ -2666,3 +2666,478 @@ html[data-theme="dark"] .hero-home::after {
         translate: none;
     }
 }
+
+
+/* ==========================================================================
+   STEP 14: PER-SECTION BACKGROUNDS - hover polish
+   (the animated backgrounds themselves are drawn by js/background.js)
+   ========================================================================== */
+
+/* Projects: the card lifts (style.css) and now also gets a soft lit border */
+.projects-section .project-card {
+    transition:
+        transform .3s ease,
+        box-shadow .35s ease,
+        border-color .3s ease;
+}
+
+.projects-section .project-card:hover,
+.projects-section .project-card:focus-within {
+    border-color: rgba(22, 128, 255, .55);
+    box-shadow:
+        0 0 0 1px rgba(22, 128, 255, .28),
+        0 18px 38px rgba(8, 102, 223, .16),
+        0 0 30px rgba(22, 128, 255, .12);
+}
+
+html[data-theme="dark"] .projects-section .project-card:hover,
+html[data-theme="dark"] .projects-section .project-card:focus-within {
+    border-color: rgba(120, 188, 255, .55);
+    box-shadow:
+        0 0 0 1px rgba(120, 188, 255, .30),
+        0 18px 40px rgba(0, 0, 0, .45),
+        0 0 36px rgba(40, 140, 255, .20);
+}
+
+/* Contact: icons and links get a soft halo on hover */
+.contact-section .contact-icon-links a:hover,
+.contact-section .contact-icon-links a:focus-visible {
+    box-shadow:
+        0 10px 22px rgba(8, 102, 223, .35),
+        0 0 0 6px rgba(22, 128, 255, .16);
+}
+
+.contact-section .contact-team-actions a {
+    transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.contact-section .contact-team-actions a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 4px rgba(22, 128, 255, .18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-section .project-card,
+    .contact-section .contact-team-actions a {
+        transition: none;
+    }
+
+    .contact-section .contact-team-actions a:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================================================
+   STEP 15: HOW IDEAS BECOME SOLUTIONS  ("signal path" timeline)
+   A glowing line runs down the middle. It draws itself as you scroll and
+   each stage lights up when the spark reaches it. js: inline script in
+   index.php. Uses the same navy / blue colours as the rest of the site.
+   ========================================================================== */
+
+.process-section {
+    --px-node: 64px;
+    --px-blue: #1680ff;
+    --px-blue-soft: #5aa8ff;
+    --px-track: rgba(22, 128, 255, .22);
+    --px-ink: #0d2145;
+    --px-muted: #4a5d7a;
+    --px-node-bg: #ffffff;
+    --px-node-border: rgba(22, 128, 255, .35);
+    --px-node-icon: #4d86d8;
+    overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .process-section {
+    --px-track: rgba(143, 196, 255, .20);
+    --px-ink: #f2f7ff;
+    --px-muted: #a3b8d6;
+    --px-node-bg: #0f2038;
+    --px-node-border: rgba(143, 196, 255, .30);
+    --px-node-icon: #8fc4ff;
+}
+
+.process-section .process-accent {
+    color: var(--px-blue);
+}
+
+html[data-theme="dark"] .process-section :is(h2, h3) {
+    color: #f2f7ff;
+}
+
+html[data-theme="dark"] .process-section .process-accent {
+    color: var(--px-blue-soft);
+}
+
+html[data-theme="dark"] .process-section .section-label {
+    color: #5aa8ff;
+}
+
+html[data-theme="dark"] .process-section .section-intro {
+    color: #a3b8d6;
+}
+
+/* ----- The path ----- */
+
+.px-path {
+    position: relative;
+    max-width: 1060px;
+    margin: 54px auto 0;
+}
+
+.px-line {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--px-node) / 2);
+    height: calc(100% - var(--px-node));       /* JS fine-tunes this to the last node */
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(to bottom, var(--px-track) 0 7px, transparent 7px 13px);
+    pointer-events: none;
+}
+
+.px-line-fill,
+.px-spark {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+}
+
+.px-line-fill {
+    top: 0;
+    width: 2px;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(22, 128, 255, .35), var(--px-blue) 80%, var(--px-blue-soft));
+    box-shadow: 0 0 10px rgba(22, 128, 255, .55);
+    transform-origin: top;
+    transform: scaleY(var(--px, 0));
+}
+
+.px-spark {
+    top: calc(var(--px, 0) * 100%);
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(22, 128, 255, .35), 0 0 18px 6px rgba(22, 128, 255, .55);
+    opacity: calc(var(--px, 0) * 40);            /* hidden until the line starts, then full */
+}
+
+.px-stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.px-stage {
+    display: grid;
+    grid-template-columns: 1fr var(--px-node) 1fr;
+    column-gap: 30px;
+    align-items: start;
+    margin-bottom: 46px;
+    cursor: pointer;
+}
+
+.px-stage:last-child {
+    margin-bottom: 0;
+}
+
+.px-node {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--px-node);
+    height: var(--px-node);
+    border-radius: 50%;
+    background: var(--px-node-bg);
+    border: 2px solid var(--px-node-border);
+    color: var(--px-node-icon);
+    font-size: 1.35rem;
+    transition: background .5s ease, border-color .5s ease, color .5s ease, box-shadow .5s ease, transform .3s ease;
+}
+
+.px-node::after {                                 /* soft ring that pings once when a stage lights up */
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--px-blue);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.px-stage.is-lit .px-node {
+    background: linear-gradient(145deg, #1680ff, #0866df);
+    border-color: #5aa8ff;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(22, 128, 255, .14), 0 10px 26px rgba(8, 102, 223, .38);
+}
+
+.px-stage.is-lit .px-node::after {
+    animation: pxPing 1.4s ease-out 1;
+}
+
+@keyframes pxPing {
+    0%   { opacity: .8; transform: scale(1); }
+    100% { opacity: 0;  transform: scale(1.7); }
+}
+
+.px-stage:hover .px-node,
+.px-stage.is-open .px-node {
+    transform: scale(1.07);
+    box-shadow: 0 0 0 9px rgba(22, 128, 255, .18), 0 12px 30px rgba(8, 102, 223, .45);
+    border-color: #5aa8ff;
+}
+
+/* Left and right sides alternate on wide screens */
+.px-body {
+    grid-row: 1;
+    position: relative;
+    max-width: 440px;
+    padding-top: 2px;
+    text-align: left;
+    transition: translate .35s ease;
+}
+
+.px-stage:nth-child(odd) .px-body {
+    grid-column: 1;
+    justify-self: end;
+}
+
+.px-stage:nth-child(even) .px-body {
+    grid-column: 3;
+    justify-self: start;
+}
+
+.px-stage:hover .px-body {
+    translate: 0 -2px;
+}
+
+.px-num {
+    display: block;
+    margin: -6px 0 -2px;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .02em;
+    color: transparent;
+    -webkit-text-stroke: 1.2px rgba(22, 128, 255, .35);
+    transition: color .6s ease, -webkit-text-stroke-color .6s ease;
+}
+
+.px-stage.is-lit .px-num {
+    color: rgba(22, 128, 255, .13);
+    -webkit-text-stroke-color: rgba(22, 128, 255, .6);
+}
+
+.process-section .px-body h3 {
+    margin: 4px 0 6px;
+    font-size: 1.25rem;
+}
+
+.px-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--px-ink);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.px-btn:focus-visible {
+    outline: 3px solid #1680ff;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.px-chevron {
+    font-size: .75rem;
+    color: var(--px-blue);
+    transition: transform .3s ease;
+}
+
+.px-stage.is-open .px-chevron {
+    transform: rotate(180deg);
+}
+
+.process-section .px-summary {
+    margin: 0;
+    color: var(--px-muted);
+    font-size: .98rem;
+    line-height: 1.6;
+}
+
+html[data-theme="dark"] .process-section .px-summary {
+    color: #a3b8d6;
+}
+
+/* The "more" panel opens smoothly (same trick as the skills rows) */
+.px-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .4s ease;
+}
+
+.px-stage.is-open .px-more {
+    grid-template-rows: 1fr;
+}
+
+.px-more-inner {
+    min-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    padding-left: 14px;
+    border-left: 2px solid rgba(22, 128, 255, .45);
+    opacity: 0;
+    transition: opacity .35s ease, margin-top .4s ease;
+}
+
+.px-stage.is-open .px-more-inner {
+    margin-top: 14px;
+    opacity: 1;
+}
+
+.process-section .px-more-inner p {
+    margin: 0;
+    color: var(--px-muted);
+    font-size: .94rem;
+    line-height: 1.65;
+}
+
+html[data-theme="dark"] .process-section .px-more-inner p {
+    color: #a3b8d6;
+}
+
+.px-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 4px;
+    padding: 0;
+    list-style: none;
+}
+
+.px-tools li {
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 128, 255, .3);
+    background: rgba(22, 128, 255, .08);
+    color: #0866df;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .px-tools li {
+    color: #8fc4ff;
+    border-color: rgba(143, 196, 255, .3);
+    background: rgba(40, 140, 255, .12);
+}
+
+.process-section .px-note {
+    margin: 64px auto 0;
+    padding: 0;
+    max-width: 640px;
+    text-align: center;
+    font-size: .92rem;
+    color: var(--px-muted);
+}
+
+.px-note i {
+    margin-right: 8px;
+    color: var(--px-blue);
+}
+
+html[data-theme="dark"] .process-section .px-note {
+    color: #8aa2c4;
+}
+
+/* Scroll reveal (only when the script is running) */
+.tt-px-ready .px-stage {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .8s cubic-bezier(.22, .61, .36, 1), transform .8s cubic-bezier(.22, .61, .36, 1);
+}
+
+.tt-px-ready .px-stage.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ----- Tablet: a little tighter ----- */
+@media (max-width: 1000px) {
+    .px-stage {
+        column-gap: 22px;
+    }
+
+    .px-body {
+        max-width: 100%;
+    }
+}
+
+/* ----- Phone: line moves to the left, one column ----- */
+@media (max-width: 760px) {
+    .process-section {
+        --px-node: 52px;
+    }
+
+    .px-path {
+        margin-top: 38px;
+    }
+
+    .px-line {
+        left: calc(var(--px-node) / 2);
+    }
+
+    .px-stage {
+        grid-template-columns: var(--px-node) 1fr;
+        column-gap: 18px;
+        margin-bottom: 34px;
+    }
+
+    .px-node {
+        grid-column: 1;
+        font-size: 1.1rem;
+    }
+
+    .px-stage:nth-child(odd) .px-body,
+    .px-stage:nth-child(even) .px-body {
+        grid-column: 2;
+        justify-self: stretch;
+    }
+
+    .px-num {
+        font-size: 2.3rem;
+    }
+
+    .process-section .px-note {
+        text-align: left;
+        margin-top: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tt-px-ready .px-stage,
+    .px-node,
+    .px-body,
+    .px-more,
+    .px-more-inner,
+    .px-chevron {
+        transition: none;
+    }
+
+    .px-stage.is-lit .px-node::after {
+        animation: none;
+    }
+}
