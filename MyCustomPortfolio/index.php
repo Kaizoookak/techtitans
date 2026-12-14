@@ -1056,6 +1056,195 @@ get_header();
     </section>
 
 
+
+    <!-- =========================
+         OUR SERVICES
+         Six compact cards. Hover (or tap) a card to see what we can do.
+         Only services that our skills and projects on this site support.
+    ========================== -->
+    <?php
+    $services = array(
+        array(
+            'icon'  => 'fa-globe',
+            'title' => 'Website Design and Development',
+            'desc'  => 'Responsive, clean websites and WordPress themes for people and organizations.',
+            'more'  => array( 'Responsive page layouts', 'Custom WordPress themes', 'Light and dark mode, smooth animations' ),
+            'seen'  => 'This portfolio website',
+        ),
+        array(
+            'icon'  => 'fa-laptop-code',
+            'title' => 'Web Application Development',
+            'desc'  => 'Data-driven web systems with forms, accounts, and dashboards.',
+            'more'  => array( 'Login and user accounts', 'Forms and record management', 'PHP and JavaScript, React basics' ),
+            'seen'  => 'TEMU traffic enforcement system',
+        ),
+        array(
+            'icon'  => 'fa-database',
+            'title' => 'Database Design and Management',
+            'desc'  => 'Organized, reliable data storage for the systems we build.',
+            'more'  => array( 'Table design and relationships', 'SQL queries and reports', 'Spreadsheets in Excel and Google Sheets' ),
+            'seen'  => 'TEMU capstone project',
+        ),
+        array(
+            'icon'  => 'fa-microchip',
+            'title' => 'IoT and Arduino Solutions',
+            'desc'  => 'Sensor-based devices that monitor, alert, and act automatically.',
+            'more'  => array( 'ESP32 and Arduino circuits', 'Sensors, LCD, buzzer, and relay', 'Alerts and simple automation' ),
+            'seen'  => 'Smart Pechay pest detection system',
+        ),
+        array(
+            'icon'  => 'fa-screwdriver-wrench',
+            'title' => 'Hardware and Device Support',
+            'desc'  => 'Hands-on help with computers and smartphones when something goes wrong.',
+            'more'  => array( 'Hardware troubleshooting and repair', 'Computer component identification', 'Smartphone setup and troubleshooting' ),
+            'seen'  => 'Our group skills',
+        ),
+        array(
+            'icon'  => 'fa-cloud-arrow-up',
+            'title' => 'Cloud and Deployment (Basics)',
+            'desc'  => 'Putting projects online and keeping the code safe and organized.',
+            'more'  => array( 'Git and GitHub version control', 'Hosting with automatic deployment', 'AWS, Azure, and GCP fundamentals' ),
+            'seen'  => 'How this website is published',
+        ),
+    );
+    ?>
+    <section class="content-section services-section" id="services" aria-labelledby="services-title">
+
+        <span class="sv-bridge" aria-hidden="true"></span>
+
+        <span class="section-label">WHAT WE DO</span>
+
+        <h2 id="services-title">Our <span class="services-accent">Services</span></h2>
+
+        <p class="section-intro">
+            Based on the projects and skills shown on this site, here is what
+            our team can help build and fix. Hover or tap a card to learn more.
+        </p>
+
+        <ul class="sv-list" data-sv-list>
+            <?php foreach ( $services as $service ) : ?>
+                <li class="sv-item">
+                    <button type="button" class="sv-card" aria-expanded="false">
+                        <span class="sv-icon" aria-hidden="true"><i class="fas <?php echo esc_attr( $service['icon'] ); ?>"></i></span>
+                        <span class="sv-title"><?php echo esc_html( $service['title'] ); ?></span>
+
+                        <span class="sv-stage">
+                            <span class="sv-desc"><?php echo esc_html( $service['desc'] ); ?></span>
+
+                            <span class="sv-more">
+                                <span class="sv-more-title"><?php echo esc_html( $service['title'] ); ?></span>
+                                <span class="sv-more-label">What we can do</span>
+                                <?php foreach ( $service['more'] as $point ) : ?>
+                                    <span class="sv-point"><?php echo esc_html( $point ); ?></span>
+                                <?php endforeach; ?>
+                                <span class="sv-seen">Seen in: <?php echo esc_html( $service['seen'] ); ?></span>
+                            </span>
+                        </span>
+
+                        <span class="sv-hint" aria-hidden="true"><span class="sv-hint-a">Learn more</span><span class="sv-hint-b">Close</span><i class="fas fa-chevron-down"></i></span>
+                    </button>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+
+        <p class="sv-swipe" aria-hidden="true">Swipe to see more <i class="fas fa-arrow-right"></i></p>
+
+        <script>
+        (function () {
+            "use strict";
+
+            var list = document.querySelector("[data-sv-list]");
+
+            if (!list) {
+                return;
+            }
+
+            var cards = Array.prototype.slice.call(list.querySelectorAll(".sv-card"));
+            var items = Array.prototype.slice.call(list.querySelectorAll(".sv-item"));
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function closeAll() {
+                cards.forEach(function (card) {
+                    card.classList.remove("is-open");
+                    card.setAttribute("aria-expanded", "false");
+                });
+            }
+
+            // Tap / click / Enter: open this card (only one at a time). Tap again to close.
+            list.addEventListener("click", function (event) {
+                var card = event.target.closest(".sv-card");
+
+                if (!card) {
+                    return;
+                }
+
+                var wasOpen = card.classList.contains("is-open");
+                closeAll();
+
+                if (!wasOpen) {
+                    card.classList.add("is-open");
+                    card.setAttribute("aria-expanded", "true");
+                }
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!list.contains(event.target)) {
+                    closeAll();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeAll();
+                }
+            });
+
+            // A soft glow follows the mouse around the card (mouse only, never touch).
+            list.addEventListener("pointermove", function (event) {
+                if (event.pointerType === "touch" || reduce) {
+                    return;
+                }
+
+                var card = event.target.closest(".sv-card");
+
+                if (!card) {
+                    return;
+                }
+
+                var box = card.getBoundingClientRect();
+                card.style.setProperty("--mx", (event.clientX - box.left) + "px");
+                card.style.setProperty("--my", (event.clientY - box.top) + "px");
+            }, { passive: true });
+
+            // Cards glide in one after another when the section scrolls into view.
+            if (reduce || !("IntersectionObserver" in window)) {
+                return;
+            }
+
+            list.classList.add("tt-sv-ready");
+
+            items.forEach(function (item, index) {
+                item.style.setProperty("--sv-delay", (index * 0.08).toFixed(2) + "s");
+            });
+
+            var seen = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-in");
+                        seen.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            items.forEach(function (item) {
+                seen.observe(item);
+            });
+        })();
+        </script>
+
+    </section>
+
+
     <!-- =========================
          CONTACT SECTION
     ========================== -->

@@ -10,6 +10,7 @@
                travels along one and the pad at its end glows
    - Projects  a faint grid that drifts slowly, with a spotlight that
                follows the mouse
+   - Services  soft blue light with a few tiny particles slowly rising
    - Contact   quiet ambient light; hovering an icon, button or card sends
                out a soft ripple
 
@@ -47,6 +48,7 @@
         { selector: "#team",     scene: "network" },
         { selector: "#skills",   scene: "circuit" },
         { selector: "#projects", scene: "grid" },
+        { selector: "#services", scene: "rise" },
         { selector: "#contact",  scene: "ambient" }
     ];
 
@@ -740,6 +742,83 @@
                     ctx.drawImage(glowSprite(theme.glow), spot.x - 230, spot.y - 230, 460, 460);
                     ctx.globalAlpha = 1;
                 }
+            };
+        },
+
+        /* SERVICES: soft blue light and a few tiny particles that slowly rise
+           and twinkle. Cards keep the attention, so it stays very faint. */
+        rise: function (stage) {
+            var blobs = [
+                { x: 0.12, y: 0.70, r: 0.38, sx: 0.00008, sy: 0.00006, p: 0.6 },
+                { x: 0.88, y: 0.30, r: 0.36, sx: 0.00007, sy: 0.00009, p: 2.9 }
+            ];
+            var motes = [];
+
+            stage.sceneResize = function () {
+                var count = stage.width < 600 ? 9 : 18;
+
+                if (lowPower) {
+                    count = Math.round(count * 0.6);
+                }
+
+                motes.length = 0;
+
+                for (var i = 0; i < count; i++) {
+                    motes.push({
+                        x: hash(i, 1, 21) * stage.width,
+                        y: hash(i, 2, 21) * stage.height,
+                        size: 1.3 + hash(i, 3, 21) * 1.9,
+                        rise: 0.012 + hash(i, 4, 21) * 0.02,      // pixels per millisecond
+                        sway: 6 + hash(i, 5, 21) * 14,
+                        phase: hash(i, 6, 21) * 6.28,
+                        glow: hash(i, 7, 21) > 0.7
+                    });
+                }
+            };
+
+            stage.update = function (step) {
+                motes.forEach(function (mote) {
+                    mote.y -= mote.rise * 16.67 * step;
+
+                    if (mote.y < -20) {
+                        mote.y = stage.height + 20;
+                    }
+                });
+            };
+
+            stage.draw = function () {
+                var theme = fxColours();
+                var fx = theme.fx;
+                var ctx = stage.ctx;
+                var sprite = glowSprite(theme.glow);
+                var longest = Math.max(stage.width, stage.height);
+
+                ctx.clearRect(0, 0, stage.width, stage.height);
+
+                ctx.globalAlpha = fx.blob;
+                blobs.forEach(function (blob) {
+                    var size = blob.r * longest * 2;
+                    var x = blob.x * stage.width + Math.sin(clock * blob.sx + blob.p) * 70;
+                    var y = blob.y * stage.height + Math.cos(clock * blob.sy + blob.p) * 45;
+                    ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+                });
+                ctx.globalAlpha = 1;
+
+                motes.forEach(function (mote) {
+                    var x = mote.x + Math.sin(clock * 0.0005 + mote.phase) * mote.sway;
+                    var twinkle = 0.65 + 0.35 * Math.sin(clock * 0.0012 + mote.phase * 2);
+
+                    if (mote.glow) {
+                        ctx.globalAlpha = fx.shape * 0.7 * twinkle;
+                        ctx.drawImage(sprite, x - 14, mote.y - 14, 28, 28);
+                    }
+
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = "rgba(" + theme.dot + ", " + (fx.shape * 1.4 * twinkle).toFixed(3) + ")";
+                    ctx.beginPath();
+                    ctx.arc(x, mote.y, mote.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
             };
         },
 

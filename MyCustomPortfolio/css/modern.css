@@ -3141,3 +3141,503 @@ html[data-theme="dark"] .process-section .px-note {
         animation: none;
     }
 }
+
+
+/* ==========================================================================
+   STEP 16: six menu links fit on one line on small laptops / tablets
+   ========================================================================== */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .site-header .nav-menu {
+        gap: 2px;
+    }
+
+    .site-header .nav-menu a {
+        padding-left: 11px;
+        padding-right: 11px;
+        font-size: .92rem;
+        white-space: nowrap;
+    }
+
+    .site-header .nav-menu a i {
+        display: none;
+    }
+
+    .site-header .connect-btn {
+        padding-left: 18px;
+        padding-right: 18px;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 980px) {
+    .site-header .nav-menu a {
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: .86rem;
+    }
+
+    .site-header .connect-btn {
+        padding-left: 12px;
+        padding-right: 12px;
+        font-size: .86rem;
+    }
+}
+
+
+/* ==========================================================================
+   STEP 17: OUR SERVICES  (compact cards in one row)
+   Same navy / blue look as the rest of the site. A short glowing line comes
+   down from the "How Ideas Become Solutions" path above. js/background.js
+   draws the soft rising light behind the cards.
+   ========================================================================== */
+
+.services-section {
+    --sv-blue: #1680ff;
+    --sv-blue-soft: #5aa8ff;
+    --sv-card: #ffffff;
+    --sv-border: #dce8fa;
+    --sv-ink: #0d2145;
+    --sv-muted: #4a5d7a;
+    --sv-icon-bg: rgba(22, 128, 255, .10);
+    --sv-shadow: 0 10px 26px rgba(8, 40, 100, .07);
+    padding-top: 108px;                 /* room for the connecting line */
+    overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .services-section {
+    --sv-card: #0f2038;
+    --sv-border: rgba(143, 196, 255, .20);
+    --sv-ink: #f2f7ff;
+    --sv-muted: #a3b8d6;
+    --sv-icon-bg: rgba(40, 140, 255, .16);
+    --sv-shadow: 0 14px 32px rgba(0, 0, 0, .38);
+}
+
+.services-section .services-accent {
+    color: var(--sv-blue);
+}
+
+html[data-theme="dark"] .services-section :is(h2, h3) {
+    color: #f2f7ff;
+}
+
+html[data-theme="dark"] .services-section .services-accent {
+    color: var(--sv-blue-soft);
+}
+
+html[data-theme="dark"] .services-section .section-label {
+    color: #5aa8ff;
+}
+
+html[data-theme="dark"] .services-section .section-intro {
+    color: #a3b8d6;
+}
+
+/* The line that continues from the process path above */
+.sv-bridge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 74px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(22, 128, 255, 0), var(--sv-blue) 70%, var(--sv-blue-soft));
+    box-shadow: 0 0 10px rgba(22, 128, 255, .45);
+    pointer-events: none;
+}
+
+.sv-bridge::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(22, 128, 255, .35), 0 0 16px 4px rgba(22, 128, 255, .5);
+    animation: svBridgePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes svBridgePulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(22, 128, 255, .35), 0 0 12px 3px rgba(22, 128, 255, .4); }
+    50%      { box-shadow: 0 0 0 6px rgba(22, 128, 255, .18), 0 0 20px 6px rgba(22, 128, 255, .6); }
+}
+
+/* ----- The row of cards ----- */
+
+.sv-list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1220px;
+    margin: 44px auto 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sv-item {
+    display: flex;
+    min-width: 0;
+}
+
+.sv-card {
+    --mx: 50%;
+    --my: 0px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    height: 300px;
+    padding: 20px 16px 14px;
+    overflow: hidden;
+    border: 1px solid var(--sv-border);
+    border-radius: 18px;
+    background: var(--sv-card);
+    box-shadow: var(--sv-shadow);
+    color: var(--sv-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .35s ease;
+}
+
+/* Soft light under the mouse, and a glowing edge that follows it */
+.sv-card::before,
+.sv-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+}
+
+.sv-card::before {
+    background: radial-gradient(230px circle at var(--mx) var(--my), rgba(22, 128, 255, .16), transparent 62%);
+}
+
+.sv-card::after {
+    padding: 1.5px;
+    background: radial-gradient(170px circle at var(--mx) var(--my), rgba(90, 168, 255, .95), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.sv-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.sv-card:hover,
+.sv-card:focus-visible,
+.sv-card.is-open {
+    transform: translateY(-6px);
+    border-color: rgba(22, 128, 255, .5);
+    box-shadow: 0 18px 38px rgba(8, 102, 223, .18), 0 0 26px rgba(22, 128, 255, .12);
+}
+
+html[data-theme="dark"] .sv-card:hover,
+html[data-theme="dark"] .sv-card:focus-visible,
+html[data-theme="dark"] .sv-card.is-open {
+    border-color: rgba(120, 188, 255, .55);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .5), 0 0 30px rgba(40, 140, 255, .2);
+}
+
+.sv-card:hover::before,
+.sv-card:hover::after,
+.sv-card:focus-visible::before,
+.sv-card:focus-visible::after,
+.sv-card.is-open::before,
+.sv-card.is-open::after {
+    opacity: 1;
+}
+
+.sv-card:focus-visible {
+    outline: 3px solid #1680ff;
+    outline-offset: 3px;
+}
+
+.sv-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: var(--sv-icon-bg);
+    color: var(--sv-blue);
+    font-size: 1.15rem;
+    animation: svFloat 5.5s ease-in-out infinite;
+    transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+.sv-item:nth-child(2) .sv-icon { animation-delay: -.9s; }
+.sv-item:nth-child(3) .sv-icon { animation-delay: -1.8s; }
+.sv-item:nth-child(4) .sv-icon { animation-delay: -2.7s; }
+.sv-item:nth-child(5) .sv-icon { animation-delay: -3.6s; }
+.sv-item:nth-child(6) .sv-icon { animation-delay: -4.5s; }
+
+@keyframes svFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+.sv-card:hover .sv-icon,
+.sv-card:focus-visible .sv-icon,
+.sv-card.is-open .sv-icon {
+    background: linear-gradient(145deg, #1680ff, #0866df);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(8, 102, 223, .4);
+}
+
+.sv-title {
+    display: block;
+    min-height: 2.5em;
+    font-size: .98rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* The description sits under the title. The details slide over the whole card. */
+.sv-card > .sv-stage {
+    position: static;
+    flex: 1;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sv-desc {
+    display: block;
+    color: var(--sv-muted);
+    font-size: .86rem;
+    line-height: 1.55;
+    transition: opacity .3s ease, transform .35s ease;
+}
+
+.sv-more {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 16px 38px;
+    border-radius: inherit;
+    background: var(--sv-card);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .35s ease;
+}
+
+.sv-more-title {
+    display: block;
+    margin-bottom: 2px;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.sv-more-label {
+    color: var(--sv-blue);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+html[data-theme="dark"] .sv-more-label {
+    color: var(--sv-blue-soft);
+}
+
+.sv-point {
+    position: relative;
+    padding-left: 13px;
+    color: var(--sv-muted);
+    font-size: .8rem;
+    line-height: 1.4;
+}
+
+.sv-point::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .5em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sv-blue);
+}
+
+.sv-seen {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed var(--sv-border);
+    color: var(--sv-ink);
+    font-size: .74rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.sv-card.is-open .sv-more {
+    opacity: 1;
+    transform: none;
+}
+
+/* On computers, hovering opens the details (unless a card was clicked open) */
+@media (hover: hover) and (pointer: fine) {
+    .sv-list:not(:has(.is-open)) .sv-card:hover .sv-more,
+    .sv-list:not(:has(.is-open)) .sv-card:focus-visible .sv-more {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.sv-hint {
+    position: relative;
+    z-index: 3;
+    margin-top: 8px;
+    color: var(--sv-blue);
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+html[data-theme="dark"] .sv-hint {
+    color: var(--sv-blue-soft);
+}
+
+.sv-hint-b {
+    display: none;
+}
+
+.sv-card.is-open .sv-hint-a {
+    display: none;
+}
+
+.sv-card.is-open .sv-hint-b {
+    display: inline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sv-list:not(:has(.is-open)) .sv-card:hover .sv-hint-a,
+    .sv-list:not(:has(.is-open)) .sv-card:focus-visible .sv-hint-a {
+        display: none;
+    }
+
+    .sv-list:not(:has(.is-open)) .sv-card:hover .sv-hint-b,
+    .sv-list:not(:has(.is-open)) .sv-card:focus-visible .sv-hint-b {
+        display: inline;
+    }
+}
+
+.sv-hint i {
+    margin-left: 4px;
+    font-size: .62rem;
+    transition: transform .3s ease;
+}
+
+.sv-card.is-open .sv-hint i {
+    transform: rotate(180deg);
+}
+
+.sv-swipe {
+    display: none;
+}
+
+/* Entrance: cards glide in one after another (only while the script runs) */
+.tt-sv-ready .sv-item {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s cubic-bezier(.22, .61, .36, 1) var(--sv-delay, 0s),
+                transform .7s cubic-bezier(.22, .61, .36, 1) var(--sv-delay, 0s);
+}
+
+.tt-sv-ready .sv-item.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ----- Tablet and phone: a swipeable row (cards keep the same size) ----- */
+@media (max-width: 1100px) {
+    .sv-list {
+        display: flex;
+        gap: 14px;
+        max-width: none;
+        margin-left: -20px;
+        margin-right: -20px;
+        padding: 10px 20px 22px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 20px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    .sv-item {
+        flex: 0 0 232px;
+        scroll-snap-align: start;
+    }
+
+    .sv-card {
+        height: 296px;
+    }
+
+    .sv-swipe {
+        display: block;
+        margin: 4px 0 0;
+        text-align: center;
+        color: var(--sv-muted);
+        font-size: .82rem;
+    }
+
+    .sv-swipe i {
+        margin-left: 6px;
+        color: var(--sv-blue);
+    }
+}
+
+@media (max-width: 600px) {
+    .services-section {
+        padding-top: 92px;
+    }
+
+    .sv-bridge {
+        height: 60px;
+    }
+
+    .sv-item {
+        flex-basis: 78vw;
+        max-width: 280px;
+    }
+
+    .sv-card {
+        height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sv-icon,
+    .sv-bridge::after {
+        animation: none;
+    }
+
+    .sv-card,
+    .sv-desc,
+    .sv-more,
+    .tt-sv-ready .sv-item {
+        transition: none;
+    }
+
+    .sv-card:hover,
+    .sv-card:focus-visible,
+    .sv-card.is-open {
+        transform: none;
+    }
+}
