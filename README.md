@@ -22,8 +22,8 @@ The website brings together:
 - the projects we are developing, and
 - a working contact form for anyone who wants to reach us.
 
-**Course / Subject:** _[ IT Elective 5 : Cloud Computing]_
-**Academic Year:** _[ 2026 - 2027]_
+**Course / Subject:** _IT Elective 5 : Cloud Computing_
+**Academic Year:** _SY: 2028 - 2027_
 
 ---
 
@@ -31,7 +31,7 @@ The website brings together:
 
 1. Build a clean, readable, and professional portfolio that introduces our team to visitors.
 2. Present each member's role, skills, and contact details in an organized way.
-3. Showcase our three featured projects with clear status labels.
+3. Showcase our featured projects and smaller coursework activities, with clear status labels and photo galleries.
 4. Practice custom WordPress theme development with PHP, HTML, CSS, and JavaScript.
 5. Design an interface that is responsive, accessible, and comfortable to use on any screen size.
 6. Use Git and GitHub for version control, and deploy the site automatically through Hostinger.
@@ -44,14 +44,19 @@ The website brings together:
 |---|---|
 | **Animated hero** | A floating network of dots drifts behind the team photo. It pauses when off-screen and stops completely for visitors who prefer reduced motion. |
 | **Scroll animations** | Section titles, cards, and forms fade or slide in as they come into view. |
-| **Interactive skills section** | Visitors pick a team member and see that member's skills, progress bars, and tools. |
-| **Team cards** | Each member has a profile card with email, call, and Facebook shortcuts. |
-| **Featured projects** | Three project cards with status labels (In Development, Ongoing Development, Team Portfolio). |
+| **Light and Dark mode** | A toggle in the header switches themes. The choice is remembered in the browser, and the default is the light look. |
+| **Section backgrounds** | Each section has its own soft animated background in the same style as the hero (network, floating shapes, circuit lines, grid with spotlight, rising light, ambient ripples). Only sections on screen are drawn, and reduced-motion visitors get a still picture. |
+| **Team cards** | Hover (or tap) a card to flip it. The back shows a short intro and opens a full profile window. Skills for each member sit in individual panels, and on phones they become a swipeable row with arrows and dots. |
+| **Group Skills ticker** | A continuous, scrolling strip of the technologies the whole team uses. |
+| **Interactive projects** | Short project cards open a pop-up window with a photo gallery (arrows, thumbnails, swipe) and details: purpose, features, tools, contributions, and outcome. Closes with the X button, a click outside, or Escape. |
+| **Hands-on activities** | A slim strip for smaller Arduino and IoT exercises from our coursework, opened in the same pop-up. |
+| **How Ideas Become Solutions** | A six-stage process timeline with a glowing path that draws itself as you scroll. Each stage can be opened for more detail. |
+| **Our Services** | Six compact cards that show what we can help with, with extra details on hover or tap. |
 | **Working contact form** | Messages are sent to the team's inbox. The form is protected with a security nonce, a hidden spam trap (honeypot), and input sanitizing. |
 | **Smart header** | A sticky header that shrinks on scroll, highlights the section being viewed, and shows a scroll-progress line. |
 | **Mobile-friendly menu** | A hamburger menu that opens with a slide animation and closes with the Escape key or when a link is chosen. |
 | **Back-to-top button** | Appears after scrolling down the page. |
-| **Accessibility** | Skip link, labelled controls, keyboard focus styles, and reduced-motion support. |
+| **Accessibility** | Skip link, labelled controls, keyboard focus styles, a focus-trapped project pop-up, and reduced-motion support. |
 
 ---
 
@@ -63,7 +68,7 @@ The website brings together:
 | **PHP** | Theme templates, contact form handling, and custom project post type |
 | **HTML5** | Page structure and semantic content |
 | **CSS3** | Layout, theme colors, responsive design, and animations |
-| **JavaScript (vanilla)** | Menu, scroll effects, animated background, and interactive skills panel |
+| **JavaScript (vanilla)** | Menu, scroll effects, animated section backgrounds, theme toggle, flip cards, skills panels, and the project pop-up |
 | **Font Awesome** | Icons across the interface |
 | **Google Fonts (Poppins)** | Typography |
 | **Git and GitHub** | Version control and team collaboration |
@@ -78,7 +83,8 @@ The site keeps one consistent visual identity from top to bottom:
 
 - **Navy** (`#07172f`) for the header, footer, and contact panel
 - **Electric blue** (`#1680ff` and `#0866df`) for accents, buttons, and highlights
-- **Soft blue-white** (`#f5f8ff`) for page backgrounds
+- **Soft blue-white** (`#f5f8ff`) for page backgrounds in Light mode
+- **Deep navy** (`#0f2038` cards on a darker page) in Dark mode
 - **Poppins** as the main typeface
 
 ---
@@ -96,7 +102,7 @@ techtitans/                      (repository root = wp-content/themes)
     ├── functions.php            (theme setup, asset loading, contact form handler)
     ├── header.php               (site header and navigation)
     ├── footer.php               (site footer)
-    ├── index.php                (homepage: hero, about, team, skills, projects, contact)
+    ├── index.php                (homepage: hero, about, team, skills, projects, process, services, contact)
     ├── archive-project.php      (projects archive template)
     ├── single-project.php       (single project article template)
     ├── css/
@@ -105,12 +111,14 @@ techtitans/                      (repository root = wp-content/themes)
     │   └── project-functions.php (custom "Project" post type and its fields)
     ├── js/
     │   ├── main.js              (mobile menu, active navigation, card reveal)
-    │   ├── background.js        (animated hero background)
+    │   ├── background.js        (animated backgrounds for the hero and every section)
     │   ├── animations.js        (scroll reveals, section background control)
+    │   ├── team-flip.js         (flip team cards and the full profile window)
     │   ├── header-effects.js    (header shrink, progress line, back-to-top, form state)
     │   └── project-articles.js  (table of contents and image preview for project articles)
     └── assets/
         └── images/              (team photos, group photos, project previews)
+            └── projects/        (gallery photos for TEMU, PechayGuard, the portfolio, and Arduino activities)
 ```
 
 ---
@@ -124,7 +132,7 @@ techtitans/                      (repository root = wp-content/themes)
 | `functions.php` | Turns on theme features, loads the stylesheets and scripts, handles the contact form submission, and loads the project post type. |
 | `header.php` | Outputs the opening HTML, skip link, logo, and navigation menu. |
 | `footer.php` | Outputs the footer and closes the page. |
-| `index.php` | Builds the whole homepage. Team and skills data are stored in PHP arrays, so details only need to be edited in one place. |
+| `index.php` | Builds the whole homepage. Team, skills, projects, process stages, and services are stored in PHP arrays, so details only need to be edited in one place. |
 | `archive-project.php` / `single-project.php` | Templates prepared for individual project case studies. These are not linked from the homepage yet. |
 | `includes/project-functions.php` | Registers the Project content type and its details (status, category, technologies, external link). |
 
@@ -133,14 +141,15 @@ techtitans/                      (repository root = wp-content/themes)
 | File | Purpose |
 |---|---|
 | `style.css` | Theme information and the base design of every section. |
-| `css/modern.css` | Loaded after `style.css`. Refines readability, adds animations, and improves the header and contact area without changing the original file. |
+| `css/modern.css` | Loaded after `style.css`. Holds the redesign: readability, animations, Dark mode, flip cards, skills panels, process, services, and the project pop-up, without changing the original file. |
 
 ### JavaScript
 
 | File | Purpose |
 |---|---|
 | `js/main.js` | Hamburger menu behavior, highlighting the current section in the navigation, and fade-in for cards. |
-| `js/background.js` | Draws the drifting network of dots behind the hero using the HTML canvas. |
+| `js/background.js` | Draws the soft animated backgrounds behind the hero and each section using one shared canvas loop. Only visible sections are drawn. |
+| `js/team-flip.js` | Flips the team cards (hover on desktop, tap on touch screens) and opens the full profile window. |
 | `js/animations.js` | Reveals sections as they scroll into view and pauses off-screen background animations. |
 | `js/header-effects.js` | Shrinks the header on scroll, draws the scroll-progress line, shows the back-to-top button, and prevents double submission of the contact form. |
 | `js/project-articles.js` | Reading progress, automatic table of contents, and image preview for project articles. |
@@ -149,7 +158,8 @@ techtitans/                      (repository root = wp-content/themes)
 
 | Folder | Contents |
 |---|---|
-| `assets/images/` | Individual member photos, group photos, the TEMU login preview, and the Smart Pechay system illustration. |
+| `assets/images/` | Individual member photos, group photos, the TEMU login preview, and the PechayGuard system illustration. |
+| `assets/images/projects/` | Gallery photos shown in the project pop-up: TEMU, PechayGuard, the portfolio website, and the Arduino activities. |
 
 ---
 
@@ -158,8 +168,11 @@ techtitans/                      (repository root = wp-content/themes)
 | Project | Status | Description |
 |---|---|---|
 | **TEMU: Traffic Enforcement and Management Unit** | In Development | Our BSIT capstone project: a web-based system for the Traffic Enforcement and Management Unit of El Salvador City. |
-| **Smart Pechay Pest Detection and Automatic Pesticide Spraying System** | Ongoing Development | An ESP32-based IoT project. A PIR sensor detects motion, an LCD shows the status, an LED and buzzer raise an alert, and a relay-controlled 12V pump sprays pesticide for a set duration. |
+| **PechayGuard: IoT-Based Automatic Pest Monitoring and Spraying System for Pechay using ESP32** | Defended Prototype | An ESP32-based IoT project. A PIR sensor detects motion, an LCD shows the status, an LED and buzzer raise an alert, and a relay-controlled 12V pump sprays for a set duration. |
 | **Tech Titans Portfolio Website** | Team Portfolio | This repository: our custom WordPress portfolio, managed with GitHub. |
+| **Hands-On Arduino and IoT Activities** | Practice Labs | Smaller coursework exercises (relay and pump control, multi-LED control, LCD status display, LDR light sensor) that taught the basics behind our bigger projects. |
+
+Each project opens a pop-up with a photo gallery and full details. All project text lives in the `$projects` list near the top of the Projects section in `index.php`.
 
 ---
 
@@ -216,6 +229,12 @@ Local (LocalWP)  →  Git commit  →  GitHub (main branch)  →  Hostinger auto
 - [x] Redesign phase: animated hero background and scroll animations
 - [x] Redesign phase: animated section backgrounds, smart header, and back-to-top button
 - [x] Correct member information and final project list
+- [x] Light and Dark mode with a saved preference
+- [x] Hover-to-flip team cards with a full profile window
+- [x] Skills redesign: individual panels, Group Skills ticker, and swipeable row on phones
+- [x] Add the How Ideas Become Solutions process section
+- [x] Add the Our Services section
+- [x] Interactive Projects: short cards, photo gallery pop-up, and Arduino activities
 - [ ] Final testing on real phones, tablets, and different browsers
 - [ ] Review and confirm each member's skill percentages
 - [ ] Publish project case studies when each project is ready
