@@ -32,6 +32,7 @@
             <a href="<?php echo esc_url( home_url( '/#team' ) ); ?>"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
             <a href="<?php echo esc_url( home_url( '/#skills' ) ); ?>"><i class="fas fa-chart-bar" aria-hidden="true"></i> Our Skills</a>
             <a href="<?php echo esc_url( home_url( '/#projects' ) ); ?>"><i class="fas fa-code" aria-hidden="true"></i> Projects</a>
+            <a href="<?php echo esc_url( home_url( '/#process' ) ); ?>"><i class="fas fa-diagram-project" aria-hidden="true"></i> Process</a>
         </nav>
 
         <a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="connect-btn">

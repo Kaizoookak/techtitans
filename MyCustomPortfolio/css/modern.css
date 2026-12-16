@@ -2079,9 +2079,46 @@ html.tt-modal-open body {
 /* ---------- Tablets and phones ---------- */
 
 @media (max-width: 760px) {
+    /* Team skill panels become a swipe row: one member at a time, the next one peeking in */
     .sk-profiles {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        position: relative;
+        display: flex;
+        gap: 14px;
+        max-width: none;
+        margin: 0 calc(50% - 50vw);
+        padding: 6px 20px 14px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .sk-profiles::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sk-profile {
+        flex: 0 0 84vw;
+        max-width: 340px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    /* Cards peeking in from the side must be visible, not waiting for a scroll reveal */
+    .tt-anim .sk-profile.tt-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .sk-pager {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 4px;
     }
 
     .sk-profile {
@@ -3287,12 +3324,11 @@ html[data-theme="dark"] .services-section .section-intro {
     --mx: 50%;
     --my: 0px;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;                      /* front and details share one cell, so the card is as tall as the taller one */
+    align-items: stretch;
     width: 100%;
-    height: 300px;
-    padding: 20px 16px 14px;
+    min-height: 300px;
+    padding: 0;
     overflow: hidden;
     border: 1px solid var(--sv-border);
     border-radius: 18px;
@@ -3329,9 +3365,17 @@ html[data-theme="dark"] .services-section .section-intro {
             mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
-.sv-card > * {
-    position: relative;
-    z-index: 1;
+.sv-card > .sv-front,
+.sv-card > .sv-more {
+    grid-area: 1 / 1;
+}
+
+.sv-front {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 16px 14px;
 }
 
 .sv-card:hover,
@@ -3406,29 +3450,22 @@ html[data-theme="dark"] .sv-card.is-open {
 }
 
 /* The description sits under the title. The details slide over the whole card. */
-.sv-card > .sv-stage {
-    position: static;
-    flex: 1;
-    width: 100%;
-    margin-top: 10px;
-}
-
 .sv-desc {
     display: block;
+    flex: 1;
+    margin-top: 10px;
     color: var(--sv-muted);
     font-size: .86rem;
     line-height: 1.55;
-    transition: opacity .3s ease, transform .35s ease;
 }
 
 .sv-more {
-    position: absolute;
-    inset: 0;
+    position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 18px 16px 38px;
+    padding: 18px 16px 40px;
     border-radius: inherit;
     background: var(--sv-card);
     opacity: 0;
@@ -3503,7 +3540,7 @@ html[data-theme="dark"] .sv-more-label {
 .sv-hint {
     position: relative;
     z-index: 3;
-    margin-top: 8px;
+    margin-top: 10px;
     color: var(--sv-blue);
     font-size: .74rem;
     font-weight: 700;
@@ -3586,7 +3623,7 @@ html[data-theme="dark"] .sv-hint {
     }
 
     .sv-card {
-        height: 296px;
+        min-height: 300px;
     }
 
     .sv-swipe {
@@ -3618,7 +3655,7 @@ html[data-theme="dark"] .sv-hint {
     }
 
     .sv-card {
-        height: 280px;
+        min-height: 290px;
     }
 }
 
@@ -3639,5 +3676,96 @@ html[data-theme="dark"] .sv-hint {
     .sv-card:focus-visible,
     .sv-card.is-open {
         transform: none;
+    }
+}
+
+
+/* ==========================================================================
+   STEP 18: team skills swipe row - arrows and dots (phones only)
+   ========================================================================== */
+.sk-pager {
+    display: none;
+}
+
+.sk-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sk-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(22, 128, 255, .28);
+    cursor: pointer;
+    transition: width .3s ease, background .3s ease;
+}
+
+.sk-dot.is-active {
+    width: 24px;
+    background: #1680ff;
+}
+
+.sk-pager-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(22, 128, 255, .35);
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1680ff;
+    font-size: .8rem;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(8, 102, 223, .12);
+    transition: opacity .25s ease, transform .2s ease, background .25s ease, color .25s ease;
+}
+
+.sk-pager-btn:active:not(:disabled) {
+    transform: scale(.94);
+    background: #1680ff;
+    color: #fff;
+}
+
+.sk-pager-btn:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.sk-pager-btn:focus-visible,
+.sk-dot:focus-visible {
+    outline: 3px solid #1680ff;
+    outline-offset: 3px;
+}
+
+html[data-theme="dark"] .sk-dot {
+    background: rgba(143, 196, 255, .28);
+}
+
+html[data-theme="dark"] .sk-dot.is-active {
+    background: #5aa8ff;
+}
+
+html[data-theme="dark"] .sk-pager-btn {
+    background: #0f2038;
+    border-color: rgba(143, 196, 255, .35);
+    color: #8fc4ff;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-dot,
+    .sk-pager-btn {
+        transition: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .sk-pager {
+        display: flex;
     }
 }

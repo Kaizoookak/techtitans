@@ -602,6 +602,86 @@ get_header();
                     other.querySelector('.sk-row-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
                 });
             });
+
+            /* ---------- Phones: swipe sideways between team members ----------
+               modern.css turns the panels into a swipe row on small screens.
+               Here we add the arrows and dots that show where you are. */
+            var panels = Array.prototype.slice.call(profiles.querySelectorAll('.sk-profile'));
+            var stripQuery = window.matchMedia('(max-width: 760px)');
+            var motionOff = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            var pager = document.createElement('div');
+            pager.className = 'sk-pager';
+            pager.innerHTML =
+                '<button type="button" class="sk-pager-btn" data-dir="-1" aria-label="Previous team member">' +
+                '<i class="fas fa-chevron-left" aria-hidden="true"></i></button>' +
+                '<div class="sk-dots" role="group" aria-label="Choose a team member"></div>' +
+                '<button type="button" class="sk-pager-btn" data-dir="1" aria-label="Next team member">' +
+                '<i class="fas fa-chevron-right" aria-hidden="true"></i></button>';
+            profiles.parentNode.insertBefore(pager, profiles.nextSibling);
+
+            var dotsBox = pager.querySelector('.sk-dots');
+            var prevBtn = pager.querySelector('[data-dir="-1"]');
+            var nextBtn = pager.querySelector('[data-dir="1"]');
+
+            panels.forEach(function (panel, i) {
+                var nameEl = panel.querySelector('.sk-head h4, .sk-head h3, .sk-name');
+                var name = nameEl ? nameEl.textContent.trim() : 'member ' + (i + 1);
+                var dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'sk-dot';
+                dot.setAttribute('aria-label', 'Show ' + name);
+                dot.addEventListener('click', function () { goTo(i); });
+                dotsBox.appendChild(dot);
+            });
+
+            var dots = Array.prototype.slice.call(dotsBox.children);
+            var current = 0;
+            var ticking = false;
+
+            function goTo(index) {
+                index = Math.max(0, Math.min(panels.length - 1, index));
+                var left = panels[index].offsetLeft - parseFloat(getComputedStyle(profiles).paddingLeft || 0);
+                profiles.scrollTo({ left: left, behavior: motionOff.matches ? 'auto' : 'smooth' });
+            }
+
+            function sync() {
+                ticking = false;
+                if (!stripQuery.matches) return;
+
+                var best = 0;
+                var bestDistance = Infinity;
+                var pad = parseFloat(getComputedStyle(profiles).paddingLeft || 0);
+
+                panels.forEach(function (panel, i) {
+                    var distance = Math.abs(panel.offsetLeft - pad - profiles.scrollLeft);
+                    if (distance < bestDistance) { bestDistance = distance; best = i; }
+                });
+
+                // At the far right end the last card may not reach the left edge.
+                if (profiles.scrollLeft + profiles.clientWidth >= profiles.scrollWidth - 2) {
+                    best = panels.length - 1;
+                }
+
+                current = best;
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('is-active', i === best);
+                    if (i === best) { dot.setAttribute('aria-current', 'true'); } else { dot.removeAttribute('aria-current'); }
+                });
+                prevBtn.disabled = best === 0;
+                nextBtn.disabled = best === panels.length - 1;
+            }
+
+            pager.addEventListener('click', function (event) {
+                var btn = event.target.closest('.sk-pager-btn');
+                if (btn && !btn.disabled) goTo(current + parseInt(btn.getAttribute('data-dir'), 10));
+            });
+
+            profiles.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(sync); }
+            }, { passive: true });
+            window.addEventListener('resize', sync);
+            sync();
         }
 
         /* ---------- Group skills: continuous ticker (never pauses) ---------- */
@@ -1066,45 +1146,45 @@ get_header();
     $services = array(
         array(
             'icon'  => 'fa-globe',
-            'title' => 'Website Design and Development',
+            'title' => 'Website Development',
             'desc'  => 'Responsive, clean websites and WordPress themes for people and organizations.',
-            'more'  => array( 'Responsive page layouts', 'Custom WordPress themes', 'Light and dark mode, smooth animations' ),
+            'more'  => array( 'Responsive layouts', 'Custom WordPress themes', 'Light / dark mode and animations' ),
             'seen'  => 'This portfolio website',
         ),
         array(
             'icon'  => 'fa-laptop-code',
-            'title' => 'Web Application Development',
+            'title' => 'Web App Development',
             'desc'  => 'Data-driven web systems with forms, accounts, and dashboards.',
-            'more'  => array( 'Login and user accounts', 'Forms and record management', 'PHP and JavaScript, React basics' ),
-            'seen'  => 'TEMU traffic enforcement system',
+            'more'  => array( 'Logins and user accounts', 'Forms and records', 'PHP, JavaScript, React basics' ),
+            'seen'  => 'TEMU system',
         ),
         array(
             'icon'  => 'fa-database',
-            'title' => 'Database Design and Management',
+            'title' => 'Database Management',
             'desc'  => 'Organized, reliable data storage for the systems we build.',
-            'more'  => array( 'Table design and relationships', 'SQL queries and reports', 'Spreadsheets in Excel and Google Sheets' ),
-            'seen'  => 'TEMU capstone project',
+            'more'  => array( 'Tables and relationships', 'SQL queries and reports', 'Excel and Google Sheets' ),
+            'seen'  => 'TEMU capstone',
         ),
         array(
             'icon'  => 'fa-microchip',
-            'title' => 'IoT and Arduino Solutions',
+            'title' => 'IoT and Arduino',
             'desc'  => 'Sensor-based devices that monitor, alert, and act automatically.',
-            'more'  => array( 'ESP32 and Arduino circuits', 'Sensors, LCD, buzzer, and relay', 'Alerts and simple automation' ),
-            'seen'  => 'Smart Pechay pest detection system',
+            'more'  => array( 'ESP32 and Arduino circuits', 'Sensors, LCD, buzzer, relay', 'Alerts and automation' ),
+            'seen'  => 'Smart Pechay system',
         ),
         array(
             'icon'  => 'fa-screwdriver-wrench',
             'title' => 'Hardware and Device Support',
             'desc'  => 'Hands-on help with computers and smartphones when something goes wrong.',
-            'more'  => array( 'Hardware troubleshooting and repair', 'Computer component identification', 'Smartphone setup and troubleshooting' ),
+            'more'  => array( 'Hardware troubleshooting', 'Component identification', 'Smartphone setup and fixes' ),
             'seen'  => 'Our group skills',
         ),
         array(
             'icon'  => 'fa-cloud-arrow-up',
-            'title' => 'Cloud and Deployment (Basics)',
+            'title' => 'Cloud Deployment (Basics)',
             'desc'  => 'Putting projects online and keeping the code safe and organized.',
-            'more'  => array( 'Git and GitHub version control', 'Hosting with automatic deployment', 'AWS, Azure, and GCP fundamentals' ),
-            'seen'  => 'How this website is published',
+            'more'  => array( 'Git and GitHub', 'Hosting and auto-deploy', 'AWS, Azure, GCP basics' ),
+            'seen'  => 'This website',
         ),
     );
     ?>
@@ -1125,23 +1205,21 @@ get_header();
             <?php foreach ( $services as $service ) : ?>
                 <li class="sv-item">
                     <button type="button" class="sv-card" aria-expanded="false">
-                        <span class="sv-icon" aria-hidden="true"><i class="fas <?php echo esc_attr( $service['icon'] ); ?>"></i></span>
-                        <span class="sv-title"><?php echo esc_html( $service['title'] ); ?></span>
-
-                        <span class="sv-stage">
+                        <span class="sv-front">
+                            <span class="sv-icon" aria-hidden="true"><i class="fas <?php echo esc_attr( $service['icon'] ); ?>"></i></span>
+                            <span class="sv-title"><?php echo esc_html( $service['title'] ); ?></span>
                             <span class="sv-desc"><?php echo esc_html( $service['desc'] ); ?></span>
-
-                            <span class="sv-more">
-                                <span class="sv-more-title"><?php echo esc_html( $service['title'] ); ?></span>
-                                <span class="sv-more-label">What we can do</span>
-                                <?php foreach ( $service['more'] as $point ) : ?>
-                                    <span class="sv-point"><?php echo esc_html( $point ); ?></span>
-                                <?php endforeach; ?>
-                                <span class="sv-seen">Seen in: <?php echo esc_html( $service['seen'] ); ?></span>
-                            </span>
+                            <span class="sv-hint" aria-hidden="true"><span class="sv-hint-a">Learn more</span><span class="sv-hint-b">Close</span><i class="fas fa-chevron-down"></i></span>
                         </span>
 
-                        <span class="sv-hint" aria-hidden="true"><span class="sv-hint-a">Learn more</span><span class="sv-hint-b">Close</span><i class="fas fa-chevron-down"></i></span>
+                        <span class="sv-more">
+                            <span class="sv-more-title"><?php echo esc_html( $service['title'] ); ?></span>
+                            <span class="sv-more-label">What we can do</span>
+                            <?php foreach ( $service['more'] as $point ) : ?>
+                                <span class="sv-point"><?php echo esc_html( $point ); ?></span>
+                            <?php endforeach; ?>
+                            <span class="sv-seen">Seen in: <?php echo esc_html( $service['seen'] ); ?></span>
+                        </span>
                     </button>
                 </li>
             <?php endforeach; ?>
