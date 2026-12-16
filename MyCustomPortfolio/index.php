@@ -733,10 +733,252 @@ get_header();
     });
     </script>
 
-
     <!-- =========================
      PROJECTS SECTION
+     All project information lives in the $projects list below.
+     The cards stay short; the full details open in the pop-up window.
 ========================== -->
+<?php
+$pj_dir = $images . 'projects/';
+
+$projects = array(
+    array(
+        'id'       => 'temu',
+        'title'    => 'TEMU - Traffic Enforcement and Management Unit',
+        'card'     => 'TEMU',
+        'short'    => 'A web system for El Salvador City\'s Traffic Enforcement and Management Unit.',
+        'badge'    => 'In Development',
+        'badge_cl' => 'is-progress',
+        'cover'    => $images . 'temu-login-preview.png',
+        'fit'      => 'cover',
+        'slides'   => array(
+            array( 'src' => $images . 'temu-login-preview.png', 'cap' => 'TEMU sign-in page' ),
+            array( 'src' => $pj_dir . 'temu-01-system-mockup.jpg', 'cap' => 'TEMU on a laptop' ),
+            array( 'src' => $pj_dir . 'temu-02-system-presentation.jpg', 'cap' => 'Presenting the system dashboard to the TEMU staff' ),
+        ),
+        'about'    => 'TEMU is a web-based system for the Traffic Enforcement and Management Unit of El Salvador City. We are building it as our BSIT capstone project.',
+        'purpose'  => 'To help the unit manage its work in one organized place.',
+        'features' => array(
+            'Secure email and password sign-in, with show password, remember me, and forgot password',
+            'Dashboard with charts',
+            'Separate areas for Engineering, Education, and Enforcement',
+        ),
+        'tech'     => array( 'PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript' ),
+        'team'     => array(
+            array( 'Jessa', 'Project Manager' ),
+            array( 'Luis', 'Programmer' ),
+            array( 'Johnpaul', 'Analyst' ),
+            array( 'Juliane', 'Technical Writer' ),
+        ),
+        'outcome'  => 'We presented the system to the unit. It is still in development and deployment.',
+        'link'     => array( 'https://ivory-gerbil-502781.hostingersite.com/login', 'Visit the live development site' ),
+    ),
+    array(
+        'id'       => 'pechayguard',
+        'title'    => 'PechayGuard: IoT-Based Automatic Pest Monitoring and Spraying System for Pechay using ESP32',
+        'card'     => 'PechayGuard',
+        'short'    => 'An ESP32 system that detects pests and sprays automatically.',
+        'badge'    => 'Defended Prototype',
+        'badge_cl' => 'is-done',
+        'cover'    => $images . 'smart-pechay-system.png',
+        'fit'      => 'cover',
+        'slides'   => array(
+            array( 'src' => $images . 'smart-pechay-system.png', 'cap' => 'System diagram' ),
+            array( 'src' => $pj_dir . 'pechayguard-01-defense-day.jpg', 'cap' => 'Prototype defense day' ),
+            array( 'src' => $pj_dir . 'pechayguard-02-prototype-defense.jpg', 'cap' => 'The working prototype: PVC frame, plant tray and control box' ),
+            array( 'src' => $pj_dir . 'pechayguard-03-control-box.jpg', 'cap' => 'Inside the control box: ESP32, relay and LCD' ),
+        ),
+        'about'    => 'PechayGuard is an ESP32-based prototype that watches a pechay plant tray, detects pest movement, and sprays the plants automatically.',
+        'purpose'  => 'To reduce the manual work of checking and spraying pechay plants.',
+        'how'      => array(
+            'The system keeps monitoring the plants.',
+            'A PIR sensor detects movement.',
+            'An LED and buzzer give an alert, and the LCD shows the status.',
+            'The relay switches on the 12V pump.',
+            'The pump sprays for a set time, then the system goes back to monitoring.',
+        ),
+        'tech'     => array( 'ESP32', 'PIR sensor', 'I2C LCD', 'LED and buzzer', 'Relay module', '12V pump', 'PVC frame' ),
+        'team'     => array( 'Built and defended by the Tech Titans team.' ),
+        'outcome'  => 'A working prototype that we presented and defended.',
+    ),
+    array(
+        'id'       => 'portfolio',
+        'title'    => 'Tech Titans Portfolio Website',
+        'card'     => 'Tech Titans Portfolio Website',
+        'short'    => 'Our custom WordPress portfolio.',
+        'badge'    => 'Team Portfolio',
+        'badge_cl' => 'is-active',
+        'cover'    => $pj_dir . 'portfolio-01-desktop-home.jpg',
+        'fit'      => 'contain',
+        'slides'   => array(
+            array( 'src' => $pj_dir . 'portfolio-01-desktop-home.jpg', 'cap' => 'Home page on desktop' ),
+            array( 'src' => $pj_dir . 'portfolio-02-mobile-home.jpg', 'cap' => 'Mobile view' ),
+            array( 'src' => $pj_dir . 'portfolio-03-desktop-services.jpg', 'cap' => 'Services section' ),
+        ),
+        'about'    => 'The website you are viewing right now. It is our custom WordPress theme that introduces the team, our skills, and our projects.',
+        'purpose'  => 'To introduce Tech Titans and show our work in one place.',
+        'features' => array(
+            'Custom WordPress theme',
+            'Light and Dark mode',
+            'Flip team cards with full profiles',
+            'Skills panels, process, and services sections',
+            'Works on phones, tablets, and desktops',
+        ),
+        'tech'     => array( 'WordPress', 'PHP', 'HTML', 'CSS', 'JavaScript', 'GitHub' ),
+        'team'     => array( 'Designed and built collaboratively by the whole Tech Titans team.' ),
+        'outcome'  => 'Live online, with ongoing improvements.',
+        'current'  => true,
+    ),
+);
+
+$activities = array(
+    'id'       => 'activities',
+    'title'    => 'Hands-On Arduino and IoT Activities',
+    'badge'    => 'Practice Labs',
+    'badge_cl' => 'is-lab',
+    'blurb'    => 'Smaller hands-on exercises from our coursework, where we practiced the basics behind our bigger projects.',
+    'slides'   => array(
+        array(
+            'src'   => $pj_dir . 'arduino-01-relay-pump.jpg',
+            'title' => 'Relay and Water Pump Control',
+            'cap'   => 'Switching a pump on and off with an ESP32 and a relay. This is the idea behind automatic spraying.',
+        ),
+        array(
+            'src'   => $pj_dir . 'arduino-02-multi-led.jpg',
+            'title' => 'Multi-LED Control',
+            'cap'   => 'Controlling several LEDs with resistors on a breadboard.',
+        ),
+        array(
+            'src'   => $pj_dir . 'arduino-03-lcd-status.jpg',
+            'title' => 'LCD Status Display',
+            'cap'   => 'Showing status messages on an LCD, with an LED indicator.',
+        ),
+        array(
+            'src'   => $pj_dir . 'arduino-04-ldr-light-sensor.jpg',
+            'title' => 'LDR Light Sensor',
+            'cap'   => 'Reading the amount of light with an LDR and controlling LEDs from it.',
+        ),
+    ),
+    'about'    => 'Small practice exercises from our coursework. Each one teaches one basic skill we later used in bigger projects like PechayGuard.',
+    'purpose'  => 'To practice reading sensors, controlling outputs, and wiring circuits correctly before building full systems.',
+    'tech'     => array( 'Arduino', 'ESP32', 'Breadboard', 'LEDs and resistors', 'Relay module', 'LCD', 'LDR sensor' ),
+    'team'     => array( 'Practiced by the Tech Titans team as part of our coursework.' ),
+);
+
+/**
+ * Prints one image gallery plus the information panel for the pop-up.
+ * $p = project (or the activities list). Used inside a <template>.
+ */
+function tt_pj_render( $p, $is_activity = false ) {
+    $count = count( $p['slides'] );
+    ?>
+    <div class="pj-gallery" data-count="<?php echo (int) $count; ?>">
+        <div class="pj-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="<?php echo esc_attr( $p['title'] ); ?> photos">
+            <?php foreach ( $p['slides'] as $i => $s ) : ?>
+                <div class="pj-slide<?php echo 0 === $i ? ' is-active' : ''; ?>"
+                     data-title="<?php echo esc_attr( isset( $s['title'] ) ? $s['title'] : '' ); ?>"
+                     data-cap="<?php echo esc_attr( $s['cap'] ); ?>"
+                     aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>">
+                    <img src="<?php echo esc_url( $s['src'] ); ?>"
+                         alt="<?php echo esc_attr( ( isset( $s['title'] ) ? $s['title'] . '. ' : '' ) . $s['cap'] ); ?>"
+                         loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>" decoding="async" draggable="false">
+                </div>
+            <?php endforeach; ?>
+            <?php if ( $count > 1 ) : ?>
+                <button type="button" class="pj-nav pj-prev" aria-label="Previous image"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="pj-nav pj-next" aria-label="Next image"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <span class="pj-count" aria-live="polite">1 / <?php echo (int) $count; ?></span>
+            <?php endif; ?>
+        </div>
+        <div class="pj-caption" aria-live="polite">
+            <strong class="pj-cap-title"></strong>
+            <span class="pj-cap-text"></span>
+        </div>
+        <?php if ( $count > 1 ) : ?>
+            <div class="pj-thumbs">
+                <?php foreach ( $p['slides'] as $i => $s ) : ?>
+                    <button type="button" class="pj-thumb<?php echo 0 === $i ? ' is-active' : ''; ?>"
+                            data-go="<?php echo (int) $i; ?>"
+                            aria-label="Show image <?php echo (int) ( $i + 1 ); ?> of <?php echo (int) $count; ?>">
+                        <img src="<?php echo esc_url( $s['src'] ); ?>" alt="" loading="lazy" decoding="async" draggable="false">
+                    </button>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+
+    <div class="pj-info">
+        <span class="pj-badge <?php echo esc_attr( $p['badge_cl'] ); ?>"><?php echo esc_html( $p['badge'] ); ?></span>
+        <h3 class="pj-title" id="pj-title" data-title-slot><?php echo esc_html( $p['title'] ); ?></h3>
+        <p class="pj-lead"><?php echo esc_html( $p['about'] ); ?></p>
+
+        <section class="pj-block">
+            <h4><i class="fas fa-bullseye" aria-hidden="true"></i> Purpose</h4>
+            <p><?php echo esc_html( $p['purpose'] ); ?></p>
+        </section>
+
+        <?php if ( ! empty( $p['how'] ) ) : ?>
+            <section class="pj-block">
+                <h4><i class="fas fa-gears" aria-hidden="true"></i> How it works</h4>
+                <ol class="pj-steps">
+                    <?php foreach ( $p['how'] as $step ) : ?>
+                        <li><?php echo esc_html( $step ); ?></li>
+                    <?php endforeach; ?>
+                </ol>
+            </section>
+        <?php endif; ?>
+
+        <?php if ( ! empty( $p['features'] ) ) : ?>
+            <section class="pj-block">
+                <h4><i class="fas fa-list-check" aria-hidden="true"></i> Key features</h4>
+                <ul class="pj-list">
+                    <?php foreach ( $p['features'] as $f ) : ?>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span><?php echo esc_html( $f ); ?></span></li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+        <?php endif; ?>
+
+        <section class="pj-block">
+            <h4><i class="fas fa-microchip" aria-hidden="true"></i> <?php echo $is_activity ? 'Parts and tools' : 'Technologies and tools'; ?></h4>
+            <div class="pj-tags">
+                <?php foreach ( $p['tech'] as $t ) : ?>
+                    <span><?php echo esc_html( $t ); ?></span>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <section class="pj-block">
+            <h4><i class="fas fa-users" aria-hidden="true"></i> Our contributions</h4>
+            <?php if ( isset( $p['team'][0] ) && is_array( $p['team'][0] ) ) : ?>
+                <ul class="pj-roles">
+                    <?php foreach ( $p['team'] as $m ) : ?>
+                        <li><strong><?php echo esc_html( $m[0] ); ?></strong><span><?php echo esc_html( $m[1] ); ?></span></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else : ?>
+                <p><?php echo esc_html( $p['team'][0] ); ?></p>
+            <?php endif; ?>
+        </section>
+
+        <?php if ( ! empty( $p['outcome'] ) ) : ?>
+            <section class="pj-block">
+                <h4><i class="fas fa-flag-checkered" aria-hidden="true"></i> Outcome and status</h4>
+                <p><?php echo esc_html( $p['outcome'] ); ?></p>
+            </section>
+        <?php endif; ?>
+
+        <?php if ( ! empty( $p['link'] ) ) : ?>
+            <a class="pj-cta" href="<?php echo esc_url( $p['link'][0] ); ?>" target="_blank" rel="noopener noreferrer">
+                <?php echo esc_html( $p['link'][1] ); ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+        <?php elseif ( ! empty( $p['current'] ) ) : ?>
+            <span class="pj-cta pj-cta-here"><i class="fas fa-circle-check" aria-hidden="true"></i> You are viewing this project</span>
+        <?php endif; ?>
+    </div>
+    <?php
+}
+?>
 <section class="content-section projects-section" id="projects">
 
     <span class="section-label">OUR WORK</span>
@@ -748,140 +990,217 @@ get_header();
         through teamwork, creativity, and continuous learning.
     </p>
 
-    <div class="project-grid project-grid-three">
-
-        <!-- PROJECT 1: TEMU -->
-        <article class="project-card project-card-featured">
-
-            <a class="project-image-link"
-               href="https://ivory-gerbil-502781.hostingersite.com/login"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Open the TEMU development website">
-
-                <img
-                    class="project-image"
-                    src="<?php echo esc_url( $images . 'temu-login-preview.png' ); ?>"
-                    alt="TEMU Traffic Enforcement and Management Unit login page"
-                    loading="lazy"
-                >
-
-            </a>
-
-            <div class="project-card-content">
-
-                <span class="project-status project-status-progress">
-                    In Development
-                </span>
-
-                <h3>TEMU — Traffic Enforcement and Management Unit</h3>
-
-                <p>
-                    Our BSIT capstone project: a web-based system for the
-                    Traffic Enforcement and Management Unit of El Salvador City.
-                    The system is currently undergoing development and deployment.
-                </p>
-
-                <div class="tech-tags">
-                    <span>Capstone Project</span>
-                    <span>Web Development</span>
-                    <span>System Development</span>
+    <div class="project-grid project-grid-three pj-grid">
+        <?php foreach ( $projects as $p ) : ?>
+            <article class="project-card project-card-featured pj-card">
+                <div class="project-image-link pj-media pj-fit-<?php echo esc_attr( $p['fit'] ); ?>">
+                    <img class="project-image" src="<?php echo esc_url( $p['cover'] ); ?>"
+                         alt="<?php echo esc_attr( $p['card'] . ' preview' ); ?>" loading="lazy" decoding="async">
                 </div>
-
-                <a class="project-link"
-                   href="https://ivory-gerbil-502781.hostingersite.com/login"
-                   target="_blank" rel="noopener noreferrer">
-                    Visit Live Development Site
-                    <i class="fas fa-arrow-up-right-from-square"></i>
-                </a>
-
-            </div>
-        </article>
-
-
-        <!-- PROJECT 2: SMART PECHAY IOT -->
-        <article class="project-card project-card-featured">
-
-            <div class="project-image-link project-image-static">
-
-                <img
-                    class="project-image project-image-iot"
-                    src="<?php echo esc_url( $images . 'smart-pechay-system.png' ); ?>"
-                    alt="Smart Pechay pest detection and automatic pesticide spraying system"
-                    loading="lazy"
-                >
-
-            </div>
-
-            <div class="project-card-content">
-
-                <span class="project-status project-status-progress">
-                    Ongoing Development
-                </span>
-
-                <h3>
-                    Smart Pechay Pest Detection and Automatic Pesticide Spraying System
-                </h3>
-
-                <p>
-                    An ESP32-based IoT project that monitors possible pest activity
-                    through motion detection. It uses an LCD for status updates,
-                    an LED and buzzer for alerts, and a relay-controlled pump
-                    to spray pesticide for a set duration.
-                </p>
-
-                <div class="tech-tags">
-                    <span>ESP32</span>
-                    <span>PIR Sensor</span>
-                    <span>LCD</span>
-                    <span>Relay Module</span>
-                    <span>12V Pump</span>
+                <div class="pj-card-body">
+                    <span class="pj-badge <?php echo esc_attr( $p['badge_cl'] ); ?>"><?php echo esc_html( $p['badge'] ); ?></span>
+                    <h3>
+                        <button type="button" class="pj-open" data-pj-open="<?php echo esc_attr( $p['id'] ); ?>" aria-haspopup="dialog">
+                            <?php echo esc_html( $p['card'] ); ?>
+                        </button>
+                    </h3>
+                    <p><?php echo esc_html( $p['short'] ); ?></p>
+                    <span class="pj-more" aria-hidden="true">View Project <i class="fas fa-arrow-right"></i></span>
                 </div>
-
-            </div>
-        </article>
-
-
-        <!-- PROJECT 3: TECH TITANS PORTFOLIO -->
-        <article class="project-card project-card-featured project-card-portfolio">
-
-            <div class="project-visual-placeholder" aria-hidden="true">
-                <i class="fas fa-laptop-code"></i>
-                <span>TECH TITANS</span>
-                <small>GROUP PORTFOLIO WEBSITE</small>
-            </div>
-
-            <div class="project-card-content">
-
-                <span class="project-status project-status-active">
-                    Team Portfolio
-                </span>
-
-                <h3>Tech Titans Portfolio Website</h3>
-
-                <p>
-                    Our custom-built group portfolio website, created to introduce
-                    our team, present our skills, and showcase our projects.
-                    It uses a custom WordPress theme and is managed with GitHub.
-                </p>
-
-                <div class="tech-tags">
-                    <span>WordPress</span>
-                    <span>PHP</span>
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>GitHub</span>
-                </div>
-
-                <span class="project-link project-link-current">
-                    You are viewing this project
-                    <i class="fas fa-check-circle"></i>
-                </span>
-
-            </div>
-        </article>
-
+            </article>
+        <?php endforeach; ?>
     </div>
+
+    <!-- Smaller coursework activities: one slim strip so the grid stays clean -->
+    <article class="pj-strip">
+        <div class="pj-strip-text">
+            <span class="pj-badge <?php echo esc_attr( $activities['badge_cl'] ); ?>"><?php echo esc_html( $activities['badge'] ); ?></span>
+            <h3>
+                <button type="button" class="pj-open" data-pj-open="activities" aria-haspopup="dialog">
+                    <?php echo esc_html( $activities['title'] ); ?>
+                </button>
+            </h3>
+            <p><?php echo esc_html( $activities['blurb'] ); ?></p>
+        </div>
+        <div class="pj-strip-thumbs" aria-hidden="true">
+            <?php foreach ( $activities['slides'] as $s ) : ?>
+                <img src="<?php echo esc_url( $s['src'] ); ?>" alt="" loading="lazy" decoding="async">
+            <?php endforeach; ?>
+        </div>
+        <span class="pj-more" aria-hidden="true">View Activities <i class="fas fa-arrow-right"></i></span>
+    </article>
+
+    <!-- Pop-up content. Nothing here is shown until a card is opened. -->
+    <?php foreach ( $projects as $p ) : ?>
+        <template id="pj-tpl-<?php echo esc_attr( $p['id'] ); ?>"><?php tt_pj_render( $p ); ?></template>
+    <?php endforeach; ?>
+    <template id="pj-tpl-activities"><?php tt_pj_render( $activities, true ); ?></template>
+
+    <div class="pj-modal" id="pj-modal" hidden>
+        <div class="pj-backdrop" data-pj-close></div>
+        <div class="pj-dialog" role="dialog" aria-modal="true" aria-labelledby="pj-title" tabindex="-1">
+            <button type="button" class="pj-close" aria-label="Close project details" data-pj-close>
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+            <div class="pj-body"></div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        if (window.__ttProjects) { return; }
+        window.__ttProjects = true;
+
+        var modal = document.getElementById('pj-modal');
+        if (!modal) { return; }
+        // Move the pop-up to <body> so no animated parent can trap it.
+        document.body.appendChild(modal);
+
+        var dialog = modal.querySelector('.pj-dialog');
+        var body = modal.querySelector('.pj-body');
+        var closeBtn = modal.querySelector('.pj-close');
+        var root = document.documentElement;
+        var opener = null, index = 0, count = 0, closing = false, closeTimer = 0;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var scrollY = 0;
+
+        function slides() { return body.querySelectorAll('.pj-slide'); }
+
+        function show(i) {
+            var list = slides();
+            if (!list.length) { return; }
+            index = (i + list.length) % list.length;
+            list.forEach(function (s, n) {
+                var on = n === index;
+                s.classList.toggle('is-active', on);
+                s.setAttribute('aria-hidden', on ? 'false' : 'true');
+            });
+            body.querySelectorAll('.pj-thumb').forEach(function (t, n) {
+                t.classList.toggle('is-active', n === index);
+                if (n === index) { t.setAttribute('aria-current', 'true'); } else { t.removeAttribute('aria-current'); }
+            });
+            var cur = list[index];
+            var c = body.querySelector('.pj-count');
+            if (c) { c.textContent = (index + 1) + ' / ' + list.length; }
+            var t1 = body.querySelector('.pj-cap-title');
+            var t2 = body.querySelector('.pj-cap-text');
+            if (t1) { t1.textContent = cur.getAttribute('data-title') || ''; }
+            if (t2) { t2.textContent = cur.getAttribute('data-cap') || ''; }
+            var th = body.querySelector('.pj-thumb.is-active');
+            var strip = body.querySelector('.pj-thumbs');
+            if (th && strip && strip.scrollWidth > strip.clientWidth) {
+                strip.scrollTo({ left: th.offsetLeft - (strip.clientWidth - th.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+            }
+        }
+
+        function lockScroll() {
+            scrollY = window.pageYOffset;
+            var gap = window.innerWidth - root.clientWidth;
+            root.style.setProperty('--pj-gap', gap + 'px');
+            root.classList.add('pj-lock');
+        }
+        function unlockScroll() {
+            root.classList.remove('pj-lock');
+            root.style.removeProperty('--pj-gap');
+            // Keep the page exactly where it was.
+            if (Math.abs(window.pageYOffset - scrollY) > 1) { window.scrollTo(0, scrollY); }
+        }
+
+        function open(id, from) {
+            var tpl = document.getElementById('pj-tpl-' + id);
+            if (!tpl || !modal.hidden && !closing) { return; }
+            clearTimeout(closeTimer);
+            closing = false;
+            opener = from || null;
+            body.innerHTML = '';
+            body.appendChild(tpl.content.cloneNode(true));
+            body.scrollTop = 0;
+            var info = body.querySelector('.pj-info');
+            if (info) { info.scrollTop = 0; }
+            count = slides().length;
+            modal.classList.remove('is-closing');
+            modal.hidden = false;
+            lockScroll();
+            show(0);
+            // next frame so the entrance animation actually runs
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { modal.classList.add('is-open'); });
+            });
+            closeBtn.focus({ preventScroll: true });
+        }
+
+        function close() {
+            if (modal.hidden || closing) { return; }
+            closing = true;
+            modal.classList.remove('is-open');
+            modal.classList.add('is-closing');
+            function done() {
+                modal.hidden = true;
+                modal.classList.remove('is-closing');
+                body.innerHTML = '';
+                closing = false;
+                unlockScroll();
+                if (opener && document.contains(opener)) { opener.focus({ preventScroll: true }); }
+                opener = null;
+            }
+            if (reduce) { done(); } else { closeTimer = setTimeout(done, 230); }
+        }
+
+        // Cards (one listener for the whole section)
+        document.getElementById('projects').addEventListener('click', function (e) {
+            var b = e.target.closest('[data-pj-open]');
+            if (b) { open(b.getAttribute('data-pj-open'), b); }
+        });
+
+        // Inside the pop-up: close, arrows, thumbnails
+        modal.addEventListener('click', function (e) {
+            if (e.target.closest('[data-pj-close]')) { close(); return; }
+            if (e.target.closest('.pj-prev')) { show(index - 1); return; }
+            if (e.target.closest('.pj-next')) { show(index + 1); return; }
+            var t = e.target.closest('.pj-thumb');
+            if (t) { show(parseInt(t.getAttribute('data-go'), 10) || 0); }
+        });
+
+        // Keyboard: Escape, arrows, and a Tab trap
+        document.addEventListener('keydown', function (e) {
+            if (modal.hidden) { return; }
+            if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+            if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && count > 1) {
+                var tag = (document.activeElement && document.activeElement.tagName) || '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA') { return; }
+                e.preventDefault();
+                show(index + (e.key === 'ArrowRight' ? 1 : -1));
+                return;
+            }
+            if (e.key === 'Tab') {
+                var f = Array.prototype.filter.call(
+                    dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]'),
+                    function (el) { return el.offsetParent !== null; }
+                );
+                if (!f.length) { e.preventDefault(); dialog.focus(); return; }
+                var first = f[0], last = f[f.length - 1], a = document.activeElement;
+                if (!dialog.contains(a)) { e.preventDefault(); first.focus(); }
+                else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+            }
+        });
+
+        // Swipe on the picture (phones)
+        var sx = 0, sy = 0, tracking = false;
+        modal.addEventListener('touchstart', function (e) {
+            if (!e.target.closest('.pj-stage') || e.touches.length !== 1) { tracking = false; return; }
+            tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        }, { passive: true });
+        modal.addEventListener('touchend', function (e) {
+            if (!tracking) { return; }
+            tracking = false;
+            var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4 && count > 1) {
+                show(index + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    })();
+    </script>
 
 </section>
 
@@ -1170,7 +1489,7 @@ get_header();
             'title' => 'IoT and Arduino',
             'desc'  => 'Sensor-based devices that monitor, alert, and act automatically.',
             'more'  => array( 'ESP32 and Arduino circuits', 'Sensors, LCD, buzzer, relay', 'Alerts and automation' ),
-            'seen'  => 'Smart Pechay system',
+            'seen'  => 'PechayGuard',
         ),
         array(
             'icon'  => 'fa-screwdriver-wrench',
