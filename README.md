@@ -23,7 +23,7 @@ The website brings together:
 - a working contact form for anyone who wants to reach us.
 
 **Course / Subject:** _IT Elective 5 : Cloud Computing_
-**Academic Year:** _SY: 2028 - 2027_
+**Academic Year:** _SY: 2026 - 2027_
 
 ---
 
