@@ -4244,3 +4244,91 @@ html[data-theme="dark"] .pj-tags span { color: #8fc4ff; background: rgba(22, 128
         transition: none !important;
     }
 }
+
+
+/* ==========================================================================
+   STEP 20: CONTACT - "Meet the team" rows open the full profile window
+   Same look as before. The photo and name are now one button; the email,
+   call and Facebook shortcuts stay as separate links beside it.
+   ========================================================================== */
+
+.contact-section .contact-team-open {
+    appearance: none;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: inherit;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.contact-section .contact-team-open.is-static {
+    cursor: default;
+}
+
+/* The whole row is the click target (the shortcut links stay above it) */
+.contact-section .contact-team-row {
+    position: relative;
+    cursor: pointer;
+}
+
+.contact-section .contact-team-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.contact-section .contact-team-actions {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-section .contact-team-photo {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.contact-section .contact-team-row:hover .contact-team-photo,
+.contact-section .contact-team-row:focus-within .contact-team-photo {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px rgba(22, 128, 255, .35);
+}
+
+.contact-section .contact-team-row:focus-within {
+    border-color: rgba(120, 188, 255, .7);
+    background: rgba(22, 128, 255, .14);
+}
+
+.contact-section .contact-team-open:focus-visible {
+    outline: 2px solid #5aa8ff;
+    outline-offset: 3px;
+}
+
+/* A quiet "tap to view" arrow that slides in on hover / focus */
+.contact-section .contact-team-name strong {
+    transition: color .2s ease;
+}
+
+.contact-section .contact-team-row:hover .contact-team-name strong,
+.contact-section .contact-team-row:focus-within .contact-team-name strong {
+    color: #8fc4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-section .contact-team-photo {
+        transition: none;
+    }
+
+    .contact-section .contact-team-row:hover .contact-team-photo,
+    .contact-section .contact-team-row:focus-within .contact-team-photo {
+        transform: none;
+    }
+}

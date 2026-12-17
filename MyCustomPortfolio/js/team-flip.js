@@ -140,6 +140,14 @@
         lastTrigger = trigger;
         fillProfile(profile);
 
+        // The back button names the place the visitor will return to.
+        var backLabel = modal.querySelector("[data-profile-back-label]");
+        if (backLabel) {
+            backLabel.textContent = trigger && trigger.closest && trigger.closest(".contact-section")
+                ? "Back to contact"
+                : "Back to team";
+        }
+
         // Stop the page behind from scrolling, without the page jumping sideways.
         var scrollbar = window.innerWidth - document.documentElement.clientWidth;
         document.documentElement.style.setProperty("--tt-scrollbar", Math.max(0, scrollbar) + "px");
@@ -203,6 +211,20 @@
         modal.querySelector(".profile-modal-close").addEventListener("click", closeProfile);
         modal.querySelector(".profile-modal-back").addEventListener("click", closeProfile);
     }
+
+    // "Meet the team" in the Contact section opens the same full profile window.
+    document.querySelectorAll(".contact-team-open").forEach(function (button) {
+        if (!modalReady) {
+            // Without the window, the row simply stays a normal, non-clickable row.
+            button.disabled = true;
+            button.classList.add("is-static");
+            return;
+        }
+
+        button.addEventListener("click", function () {
+            openProfile(Number(button.getAttribute("data-profile-index")), button);
+        });
+    });
 
 
     /* =====================================================

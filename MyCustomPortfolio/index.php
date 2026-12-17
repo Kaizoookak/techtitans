@@ -465,7 +465,7 @@ get_header();
                 </section>
 
                 <button type="button" class="profile-modal-back">
-                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to team
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-profile-back-label>Back to team</span>
                 </button>
 
             </div>
@@ -754,7 +754,14 @@ $projects = array(
         'slides'   => array(
             array( 'src' => $images . 'temu-login-preview.png', 'cap' => 'TEMU sign-in page' ),
             array( 'src' => $pj_dir . 'temu-01-system-mockup.jpg', 'cap' => 'TEMU on a laptop' ),
-            array( 'src' => $pj_dir . 'temu-02-system-presentation.jpg', 'cap' => 'Presenting the system dashboard to the TEMU staff' ),
+            array( 'src' => $pj_dir . 'temu-06-dashboard.jpg', 'cap' => 'Dashboard: ticket totals, collection rate, and charts' ),
+            array( 'src' => $pj_dir . 'temu-04-duty-map.jpg', 'cap' => 'Duty Map: live enforcer tracking and duty locations' ),
+            array( 'src' => $pj_dir . 'temu-05-face-registrations.jpg', 'cap' => 'Face Registrations: reviewing registered enforcers' ),
+            array( 'src' => $pj_dir . 'temu-07-payments-demo.jpg', 'cap' => 'Presenting the Payments page of the system' ),
+            array( 'src' => $pj_dir . 'temu-08-face-registration-demo.jpg', 'cap' => 'Trying face registration on a phone during the demo' ),
+            array( 'src' => $pj_dir . 'temu-02-system-presentation.jpg', 'cap' => 'Presenting the system dashboard' ),
+            array( 'src' => $pj_dir . 'temu-03-capstone-defended.jpg', 'cap' => 'Capstone defended' ),
+            array( 'src' => $pj_dir . 'temu-09-defense-with-panel.jpg', 'cap' => 'After the defense, with our panelists and adviser' ),
         ),
         'about'    => 'TEMU is a web-based system for the Traffic Enforcement and Management Unit of El Salvador City. We are building it as our BSIT capstone project.',
         'purpose'  => 'To help the unit manage its work in one organized place.',
@@ -1690,15 +1697,20 @@ function tt_pj_render( $p, $is_activity = false ) {
             <div class="contact-team-card">
                 <h3>Meet the team</h3>
                 <ul class="contact-team-list">
-                    <?php foreach ( $members as $member ) : ?>
+                    <?php foreach ( $members as $contact_index => $member ) : ?>
                         <li class="contact-team-row">
-                            <img class="contact-team-photo"
-                                 src="<?php echo esc_url( $images . $member['photo'] ); ?>"
-                                 alt="" loading="lazy">
-                            <span class="contact-team-name">
-                                <strong><?php echo esc_html( $member['name'] ); ?></strong>
-                                <small><?php echo esc_html( $member['role'] ); ?></small>
-                            </span>
+                            <button type="button" class="contact-team-open"
+                                    data-profile-index="<?php echo esc_attr( $contact_index ); ?>"
+                                    aria-haspopup="dialog"
+                                    aria-label="View full profile of <?php echo esc_attr( $member['name'] ); ?>, <?php echo esc_attr( $member['role'] ); ?>">
+                                <img class="contact-team-photo"
+                                     src="<?php echo esc_url( $images . $member['photo'] ); ?>"
+                                     alt="" loading="lazy">
+                                <span class="contact-team-name">
+                                    <strong><?php echo esc_html( $member['name'] ); ?></strong>
+                                    <small><?php echo esc_html( $member['role'] ); ?></small>
+                                </span>
+                            </button>
                             <span class="contact-team-actions">
                                 <a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"
                                    aria-label="Email <?php echo esc_attr( $member['name'] ); ?>" title="Email">
