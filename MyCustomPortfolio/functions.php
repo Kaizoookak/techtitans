@@ -172,11 +172,12 @@ function techtitans_handle_contact_form() {
     // Reply-To lets the team reply directly to the visitor.
     $headers = array('Reply-To: ' . $name . ' <' . $email . '>');
 
-    if (wp_mail($recipient, $mail_subject, $mail_body, $headers)) {
-        techtitans_contact_redirect('sent');
-    }
+    $gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' . rawurlencode($recipient)
+        . '&su=' . rawurlencode($mail_subject)
+        . '&body=' . rawurlencode($mail_body);
 
-    techtitans_contact_redirect('failed');
+    wp_redirect($gmail);
+    exit;
 }
 
 add_action('admin_post_nopriv_techtitans_contact', 'techtitans_handle_contact_form');
