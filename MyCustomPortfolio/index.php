@@ -545,7 +545,6 @@ get_header();
             <?php endforeach; ?>
         </div>
 
-        <p class="skills-assessment-note">Skill percentages are initial estimates and should be reviewed and confirmed by each team member.</p>
     </section>
 
 
