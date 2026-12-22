@@ -184,3 +184,9 @@ add_action('admin_post_techtitans_contact', 'techtitans_handle_contact_form');
 
 // Load project management functionality.
 require_once get_template_directory() . '/includes/project-functions.php';
+
+
+/**
+ * Load Project Management functionality.
+ */
+require_once get_template_directory() . '/includes/project-functions.php';
