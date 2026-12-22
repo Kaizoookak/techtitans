@@ -1678,7 +1678,7 @@ function tt_pj_render( $p, $is_activity = false ) {
 
             <ul class="contact-info-list contact-icon-links" aria-label="Contact and social links">
                 <li>
-                    <a href="mailto:<?php echo esc_attr( $team_email ); ?>"
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=<?php echo rawurlencode( $team_email ); ?>" target="_blank" rel="noopener noreferrer"
                        aria-label="Email Tech Titans" title="Email us">
                         <i class="fas fa-envelope" aria-hidden="true"></i>
                     </a>
@@ -1723,7 +1723,7 @@ function tt_pj_render( $p, $is_activity = false ) {
                                 </span>
                             </button>
                             <span class="contact-team-actions">
-                                <a href="mailto:<?php echo esc_attr( $member['email'] ); ?>"
+                                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=<?php echo rawurlencode( $member['email'] ); ?>" target="_blank" rel="noopener noreferrer"
                                    aria-label="Email <?php echo esc_attr( $member['name'] ); ?>" title="Email">
                                     <i class="fas fa-envelope" aria-hidden="true"></i>
                                 </a>
