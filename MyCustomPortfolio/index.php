@@ -66,7 +66,7 @@ $members = array(
         'email'    => 'occ.balasabas.johnpaul@gmail.com',
         'phone'    => '09276682066',
         'facebook' => 'https://www.facebook.com/share/18zzfbXgKr/',
-        'about'    => 'I look closely at what each project really needs before we build it. By organizing information and comparing options, I help the team choose solutions that make sense.',
+        'about'    => 'I am an IT student who enjoys finding out how things work and how technology can solve everyday problems. I am curious, patient, and like working with a team to turn ideas into useful systems.',
         'responsibilities' => array(
             'Gathers information and identifies what each system should do',
             'Defines requirements, workflows, and features',
@@ -452,6 +452,18 @@ get_header();
                 <section class="profile-modal-section">
                     <h3>About me</h3>
                     <p data-profile="about"></p>
+                </section>
+
+                <section class="profile-modal-section">
+                    <h3>Educational background</h3>
+                    <div class="profile-edu-card">
+                        <span class="profile-edu-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>Bachelor of Science in Information Technology</strong>
+                            <span class="profile-edu-school">Opol Community College</span>
+                            <span class="profile-edu-status">Currently Studying</span>
+                        </div>
+                    </div>
                 </section>
 
                 <section class="profile-modal-section">
