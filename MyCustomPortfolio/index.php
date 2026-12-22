@@ -48,7 +48,7 @@ $members = array(
         'icon'     => 'fa-code',
         'desc'     => "Develops and maintains the website and brings the team's ideas to life.",
         'email'    => 'occ.consolacion.luiskarl@gmail.com',
-        'phone'    => '09678770550',
+        'phone'    => '09346350362',
         'facebook' => 'https://www.facebook.com/luis.karl.748920',
         'about'    => 'I turn the team\'s ideas into working pages. I write and test the code behind our website, fix what breaks, and make sure it stays easy to use on any device.',
         'responsibilities' => array(
@@ -411,7 +411,7 @@ get_header();
             'about'            => $profile_member['about'],
             'skills'           => $profile_skills,
             'responsibilities' => $profile_member['responsibilities'],
-            'email'            => 'mailto:' . $profile_member['email'],
+            'email'            => 'https://mail.google.com/mail/?view=cm&fs=1&to=' . rawurlencode( $profile_member['email'] ),
             'phone'            => techtitans_tel( $profile_member['phone'] ),
             'facebook'         => $profile_member['facebook'],
         );
@@ -441,7 +441,7 @@ get_header();
                 <p class="profile-modal-program">BSIT &middot; Opol Community College</p>
 
                 <div class="profile-modal-contact">
-                    <a href="#" data-profile="email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+                    <a href="#" data-profile="email" target="_blank" rel="noopener noreferrer"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
                     <a href="#" data-profile="phone"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
                     <a href="#" data-profile="facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a>
                 </div>
