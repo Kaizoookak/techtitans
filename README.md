@@ -251,7 +251,7 @@ Local (LocalWP)  →  Git commit  →  GitHub (main branch)  →  Hostinger auto
 |---|---|
 | **Program** | Bachelor of Science in Information Technology (BSIT) |
 | **Institution** | Opol Community College |
-| **Subject** | _[add subject name]_ |
+| **Subject** | _IT Elective 5 : Cloud Computing_ |
 | **Project** | Custom WordPress Student Portfolio |
 | **Developed by** | The Tech Titans team |
 
