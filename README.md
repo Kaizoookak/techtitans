@@ -235,6 +235,7 @@ Local (LocalWP)  →  Git commit  →  GitHub (main branch)  →  Hostinger auto
 - [x] Add the How Ideas Become Solutions process section
 - [x] Add the Our Services section
 - [x] Interactive Projects: short cards, photo gallery pop-up, and Arduino activities
+- [x] Team profile pop-ups now include an Educational Background section.
 - [ ] Final testing on real phones, tablets, and different browsers
 - [ ] Review and confirm each member's skill percentages
 - [ ] Publish project case studies when each project is ready
