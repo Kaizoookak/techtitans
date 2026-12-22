@@ -4380,3 +4380,26 @@ html[data-theme="dark"] .pj-tags span { color: #8fc4ff; background: rgba(22, 128
         transform: none;
     }
 }
+/* Dark mode: educational background and back button */
+html[data-theme="dark"] .profile-edu-card {
+    background: #132a49;
+    border-color: rgba(143, 196, 255, .16);
+}
+
+html[data-theme="dark"] .profile-edu-card strong {
+    color: #f2f7ff;
+}
+
+html[data-theme="dark"] .profile-edu-school {
+    color: #a3b8d6;
+}
+
+html[data-theme="dark"] .profile-edu-status {
+    color: #8fc4ff;
+    background: rgba(22, 128, 255, .12);
+    border-color: rgba(143, 196, 255, .25);
+}
+
+html[data-theme="dark"] .profile-modal-back {
+    box-shadow: 0 0 0 10px #0e1d34, 0 8px 20px rgba(8, 102, 223, .3);
+}
